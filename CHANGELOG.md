@@ -6,6 +6,15 @@ All notable changes to pyerviss are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- ECDC's files of 2026-12-18 repeat every row: the previous release's rows next to the
+  new ones, so revised weeks appear with both their old and their revised value. Such
+  repeats broke `as_of` queries for that date and the daily data sync. Both now keep
+  one row per key, taking the value that differs from the previous release (the
+  revision), warn, and raise `DuplicateRowsError` for repeats they can't resolve that
+  way (`pyerviss.duplicates`).
+
 ## [0.3.0] - 2026-10-14
 
 ### Added

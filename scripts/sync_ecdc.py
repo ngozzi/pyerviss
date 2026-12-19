@@ -8,6 +8,8 @@ cumulative dataset:
   yearweek, indicator, age; virology adds pathogen, pathogentype, pathogensubtype)
 - ECDC's value wins when a key exists on both sides
 - rows that exist only locally are kept (never deleted)
+- rows ECDC repeats are kept once, the revised value winning over the stored one
+  (see pyerviss.duplicates)
 
 Rates that ECDC publishes per 100 consultations (ILI/ARI: Cyprus, Luxembourg, Malta)
 or per 100 hospital admissions (SARI: Greece, Ireland, Latvia, Luxembourg) are
@@ -36,6 +38,8 @@ import numpy as np
 import pandas as pd
 import requests
 
+from pyerviss.duplicates import drop_duplicate_rows
+from pyerviss.exceptions import DuplicateRowsError
 from pyerviss.units import normalize_units
 
 ECDC_REPO = "EU-ECDC/Respiratory_viruses_weekly_data"
@@ -171,8 +175,13 @@ class MergeStats:
         return self.added > 0 or self.updated > 0
 
 
-def validate(df: pd.DataFrame, spec: FileSpec, source: str) -> pd.DataFrame:
-    """Check structure and return a normalized copy (string keys, float values)."""
+def validate(
+    df: pd.DataFrame, spec: FileSpec, source: str, allow_duplicates: bool = False
+) -> pd.DataFrame:
+    """Check structure and return a normalized copy (string keys, float values).
+
+    With ``allow_duplicates``, repeated keys are left for :func:`drop_duplicate_rows`.
+    """
     columns = list(spec.columns)
     if list(df.columns) != columns:
         raise ValidationError(f"{source}: expected columns {columns}, got {list(df.columns)}")
@@ -202,7 +211,7 @@ def validate(df: pd.DataFrame, spec: FileSpec, source: str) -> pd.DataFrame:
 
     key = list(spec.key)
     duplicates = df.duplicated(key)
-    if duplicates.any():
+    if duplicates.any() and not allow_duplicates:
         examples = df.loc[duplicates, key].head(3).to_dict("records")
         raise ValidationError(f"{source}: {int(duplicates.sum())} duplicate keys, e.g. {examples}")
 
@@ -342,13 +351,21 @@ def sync(data_dir: Path, session: requests.Session) -> dict[str, MergeStats]:
     merged: dict[str, pd.DataFrame] = {}
     stats: dict[str, MergeStats] = {}
     for file_name, spec in FILES.items():
-        incoming = validate(fetch_ecdc_file(session, file_name, ref), spec, f"ECDC {file_name}")
+        source = f"ECDC {file_name}"
+        incoming = validate(
+            fetch_ecdc_file(session, file_name, ref), spec, source, allow_duplicates=True
+        )
         incoming = normalize_units(incoming)
         local_path = data_dir / file_name
         if local_path.exists():
             local = validate(read_csv(local_path), spec, f"local {file_name}")
         else:
             local = incoming.iloc[0:0]
+        # ECDC sometimes repeats rows; the stored values tell revisions from old values
+        try:
+            incoming = drop_duplicate_rows(incoming, local if len(local) else None, source)
+        except DuplicateRowsError as error:
+            raise ValidationError(str(error)) from error
         check_scale(local, incoming, spec, f"ECDC {file_name}")
         merged[file_name], stats[file_name] = merge(local, incoming, spec)
 
