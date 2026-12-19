@@ -1,28 +1,28 @@
 {
-  "last_update": "2026-12-12",
-  "ecdc_commit": "75c2a96c1e129588d3f954bd7ead06552d971d34",
+  "last_update": "2026-12-19",
+  "ecdc_commit": "d678039e6752fa9e8281996c5a373cb9926b0e21",
   "records_count": {
-    "ILIARIRates": 93820,
-    "SARIRates": 15837,
-    "sentinelTestsDetectionsPositivity": 128015,
-    "SARITestsDetectionsPositivity": 39137
+    "ILIARIRates": 93985,
+    "SARIRates": 15899,
+    "sentinelTestsDetectionsPositivity": 128618,
+    "SARITestsDetectionsPositivity": 39292
   },
   "date_range": {
     "ILIARIRates": {
       "start": "2014-W40",
-      "end": "2026-W49"
+      "end": "2026-W50"
     },
     "SARIRates": {
       "start": "2020-W40",
-      "end": "2026-W49"
+      "end": "2026-W50"
     },
     "sentinelTestsDetectionsPositivity": {
       "start": "2014-W25",
-      "end": "2026-W49"
+      "end": "2026-W50"
     },
     "SARITestsDetectionsPositivity": {
       "start": "2020-W40",
-      "end": "2026-W49"
+      "end": "2026-W50"
     }
   },
   "units": {
