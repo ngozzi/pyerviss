@@ -29,3 +29,9 @@ class CacheError(PyERVISSError):
     """Raised when cache operations fail."""
 
     pass
+
+
+class DuplicateRowsError(DataFetchError):
+    """Raised when repeated rows in ECDC's data can't be told apart."""
+
+    pass

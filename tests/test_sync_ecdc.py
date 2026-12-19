@@ -476,3 +476,35 @@ class _ContextSession(FakeSession):
 
     def __exit__(self, *args: object) -> None:
         pass
+
+
+# --- repeated rows ----------------------------------------------------------
+
+
+def test_sync_drops_repeated_rows_keeping_revisions(tmp_path):
+    sync(tmp_path, FakeSession(ECDC_FILES))
+    # ECDC repeats its previous release's row with the new one: 20 -> 21, W04 added
+    doubled = ili_csv(
+        "Austria,2025-W03,ILIconsultationrate,total,20",
+        "Austria,2025-W03,ILIconsultationrate,total,21",
+        "Austria,2025-W04,ILIconsultationrate,total,30",
+        "Austria,2025-W04,ILIconsultationrate,total,30",
+    )
+    with pytest.warns(UserWarning, match="repeated rows"):
+        stats = sync(tmp_path, FakeSession({**ECDC_FILES, "ILIARIRates.csv": doubled}))
+    assert (stats["ILIARIRates.csv"].added, stats["ILIARIRates.csv"].updated) == (1, 1)
+    assert (tmp_path / "ILIARIRates.csv").read_text() == ili_csv(
+        "Austria,2025-W03,ILIconsultationrate,total,21",
+        "Austria,2025-W04,ILIconsultationrate,total,30",
+    )
+
+
+def test_sync_rejects_repeated_rows_it_cannot_resolve(tmp_path):
+    doubled = ili_csv(
+        "Austria,2025-W03,ILIconsultationrate,total,20",
+        "Austria,2025-W03,ILIconsultationrate,total,21",
+    )
+    # Nothing stored yet, so there is no previous value to compare with
+    with pytest.raises(ValidationError, match="no previous release"):
+        sync(tmp_path, FakeSession({**ECDC_FILES, "ILIARIRates.csv": doubled}))
+    assert list(tmp_path.iterdir()) == []

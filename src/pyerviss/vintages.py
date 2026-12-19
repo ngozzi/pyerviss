@@ -27,6 +27,7 @@ import requests
 
 from .cache import get_cache_dir
 from .data_loader import TIMEOUT_SECONDS, load_csv, read_frame
+from .duplicates import drop_duplicate_rows, has_duplicate_rows
 from .exceptions import DataFetchError, InvalidParameterError
 from .types import DATA_FILES
 from .units import normalize_snapshot
@@ -174,8 +175,7 @@ def load_as_of(file_name: str, as_of: date) -> pd.DataFrame:
             stacklevel=3,
         )
 
-    snapshot = read_frame(fetch_snapshot(name))
-    snapshot = normalize_snapshot(snapshot[snapshot["value"].notna()], vintage)
+    snapshot = normalize_snapshot(_read_snapshot(snapshots), vintage)
     snapshot["vintage"] = pd.Timestamp(vintage)
 
     mirror = load_csv(file_name)
@@ -191,6 +191,19 @@ def load_as_of(file_name: str, as_of: date) -> pd.DataFrame:
     out = pd.concat([history, snapshot[history.columns]], ignore_index=True)
     out["vintage"] = out["vintage"].astype("datetime64[ns]")
     return out
+
+
+def _read_snapshot(snapshots: list[tuple[date, str]]) -> pd.DataFrame:
+    """Rows with a value of the last of ``snapshots`` (a file's snapshots, oldest first),
+    as ECDC published them, with repeated rows dropped; the snapshot before it tells
+    revised values from old ones (see :mod:`pyerviss.duplicates`)."""
+    name = snapshots[-1][1]
+    raw = read_frame(fetch_snapshot(name))
+    frame: pd.DataFrame = raw[raw["value"].notna()]
+    if not has_duplicate_rows(frame):
+        return frame
+    previous = _read_snapshot(snapshots[:-1]) if len(snapshots) > 1 else None
+    return drop_duplicate_rows(frame, previous, source=f"ECDC snapshot {name}")
 
 
 def _reconstruct(file_name: str, as_of: date) -> pd.DataFrame:

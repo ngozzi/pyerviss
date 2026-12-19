@@ -10,7 +10,7 @@ import responses
 
 import pyerviss as pv
 from pyerviss import api, vintages
-from pyerviss.exceptions import DataFetchError, InvalidParameterError
+from pyerviss.exceptions import DataFetchError, DuplicateRowsError, InvalidParameterError
 
 RATE_HEADER = "survtype,countryname,yearweek,indicator,age,value\n"
 VIROLOGY_HEADER = (
@@ -319,3 +319,33 @@ def test_snapshots_are_downloaded_once(github):
     assert vintages.fetch_snapshot(name) == path
     assert path.read_text() == "a,b\n"
     assert len(github.calls) == 1
+
+
+# --- repeated rows ----------------------------------------------------------
+
+# As ECDC published on 2026-12-18: the previous snapshot's rows, then the new ones
+# (W43 revised from 21 to 23, W45 added)
+DOUBLED = rates(
+    ("Italy", "2024-W42", "ILIconsultationrate", "total", 20),
+    ("Italy", "2024-W43", "ILIconsultationrate", "total", 21),
+    ("Italy", "2024-W44", "ILIconsultationrate", "total", 22),
+    ("Italy", "2024-W42", "ILIconsultationrate", "total", 20),
+    ("Italy", "2024-W43", "ILIconsultationrate", "total", 23),
+    ("Italy", "2024-W44", "ILIconsultationrate", "total", 22),
+    ("Italy", "2024-W45", "ILIconsultationrate", "total", 24),
+)
+
+
+def test_repeated_snapshot_rows_keep_the_revised_value(tmp_path):
+    (tmp_path / "snapshots" / "2024-11-15_ILIARIRates.csv").write_text(DOUBLED)
+    with pytest.warns(UserWarning, match="repeated rows"):
+        df = pv.get_ili(countries="Italy", as_of="2024-11-15")
+    assert df["value"].tolist() == [100, 101, 20, 23, 22, 24]
+    assert df["year_week"].is_unique
+
+
+def test_unresolvable_snapshot_rows_raise(tmp_path):
+    text = DOUBLED.replace(",21\n", ",99\n")
+    (tmp_path / "snapshots" / "2024-11-15_ILIARIRates.csv").write_text(text)
+    with pytest.raises(DuplicateRowsError, match="2024-11-15_ILIARIRates.csv"):
+        pv.get_ili(countries="Italy", as_of="2024-11-15")
