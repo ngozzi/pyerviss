@@ -6,6 +6,8 @@ All notable changes to pyerviss are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-20
+
 ### Fixed
 
 - ECDC's files of 2026-12-18 repeat every row: the previous release's rows next to the
@@ -111,7 +113,8 @@ First release.
 - Data: ILI and ARI from 2014-W40, SARI from 2022-W25, synced daily from ECDC, with
   every value per 100,000 of its denominator.
 
-[Unreleased]: https://github.com/ngozzi/pyerviss/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ngozzi/pyerviss/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/ngozzi/pyerviss/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/ngozzi/pyerviss/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/ngozzi/pyerviss/compare/v0.1.1...v0.2.0
 [0.1.1]: https://github.com/ngozzi/pyerviss/compare/v0.1.0...v0.1.1
