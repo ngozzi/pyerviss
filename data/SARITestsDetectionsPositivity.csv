@@ -2973,6 +2973,9 @@ SARI virological,Cyprus,2026-W49,Influenza,Influenza,total,detections,total,5
 SARI virological,Cyprus,2026-W49,Influenza,Influenza untyped,Influenza untyped,detections,total,5
 SARI virological,Cyprus,2026-W49,RSV,RSV,RSV,detections,total,1
 SARI virological,Cyprus,2026-W49,RSV,RSV untyped,NA,detections,total,1
+SARI virological,Cyprus,2026-W50,Influenza,Influenza,total,detections,total,4
+SARI virological,Cyprus,2026-W50,Influenza,Influenza untyped,Influenza untyped,detections,total,4
+SARI virological,Cyprus,2026-W50,RSV,RSV,RSV,detections,total,0
 SARI virological,Denmark,2024-W21,Influenza,Influenza,total,detections,total,2
 SARI virological,Denmark,2024-W21,Influenza,Influenza untyped,Influenza untyped,detections,total,2
 SARI virological,Denmark,2024-W21,RSV,RSV,RSV,detections,total,0
@@ -4344,8 +4347,8 @@ SARI virological,EU/EEA,2023-W06,Influenza,Influenza A,A(H3),detections,total,19
 SARI virological,EU/EEA,2023-W06,Influenza,Influenza B,B (unknown),detections,total,15
 SARI virological,EU/EEA,2023-W06,Influenza,Influenza B,B/Vic,detections,total,9
 SARI virological,EU/EEA,2023-W06,Influenza,Influenza untyped,Influenza untyped,detections,total,266
-SARI virological,EU/EEA,2023-W06,RSV,RSV,RSV,detections,total,83
-SARI virological,EU/EEA,2023-W06,RSV,RSV untyped,NA,detections,total,77
+SARI virological,EU/EEA,2023-W06,RSV,RSV,RSV,detections,total,84
+SARI virological,EU/EEA,2023-W06,RSV,RSV untyped,NA,detections,total,78
 SARI virological,EU/EEA,2023-W06,RSV,RSV-B,NA,detections,total,6
 SARI virological,EU/EEA,2023-W06,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,282
 SARI virological,EU/EEA,2023-W07,Influenza,Influenza,total,detections,total,349
@@ -5536,7 +5539,7 @@ SARI virological,EU/EEA,2025-W02,Influenza,Influenza,total,detections,total,1241
 SARI virological,EU/EEA,2025-W02,Influenza,Influenza A,A (unknown),detections,total,209
 SARI virological,EU/EEA,2025-W02,Influenza,Influenza A,A(H1)pdm09,detections,total,218
 SARI virological,EU/EEA,2025-W02,Influenza,Influenza A,A(H3),detections,total,101
-SARI virological,EU/EEA,2025-W02,Influenza,Influenza B,B (unknown),detections,total,45
+SARI virological,EU/EEA,2025-W02,Influenza,Influenza B,B (unknown),detections,total,46
 SARI virological,EU/EEA,2025-W02,Influenza,Influenza B,B/Vic,detections,total,15
 SARI virological,EU/EEA,2025-W02,Influenza,Influenza untyped,Influenza untyped,detections,total,653
 SARI virological,EU/EEA,2025-W02,RSV,RSV,RSV,detections,total,368
@@ -6130,9 +6133,9 @@ SARI virological,EU/EEA,2026-W01,Influenza,Influenza A,A(H3),detections,total,25
 SARI virological,EU/EEA,2026-W01,Influenza,Influenza B,B (unknown),detections,total,6
 SARI virological,EU/EEA,2026-W01,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W01,Influenza,Influenza untyped,Influenza untyped,detections,total,1558
-SARI virological,EU/EEA,2026-W01,RSV,RSV,RSV,detections,total,480
+SARI virological,EU/EEA,2026-W01,RSV,RSV,RSV,detections,total,489
 SARI virological,EU/EEA,2026-W01,RSV,RSV untyped,NA,detections,total,296
-SARI virological,EU/EEA,2026-W01,RSV,RSV-A,NA,detections,total,95
+SARI virological,EU/EEA,2026-W01,RSV,RSV-A,NA,detections,total,104
 SARI virological,EU/EEA,2026-W01,RSV,RSV-B,NA,detections,total,91
 SARI virological,EU/EEA,2026-W01,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,225
 SARI virological,EU/EEA,2026-W02,Influenza,Influenza,total,detections,total,1765
@@ -6142,9 +6145,9 @@ SARI virological,EU/EEA,2026-W02,Influenza,Influenza A,A(H3),detections,total,20
 SARI virological,EU/EEA,2026-W02,Influenza,Influenza B,B (unknown),detections,total,1
 SARI virological,EU/EEA,2026-W02,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W02,Influenza,Influenza untyped,Influenza untyped,detections,total,1046
-SARI virological,EU/EEA,2026-W02,RSV,RSV,RSV,detections,total,385
+SARI virological,EU/EEA,2026-W02,RSV,RSV,RSV,detections,total,396
 SARI virological,EU/EEA,2026-W02,RSV,RSV untyped,NA,detections,total,265
-SARI virological,EU/EEA,2026-W02,RSV,RSV-A,NA,detections,total,54
+SARI virological,EU/EEA,2026-W02,RSV,RSV-A,NA,detections,total,65
 SARI virological,EU/EEA,2026-W02,RSV,RSV-B,NA,detections,total,66
 SARI virological,EU/EEA,2026-W02,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,171
 SARI virological,EU/EEA,2026-W03,Influenza,Influenza,total,detections,total,1753
@@ -6154,10 +6157,10 @@ SARI virological,EU/EEA,2026-W03,Influenza,Influenza A,A(H3),detections,total,20
 SARI virological,EU/EEA,2026-W03,Influenza,Influenza B,B (unknown),detections,total,2
 SARI virological,EU/EEA,2026-W03,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W03,Influenza,Influenza untyped,Influenza untyped,detections,total,1072
-SARI virological,EU/EEA,2026-W03,RSV,RSV,RSV,detections,total,542
+SARI virological,EU/EEA,2026-W03,RSV,RSV,RSV,detections,total,555
 SARI virological,EU/EEA,2026-W03,RSV,RSV untyped,NA,detections,total,366
-SARI virological,EU/EEA,2026-W03,RSV,RSV-A,NA,detections,total,81
-SARI virological,EU/EEA,2026-W03,RSV,RSV-B,NA,detections,total,95
+SARI virological,EU/EEA,2026-W03,RSV,RSV-A,NA,detections,total,94
+SARI virological,EU/EEA,2026-W03,RSV,RSV-B,NA,detections,total,96
 SARI virological,EU/EEA,2026-W03,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,157
 SARI virological,EU/EEA,2026-W04,Influenza,Influenza,total,detections,total,1808
 SARI virological,EU/EEA,2026-W04,Influenza,Influenza A,A (unknown),detections,total,342
@@ -6166,9 +6169,9 @@ SARI virological,EU/EEA,2026-W04,Influenza,Influenza A,A(H3),detections,total,14
 SARI virological,EU/EEA,2026-W04,Influenza,Influenza B,B (unknown),detections,total,2
 SARI virological,EU/EEA,2026-W04,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W04,Influenza,Influenza untyped,Influenza untyped,detections,total,1224
-SARI virological,EU/EEA,2026-W04,RSV,RSV,RSV,detections,total,606
+SARI virological,EU/EEA,2026-W04,RSV,RSV,RSV,detections,total,622
 SARI virological,EU/EEA,2026-W04,RSV,RSV untyped,NA,detections,total,450
-SARI virological,EU/EEA,2026-W04,RSV,RSV-A,NA,detections,total,80
+SARI virological,EU/EEA,2026-W04,RSV,RSV-A,NA,detections,total,96
 SARI virological,EU/EEA,2026-W04,RSV,RSV-B,NA,detections,total,76
 SARI virological,EU/EEA,2026-W04,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,172
 SARI virological,EU/EEA,2026-W05,Influenza,Influenza,total,detections,total,2034
@@ -6178,9 +6181,9 @@ SARI virological,EU/EEA,2026-W05,Influenza,Influenza A,A(H3),detections,total,10
 SARI virological,EU/EEA,2026-W05,Influenza,Influenza B,B (unknown),detections,total,4
 SARI virological,EU/EEA,2026-W05,Influenza,Influenza B,B/Vic,detections,total,1
 SARI virological,EU/EEA,2026-W05,Influenza,Influenza untyped,Influenza untyped,detections,total,1494
-SARI virological,EU/EEA,2026-W05,RSV,RSV,RSV,detections,total,653
+SARI virological,EU/EEA,2026-W05,RSV,RSV,RSV,detections,total,660
 SARI virological,EU/EEA,2026-W05,RSV,RSV untyped,NA,detections,total,482
-SARI virological,EU/EEA,2026-W05,RSV,RSV-A,NA,detections,total,86
+SARI virological,EU/EEA,2026-W05,RSV,RSV-A,NA,detections,total,93
 SARI virological,EU/EEA,2026-W05,RSV,RSV-B,NA,detections,total,85
 SARI virological,EU/EEA,2026-W05,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,168
 SARI virological,EU/EEA,2026-W06,Influenza,Influenza,total,detections,total,2329
@@ -6190,10 +6193,10 @@ SARI virological,EU/EEA,2026-W06,Influenza,Influenza A,A(H3),detections,total,10
 SARI virological,EU/EEA,2026-W06,Influenza,Influenza B,B (unknown),detections,total,4
 SARI virological,EU/EEA,2026-W06,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W06,Influenza,Influenza untyped,Influenza untyped,detections,total,1826
-SARI virological,EU/EEA,2026-W06,RSV,RSV,RSV,detections,total,681
+SARI virological,EU/EEA,2026-W06,RSV,RSV,RSV,detections,total,693
 SARI virological,EU/EEA,2026-W06,RSV,RSV untyped,NA,detections,total,561
-SARI virological,EU/EEA,2026-W06,RSV,RSV-A,NA,detections,total,63
-SARI virological,EU/EEA,2026-W06,RSV,RSV-B,NA,detections,total,57
+SARI virological,EU/EEA,2026-W06,RSV,RSV-A,NA,detections,total,75
+SARI virological,EU/EEA,2026-W06,RSV,RSV-B,NA,detections,total,58
 SARI virological,EU/EEA,2026-W06,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,149
 SARI virological,EU/EEA,2026-W07,Influenza,Influenza,total,detections,total,2140
 SARI virological,EU/EEA,2026-W07,Influenza,Influenza A,A (unknown),detections,total,253
@@ -6202,10 +6205,10 @@ SARI virological,EU/EEA,2026-W07,Influenza,Influenza A,A(H3),detections,total,68
 SARI virological,EU/EEA,2026-W07,Influenza,Influenza B,B (unknown),detections,total,1
 SARI virological,EU/EEA,2026-W07,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W07,Influenza,Influenza untyped,Influenza untyped,detections,total,1768
-SARI virological,EU/EEA,2026-W07,RSV,RSV,RSV,detections,total,789
+SARI virological,EU/EEA,2026-W07,RSV,RSV,RSV,detections,total,803
 SARI virological,EU/EEA,2026-W07,RSV,RSV untyped,NA,detections,total,685
-SARI virological,EU/EEA,2026-W07,RSV,RSV-A,NA,detections,total,46
-SARI virological,EU/EEA,2026-W07,RSV,RSV-B,NA,detections,total,58
+SARI virological,EU/EEA,2026-W07,RSV,RSV-A,NA,detections,total,60
+SARI virological,EU/EEA,2026-W07,RSV,RSV-B,NA,detections,total,59
 SARI virological,EU/EEA,2026-W07,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,154
 SARI virological,EU/EEA,2026-W08,Influenza,Influenza,total,detections,total,1559
 SARI virological,EU/EEA,2026-W08,Influenza,Influenza A,A (unknown),detections,total,237
@@ -6214,10 +6217,10 @@ SARI virological,EU/EEA,2026-W08,Influenza,Influenza A,A(H3),detections,total,42
 SARI virological,EU/EEA,2026-W08,Influenza,Influenza B,B (unknown),detections,total,2
 SARI virological,EU/EEA,2026-W08,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W08,Influenza,Influenza untyped,Influenza untyped,detections,total,1254
-SARI virological,EU/EEA,2026-W08,RSV,RSV,RSV,detections,total,808
+SARI virological,EU/EEA,2026-W08,RSV,RSV,RSV,detections,total,816
 SARI virological,EU/EEA,2026-W08,RSV,RSV untyped,NA,detections,total,727
-SARI virological,EU/EEA,2026-W08,RSV,RSV-A,NA,detections,total,44
-SARI virological,EU/EEA,2026-W08,RSV,RSV-B,NA,detections,total,37
+SARI virological,EU/EEA,2026-W08,RSV,RSV-A,NA,detections,total,52
+SARI virological,EU/EEA,2026-W08,RSV,RSV-B,NA,detections,total,38
 SARI virological,EU/EEA,2026-W08,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,114
 SARI virological,EU/EEA,2026-W09,Influenza,Influenza,total,detections,total,1265
 SARI virological,EU/EEA,2026-W09,Influenza,Influenza A,A (unknown),detections,total,216
@@ -6226,9 +6229,9 @@ SARI virological,EU/EEA,2026-W09,Influenza,Influenza A,A(H3),detections,total,23
 SARI virological,EU/EEA,2026-W09,Influenza,Influenza B,B (unknown),detections,total,2
 SARI virological,EU/EEA,2026-W09,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W09,Influenza,Influenza untyped,Influenza untyped,detections,total,995
-SARI virological,EU/EEA,2026-W09,RSV,RSV,RSV,detections,total,871
+SARI virological,EU/EEA,2026-W09,RSV,RSV,RSV,detections,total,877
 SARI virological,EU/EEA,2026-W09,RSV,RSV untyped,NA,detections,total,806
-SARI virological,EU/EEA,2026-W09,RSV,RSV-A,NA,detections,total,31
+SARI virological,EU/EEA,2026-W09,RSV,RSV-A,NA,detections,total,37
 SARI virological,EU/EEA,2026-W09,RSV,RSV-B,NA,detections,total,35
 SARI virological,EU/EEA,2026-W09,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,107
 SARI virological,EU/EEA,2026-W10,Influenza,Influenza,total,detections,total,653
@@ -6238,9 +6241,9 @@ SARI virological,EU/EEA,2026-W10,Influenza,Influenza A,A(H3),detections,total,20
 SARI virological,EU/EEA,2026-W10,Influenza,Influenza B,B (unknown),detections,total,6
 SARI virological,EU/EEA,2026-W10,Influenza,Influenza B,B/Vic,detections,total,1
 SARI virological,EU/EEA,2026-W10,Influenza,Influenza untyped,Influenza untyped,detections,total,476
-SARI virological,EU/EEA,2026-W10,RSV,RSV,RSV,detections,total,756
+SARI virological,EU/EEA,2026-W10,RSV,RSV,RSV,detections,total,760
 SARI virological,EU/EEA,2026-W10,RSV,RSV untyped,NA,detections,total,710
-SARI virological,EU/EEA,2026-W10,RSV,RSV-A,NA,detections,total,16
+SARI virological,EU/EEA,2026-W10,RSV,RSV-A,NA,detections,total,20
 SARI virological,EU/EEA,2026-W10,RSV,RSV-B,NA,detections,total,30
 SARI virological,EU/EEA,2026-W10,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,96
 SARI virological,EU/EEA,2026-W11,Influenza,Influenza,total,detections,total,443
@@ -6250,9 +6253,9 @@ SARI virological,EU/EEA,2026-W11,Influenza,Influenza A,A(H3),detections,total,12
 SARI virological,EU/EEA,2026-W11,Influenza,Influenza B,B (unknown),detections,total,5
 SARI virological,EU/EEA,2026-W11,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W11,Influenza,Influenza untyped,Influenza untyped,detections,total,301
-SARI virological,EU/EEA,2026-W11,RSV,RSV,RSV,detections,total,696
+SARI virological,EU/EEA,2026-W11,RSV,RSV,RSV,detections,total,699
 SARI virological,EU/EEA,2026-W11,RSV,RSV untyped,NA,detections,total,645
-SARI virological,EU/EEA,2026-W11,RSV,RSV-A,NA,detections,total,22
+SARI virological,EU/EEA,2026-W11,RSV,RSV-A,NA,detections,total,25
 SARI virological,EU/EEA,2026-W11,RSV,RSV-B,NA,detections,total,29
 SARI virological,EU/EEA,2026-W11,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,77
 SARI virological,EU/EEA,2026-W12,Influenza,Influenza,total,detections,total,286
@@ -6262,9 +6265,9 @@ SARI virological,EU/EEA,2026-W12,Influenza,Influenza A,A(H3),detections,total,8
 SARI virological,EU/EEA,2026-W12,Influenza,Influenza B,B (unknown),detections,total,4
 SARI virological,EU/EEA,2026-W12,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W12,Influenza,Influenza untyped,Influenza untyped,detections,total,196
-SARI virological,EU/EEA,2026-W12,RSV,RSV,RSV,detections,total,623
+SARI virological,EU/EEA,2026-W12,RSV,RSV,RSV,detections,total,625
 SARI virological,EU/EEA,2026-W12,RSV,RSV untyped,NA,detections,total,593
-SARI virological,EU/EEA,2026-W12,RSV,RSV-A,NA,detections,total,12
+SARI virological,EU/EEA,2026-W12,RSV,RSV-A,NA,detections,total,14
 SARI virological,EU/EEA,2026-W12,RSV,RSV-B,NA,detections,total,18
 SARI virological,EU/EEA,2026-W12,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,61
 SARI virological,EU/EEA,2026-W13,Influenza,Influenza,total,detections,total,167
@@ -6274,9 +6277,9 @@ SARI virological,EU/EEA,2026-W13,Influenza,Influenza A,A(H3),detections,total,1
 SARI virological,EU/EEA,2026-W13,Influenza,Influenza B,B (unknown),detections,total,2
 SARI virological,EU/EEA,2026-W13,Influenza,Influenza B,B/Vic,detections,total,0
 SARI virological,EU/EEA,2026-W13,Influenza,Influenza untyped,Influenza untyped,detections,total,116
-SARI virological,EU/EEA,2026-W13,RSV,RSV,RSV,detections,total,543
+SARI virological,EU/EEA,2026-W13,RSV,RSV,RSV,detections,total,548
 SARI virological,EU/EEA,2026-W13,RSV,RSV untyped,NA,detections,total,510
-SARI virological,EU/EEA,2026-W13,RSV,RSV-A,NA,detections,total,17
+SARI virological,EU/EEA,2026-W13,RSV,RSV-A,NA,detections,total,22
 SARI virological,EU/EEA,2026-W13,RSV,RSV-B,NA,detections,total,16
 SARI virological,EU/EEA,2026-W13,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,52
 SARI virological,EU/EEA,2026-W14,Influenza,Influenza,total,detections,total,130
@@ -6334,9 +6337,9 @@ SARI virological,EU/EEA,2026-W18,Influenza,Influenza A,A(H3),detections,total,1
 SARI virological,EU/EEA,2026-W18,Influenza,Influenza B,B (unknown),detections,total,2
 SARI virological,EU/EEA,2026-W18,Influenza,Influenza B,B/Vic,detections,total,2
 SARI virological,EU/EEA,2026-W18,Influenza,Influenza untyped,Influenza untyped,detections,total,11
-SARI virological,EU/EEA,2026-W18,RSV,RSV,RSV,detections,total,141
+SARI virological,EU/EEA,2026-W18,RSV,RSV,RSV,detections,total,142
 SARI virological,EU/EEA,2026-W18,RSV,RSV untyped,NA,detections,total,131
-SARI virological,EU/EEA,2026-W18,RSV,RSV-A,NA,detections,total,3
+SARI virological,EU/EEA,2026-W18,RSV,RSV-A,NA,detections,total,4
 SARI virological,EU/EEA,2026-W18,RSV,RSV-B,NA,detections,total,7
 SARI virological,EU/EEA,2026-W18,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,16
 SARI virological,EU/EEA,2026-W19,Influenza,Influenza,total,detections,total,28
@@ -6555,7 +6558,7 @@ SARI virological,EU/EEA,2026-W39,RSV,RSV,RSV,detections,total,3
 SARI virological,EU/EEA,2026-W39,RSV,RSV untyped,NA,detections,total,1
 SARI virological,EU/EEA,2026-W39,RSV,RSV-A,NA,detections,total,1
 SARI virological,EU/EEA,2026-W39,RSV,RSV-B,NA,detections,total,1
-SARI virological,EU/EEA,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,97
+SARI virological,EU/EEA,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,98
 SARI virological,EU/EEA,2026-W40,Influenza,Influenza,total,detections,total,108
 SARI virological,EU/EEA,2026-W40,Influenza,Influenza A,A (unknown),detections,total,16
 SARI virological,EU/EEA,2026-W40,Influenza,Influenza A,A(H1)pdm09,detections,total,13
@@ -6567,8 +6570,8 @@ SARI virological,EU/EEA,2026-W40,RSV,RSV untyped,NA,detections,total,3
 SARI virological,EU/EEA,2026-W40,RSV,RSV-A,NA,detections,total,2
 SARI virological,EU/EEA,2026-W40,RSV,RSV-B,NA,detections,total,3
 SARI virological,EU/EEA,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,143
-SARI virological,EU/EEA,2026-W41,Influenza,Influenza,total,detections,total,117
-SARI virological,EU/EEA,2026-W41,Influenza,Influenza A,A (unknown),detections,total,17
+SARI virological,EU/EEA,2026-W41,Influenza,Influenza,total,detections,total,118
+SARI virological,EU/EEA,2026-W41,Influenza,Influenza A,A (unknown),detections,total,18
 SARI virological,EU/EEA,2026-W41,Influenza,Influenza A,A(H1)pdm09,detections,total,16
 SARI virological,EU/EEA,2026-W41,Influenza,Influenza A,A(H3),detections,total,5
 SARI virological,EU/EEA,2026-W41,Influenza,Influenza B,B (unknown),detections,total,0
@@ -6589,8 +6592,8 @@ SARI virological,EU/EEA,2026-W42,RSV,RSV untyped,NA,detections,total,2
 SARI virological,EU/EEA,2026-W42,RSV,RSV-A,NA,detections,total,9
 SARI virological,EU/EEA,2026-W42,RSV,RSV-B,NA,detections,total,3
 SARI virological,EU/EEA,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,136
-SARI virological,EU/EEA,2026-W43,Influenza,Influenza,total,detections,total,143
-SARI virological,EU/EEA,2026-W43,Influenza,Influenza A,A (unknown),detections,total,25
+SARI virological,EU/EEA,2026-W43,Influenza,Influenza,total,detections,total,144
+SARI virological,EU/EEA,2026-W43,Influenza,Influenza A,A (unknown),detections,total,26
 SARI virological,EU/EEA,2026-W43,Influenza,Influenza A,A(H1)pdm09,detections,total,23
 SARI virological,EU/EEA,2026-W43,Influenza,Influenza A,A(H3),detections,total,6
 SARI virological,EU/EEA,2026-W43,Influenza,Influenza B,B (unknown),detections,total,0
@@ -6600,20 +6603,21 @@ SARI virological,EU/EEA,2026-W43,RSV,RSV,RSV,detections,total,24
 SARI virological,EU/EEA,2026-W43,RSV,RSV untyped,NA,detections,total,6
 SARI virological,EU/EEA,2026-W43,RSV,RSV-A,NA,detections,total,10
 SARI virological,EU/EEA,2026-W43,RSV,RSV-B,NA,detections,total,8
-SARI virological,EU/EEA,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,116
-SARI virological,EU/EEA,2026-W44,Influenza,Influenza,total,detections,total,205
-SARI virological,EU/EEA,2026-W44,Influenza,Influenza A,A (unknown),detections,total,25
+SARI virological,EU/EEA,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,118
+SARI virological,EU/EEA,2026-W44,Influenza,Influenza,total,detections,total,206
+SARI virological,EU/EEA,2026-W44,Influenza,Influenza A,A (unknown),detections,total,26
 SARI virological,EU/EEA,2026-W44,Influenza,Influenza A,A(H1)pdm09,detections,total,19
 SARI virological,EU/EEA,2026-W44,Influenza,Influenza A,A(H3),detections,total,4
-SARI virological,EU/EEA,2026-W44,Influenza,Influenza B,B (unknown),detections,total,3
+SARI virological,EU/EEA,2026-W44,Influenza,Influenza B,B (unknown),detections,total,2
+SARI virological,EU/EEA,2026-W44,Influenza,Influenza B,B/Vic,detections,total,1
 SARI virological,EU/EEA,2026-W44,Influenza,Influenza untyped,Influenza untyped,detections,total,154
 SARI virological,EU/EEA,2026-W44,RSV,RSV,RSV,detections,total,26
 SARI virological,EU/EEA,2026-W44,RSV,RSV untyped,NA,detections,total,3
 SARI virological,EU/EEA,2026-W44,RSV,RSV-A,NA,detections,total,11
 SARI virological,EU/EEA,2026-W44,RSV,RSV-B,NA,detections,total,12
 SARI virological,EU/EEA,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,147
-SARI virological,EU/EEA,2026-W45,Influenza,Influenza,total,detections,total,235
-SARI virological,EU/EEA,2026-W45,Influenza,Influenza A,A (unknown),detections,total,29
+SARI virological,EU/EEA,2026-W45,Influenza,Influenza,total,detections,total,236
+SARI virological,EU/EEA,2026-W45,Influenza,Influenza A,A (unknown),detections,total,30
 SARI virological,EU/EEA,2026-W45,Influenza,Influenza A,A(H1)pdm09,detections,total,45
 SARI virological,EU/EEA,2026-W45,Influenza,Influenza A,A(H3),detections,total,2
 SARI virological,EU/EEA,2026-W45,Influenza,Influenza B,B (unknown),detections,total,2
@@ -6623,20 +6627,21 @@ SARI virological,EU/EEA,2026-W45,RSV,RSV untyped,NA,detections,total,11
 SARI virological,EU/EEA,2026-W45,RSV,RSV-A,NA,detections,total,8
 SARI virological,EU/EEA,2026-W45,RSV,RSV-B,NA,detections,total,8
 SARI virological,EU/EEA,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,126
-SARI virological,EU/EEA,2026-W46,Influenza,Influenza,total,detections,total,346
+SARI virological,EU/EEA,2026-W46,Influenza,Influenza,total,detections,total,347
 SARI virological,EU/EEA,2026-W46,Influenza,Influenza A,A (unknown),detections,total,55
-SARI virological,EU/EEA,2026-W46,Influenza,Influenza A,A(H1)pdm09,detections,total,46
+SARI virological,EU/EEA,2026-W46,Influenza,Influenza A,A(H1)pdm09,detections,total,47
 SARI virological,EU/EEA,2026-W46,Influenza,Influenza A,A(H3),detections,total,1
-SARI virological,EU/EEA,2026-W46,Influenza,Influenza B,B (unknown),detections,total,2
+SARI virological,EU/EEA,2026-W46,Influenza,Influenza B,B (unknown),detections,total,0
+SARI virological,EU/EEA,2026-W46,Influenza,Influenza B,B/Vic,detections,total,2
 SARI virological,EU/EEA,2026-W46,Influenza,Influenza untyped,Influenza untyped,detections,total,242
 SARI virological,EU/EEA,2026-W46,RSV,RSV,RSV,detections,total,48
 SARI virological,EU/EEA,2026-W46,RSV,RSV untyped,NA,detections,total,9
 SARI virological,EU/EEA,2026-W46,RSV,RSV-A,NA,detections,total,24
 SARI virological,EU/EEA,2026-W46,RSV,RSV-B,NA,detections,total,15
 SARI virological,EU/EEA,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,151
-SARI virological,EU/EEA,2026-W47,Influenza,Influenza,total,detections,total,484
+SARI virological,EU/EEA,2026-W47,Influenza,Influenza,total,detections,total,490
 SARI virological,EU/EEA,2026-W47,Influenza,Influenza A,A (unknown),detections,total,70
-SARI virological,EU/EEA,2026-W47,Influenza,Influenza A,A(H1)pdm09,detections,total,55
+SARI virological,EU/EEA,2026-W47,Influenza,Influenza A,A(H1)pdm09,detections,total,61
 SARI virological,EU/EEA,2026-W47,Influenza,Influenza A,A(H3),detections,total,1
 SARI virological,EU/EEA,2026-W47,Influenza,Influenza B,B (unknown),detections,total,1
 SARI virological,EU/EEA,2026-W47,Influenza,Influenza B,B/Vic,detections,total,1
@@ -6646,21 +6651,21 @@ SARI virological,EU/EEA,2026-W47,RSV,RSV untyped,NA,detections,total,23
 SARI virological,EU/EEA,2026-W47,RSV,RSV-A,NA,detections,total,46
 SARI virological,EU/EEA,2026-W47,RSV,RSV-B,NA,detections,total,19
 SARI virological,EU/EEA,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,175
-SARI virological,EU/EEA,2026-W48,Influenza,Influenza,total,detections,total,627
-SARI virological,EU/EEA,2026-W48,Influenza,Influenza A,A (unknown),detections,total,74
-SARI virological,EU/EEA,2026-W48,Influenza,Influenza A,A(H1)pdm09,detections,total,56
+SARI virological,EU/EEA,2026-W48,Influenza,Influenza,total,detections,total,634
+SARI virological,EU/EEA,2026-W48,Influenza,Influenza A,A (unknown),detections,total,79
+SARI virological,EU/EEA,2026-W48,Influenza,Influenza A,A(H1)pdm09,detections,total,58
 SARI virological,EU/EEA,2026-W48,Influenza,Influenza A,A(H3),detections,total,1
-SARI virological,EU/EEA,2026-W48,Influenza,Influenza B,B (unknown),detections,total,5
-SARI virological,EU/EEA,2026-W48,Influenza,Influenza B,B/Vic,detections,total,4
+SARI virological,EU/EEA,2026-W48,Influenza,Influenza B,B (unknown),detections,total,4
+SARI virological,EU/EEA,2026-W48,Influenza,Influenza B,B/Vic,detections,total,5
 SARI virological,EU/EEA,2026-W48,Influenza,Influenza untyped,Influenza untyped,detections,total,488
 SARI virological,EU/EEA,2026-W48,RSV,RSV,RSV,detections,total,122
 SARI virological,EU/EEA,2026-W48,RSV,RSV untyped,NA,detections,total,24
 SARI virological,EU/EEA,2026-W48,RSV,RSV-A,NA,detections,total,48
 SARI virological,EU/EEA,2026-W48,RSV,RSV-B,NA,detections,total,50
-SARI virological,EU/EEA,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,181
-SARI virological,EU/EEA,2026-W49,Influenza,Influenza,total,detections,total,998
-SARI virological,EU/EEA,2026-W49,Influenza,Influenza A,A (unknown),detections,total,79
-SARI virological,EU/EEA,2026-W49,Influenza,Influenza A,A(H1)pdm09,detections,total,87
+SARI virological,EU/EEA,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,186
+SARI virological,EU/EEA,2026-W49,Influenza,Influenza,total,detections,total,1009
+SARI virological,EU/EEA,2026-W49,Influenza,Influenza A,A (unknown),detections,total,87
+SARI virological,EU/EEA,2026-W49,Influenza,Influenza A,A(H1)pdm09,detections,total,90
 SARI virological,EU/EEA,2026-W49,Influenza,Influenza A,A(H3),detections,total,0
 SARI virological,EU/EEA,2026-W49,Influenza,Influenza B,B (unknown),detections,total,3
 SARI virological,EU/EEA,2026-W49,Influenza,Influenza B,B/Vic,detections,total,1
@@ -6669,17 +6674,29 @@ SARI virological,EU/EEA,2026-W49,RSV,RSV,RSV,detections,total,141
 SARI virological,EU/EEA,2026-W49,RSV,RSV untyped,NA,detections,total,67
 SARI virological,EU/EEA,2026-W49,RSV,RSV-A,NA,detections,total,40
 SARI virological,EU/EEA,2026-W49,RSV,RSV-B,NA,detections,total,37
-SARI virological,EU/EEA,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,254
-SARI virological,EU/EEA,2026-W50,Influenza,Influenza,total,detections,total,261
-SARI virological,EU/EEA,2026-W50,Influenza,Influenza A,A (unknown),detections,total,90
-SARI virological,EU/EEA,2026-W50,Influenza,Influenza A,A(H1)pdm09,detections,total,26
-SARI virological,EU/EEA,2026-W50,Influenza,Influenza B,B (unknown),detections,total,3
-SARI virological,EU/EEA,2026-W50,Influenza,Influenza untyped,Influenza untyped,detections,total,142
-SARI virological,EU/EEA,2026-W50,RSV,RSV,RSV,detections,total,85
-SARI virological,EU/EEA,2026-W50,RSV,RSV untyped,NA,detections,total,67
+SARI virological,EU/EEA,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,260
+SARI virological,EU/EEA,2026-W50,Influenza,Influenza,total,detections,total,306
+SARI virological,EU/EEA,2026-W50,Influenza,Influenza A,A (unknown),detections,total,113
+SARI virological,EU/EEA,2026-W50,Influenza,Influenza A,A(H1)pdm09,detections,total,29
+SARI virological,EU/EEA,2026-W50,Influenza,Influenza A,A(H3),detections,total,0
+SARI virological,EU/EEA,2026-W50,Influenza,Influenza B,B (unknown),detections,total,5
+SARI virological,EU/EEA,2026-W50,Influenza,Influenza untyped,Influenza untyped,detections,total,159
+SARI virological,EU/EEA,2026-W50,RSV,RSV,RSV,detections,total,86
+SARI virological,EU/EEA,2026-W50,RSV,RSV untyped,NA,detections,total,68
 SARI virological,EU/EEA,2026-W50,RSV,RSV-A,NA,detections,total,10
 SARI virological,EU/EEA,2026-W50,RSV,RSV-B,NA,detections,total,8
-SARI virological,EU/EEA,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,107
+SARI virological,EU/EEA,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,137
+SARI virological,EU/EEA,2026-W51,Influenza,Influenza,total,detections,total,215
+SARI virological,EU/EEA,2026-W51,Influenza,Influenza A,A (unknown),detections,total,137
+SARI virological,EU/EEA,2026-W51,Influenza,Influenza A,A(H1)pdm09,detections,total,49
+SARI virological,EU/EEA,2026-W51,Influenza,Influenza A,A(H3),detections,total,0
+SARI virological,EU/EEA,2026-W51,Influenza,Influenza B,B (unknown),detections,total,2
+SARI virological,EU/EEA,2026-W51,Influenza,Influenza untyped,Influenza untyped,detections,total,27
+SARI virological,EU/EEA,2026-W51,RSV,RSV,RSV,detections,total,43
+SARI virological,EU/EEA,2026-W51,RSV,RSV untyped,NA,detections,total,34
+SARI virological,EU/EEA,2026-W51,RSV,RSV-A,NA,detections,total,6
+SARI virological,EU/EEA,2026-W51,RSV,RSV-B,NA,detections,total,3
+SARI virological,EU/EEA,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,54
 SARI virological,Estonia,2020-W40,Influenza,Influenza,total,detections,total,0
 SARI virological,Estonia,2020-W40,RSV,RSV,RSV,detections,total,0
 SARI virological,Estonia,2020-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,24
@@ -8175,13 +8192,13 @@ SARI virological,Estonia,2026-W38,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,to
 SARI virological,Estonia,2026-W39,Influenza,Influenza,total,detections,total,2
 SARI virological,Estonia,2026-W39,Influenza,Influenza A,A (unknown),detections,total,2
 SARI virological,Estonia,2026-W39,RSV,RSV,RSV,detections,total,0
-SARI virological,Estonia,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,3
+SARI virological,Estonia,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,4
 SARI virological,Estonia,2026-W40,Influenza,Influenza,total,detections,total,3
 SARI virological,Estonia,2026-W40,Influenza,Influenza A,A (unknown),detections,total,3
 SARI virological,Estonia,2026-W40,RSV,RSV,RSV,detections,total,0
 SARI virological,Estonia,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,9
-SARI virological,Estonia,2026-W41,Influenza,Influenza,total,detections,total,7
-SARI virological,Estonia,2026-W41,Influenza,Influenza A,A (unknown),detections,total,7
+SARI virological,Estonia,2026-W41,Influenza,Influenza,total,detections,total,8
+SARI virological,Estonia,2026-W41,Influenza,Influenza A,A (unknown),detections,total,8
 SARI virological,Estonia,2026-W41,RSV,RSV,RSV,detections,total,0
 SARI virological,Estonia,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,5
 SARI virological,Estonia,2026-W42,Influenza,Influenza,total,detections,total,6
@@ -8189,49 +8206,55 @@ SARI virological,Estonia,2026-W42,Influenza,Influenza A,A (unknown),detections,t
 SARI virological,Estonia,2026-W42,RSV,RSV,RSV,detections,total,1
 SARI virological,Estonia,2026-W42,RSV,RSV untyped,NA,detections,total,1
 SARI virological,Estonia,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,4
-SARI virological,Estonia,2026-W43,Influenza,Influenza,total,detections,total,8
-SARI virological,Estonia,2026-W43,Influenza,Influenza A,A (unknown),detections,total,8
+SARI virological,Estonia,2026-W43,Influenza,Influenza,total,detections,total,9
+SARI virological,Estonia,2026-W43,Influenza,Influenza A,A (unknown),detections,total,9
 SARI virological,Estonia,2026-W43,RSV,RSV,RSV,detections,total,1
 SARI virological,Estonia,2026-W43,RSV,RSV untyped,NA,detections,total,1
-SARI virological,Estonia,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,15
-SARI virological,Estonia,2026-W44,Influenza,Influenza,total,detections,total,8
-SARI virological,Estonia,2026-W44,Influenza,Influenza A,A (unknown),detections,total,7
+SARI virological,Estonia,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,17
+SARI virological,Estonia,2026-W44,Influenza,Influenza,total,detections,total,9
+SARI virological,Estonia,2026-W44,Influenza,Influenza A,A (unknown),detections,total,8
 SARI virological,Estonia,2026-W44,Influenza,Influenza B,B (unknown),detections,total,1
 SARI virological,Estonia,2026-W44,RSV,RSV,RSV,detections,total,0
 SARI virological,Estonia,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,20
-SARI virological,Estonia,2026-W45,Influenza,Influenza,total,detections,total,15
-SARI virological,Estonia,2026-W45,Influenza,Influenza A,A (unknown),detections,total,13
+SARI virological,Estonia,2026-W45,Influenza,Influenza,total,detections,total,16
+SARI virological,Estonia,2026-W45,Influenza,Influenza A,A (unknown),detections,total,14
 SARI virological,Estonia,2026-W45,Influenza,Influenza B,B (unknown),detections,total,2
 SARI virological,Estonia,2026-W45,RSV,RSV,RSV,detections,total,2
 SARI virological,Estonia,2026-W45,RSV,RSV untyped,NA,detections,total,2
 SARI virological,Estonia,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,15
-SARI virological,Estonia,2026-W46,Influenza,Influenza,total,detections,total,22
-SARI virological,Estonia,2026-W46,Influenza,Influenza A,A (unknown),detections,total,22
+SARI virological,Estonia,2026-W46,Influenza,Influenza,total,detections,total,23
+SARI virological,Estonia,2026-W46,Influenza,Influenza A,A (unknown),detections,total,23
 SARI virological,Estonia,2026-W46,RSV,RSV,RSV,detections,total,2
 SARI virological,Estonia,2026-W46,RSV,RSV untyped,NA,detections,total,2
 SARI virological,Estonia,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,17
-SARI virological,Estonia,2026-W47,Influenza,Influenza,total,detections,total,40
-SARI virological,Estonia,2026-W47,Influenza,Influenza A,A (unknown),detections,total,40
+SARI virological,Estonia,2026-W47,Influenza,Influenza,total,detections,total,44
+SARI virological,Estonia,2026-W47,Influenza,Influenza A,A (unknown),detections,total,44
 SARI virological,Estonia,2026-W47,RSV,RSV,RSV,detections,total,7
 SARI virological,Estonia,2026-W47,RSV,RSV untyped,NA,detections,total,7
 SARI virological,Estonia,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,16
-SARI virological,Estonia,2026-W48,Influenza,Influenza,total,detections,total,36
-SARI virological,Estonia,2026-W48,Influenza,Influenza A,A (unknown),detections,total,33
+SARI virological,Estonia,2026-W48,Influenza,Influenza,total,detections,total,43
+SARI virological,Estonia,2026-W48,Influenza,Influenza A,A (unknown),detections,total,40
 SARI virological,Estonia,2026-W48,Influenza,Influenza B,B (unknown),detections,total,3
 SARI virological,Estonia,2026-W48,RSV,RSV,RSV,detections,total,2
 SARI virological,Estonia,2026-W48,RSV,RSV untyped,NA,detections,total,2
-SARI virological,Estonia,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,21
-SARI virological,Estonia,2026-W49,Influenza,Influenza,total,detections,total,34
-SARI virological,Estonia,2026-W49,Influenza,Influenza A,A (unknown),detections,total,32
+SARI virological,Estonia,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,26
+SARI virological,Estonia,2026-W49,Influenza,Influenza,total,detections,total,43
+SARI virological,Estonia,2026-W49,Influenza,Influenza A,A (unknown),detections,total,41
 SARI virological,Estonia,2026-W49,Influenza,Influenza B,B (unknown),detections,total,2
 SARI virological,Estonia,2026-W49,RSV,RSV,RSV,detections,total,1
 SARI virological,Estonia,2026-W49,RSV,RSV untyped,NA,detections,total,1
-SARI virological,Estonia,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,19
-SARI virological,Estonia,2026-W50,Influenza,Influenza,total,detections,total,26
-SARI virological,Estonia,2026-W50,Influenza,Influenza A,A (unknown),detections,total,25
-SARI virological,Estonia,2026-W50,Influenza,Influenza B,B (unknown),detections,total,1
-SARI virological,Estonia,2026-W50,RSV,RSV,RSV,detections,total,0
-SARI virological,Estonia,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,12
+SARI virological,Estonia,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,23
+SARI virological,Estonia,2026-W50,Influenza,Influenza,total,detections,total,43
+SARI virological,Estonia,2026-W50,Influenza,Influenza A,A (unknown),detections,total,40
+SARI virological,Estonia,2026-W50,Influenza,Influenza B,B (unknown),detections,total,3
+SARI virological,Estonia,2026-W50,RSV,RSV,RSV,detections,total,1
+SARI virological,Estonia,2026-W50,RSV,RSV untyped,NA,detections,total,1
+SARI virological,Estonia,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,24
+SARI virological,Estonia,2026-W51,Influenza,Influenza,total,detections,total,33
+SARI virological,Estonia,2026-W51,Influenza,Influenza A,A (unknown),detections,total,33
+SARI virological,Estonia,2026-W51,RSV,RSV,RSV,detections,total,1
+SARI virological,Estonia,2026-W51,RSV,RSV untyped,NA,detections,total,1
+SARI virological,Estonia,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,14
 SARI virological,Germany,2020-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,31
 SARI virological,Germany,2020-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,48
 SARI virological,Germany,2020-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,94
@@ -11169,6 +11192,24 @@ SARI virological,Greece,2026-W49,Influenza,Influenza untyped,Influenza untyped,d
 SARI virological,Greece,2026-W49,RSV,RSV,RSV,detections,total,0
 SARI virological,Greece,2026-W49,RSV,RSV untyped,NA,detections,total,0
 SARI virological,Greece,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,8
+SARI virological,Greece,2026-W50,Influenza,Influenza,total,detections,total,12
+SARI virological,Greece,2026-W50,Influenza,Influenza A,A (unknown),detections,total,0
+SARI virological,Greece,2026-W50,Influenza,Influenza A,A(H1)pdm09,detections,total,0
+SARI virological,Greece,2026-W50,Influenza,Influenza A,A(H3),detections,total,0
+SARI virological,Greece,2026-W50,Influenza,Influenza B,B (unknown),detections,total,0
+SARI virological,Greece,2026-W50,Influenza,Influenza untyped,Influenza untyped,detections,total,12
+SARI virological,Greece,2026-W50,RSV,RSV,RSV,detections,total,0
+SARI virological,Greece,2026-W50,RSV,RSV untyped,NA,detections,total,0
+SARI virological,Greece,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,13
+SARI virological,Greece,2026-W51,Influenza,Influenza,total,detections,total,21
+SARI virological,Greece,2026-W51,Influenza,Influenza A,A (unknown),detections,total,0
+SARI virological,Greece,2026-W51,Influenza,Influenza A,A(H1)pdm09,detections,total,0
+SARI virological,Greece,2026-W51,Influenza,Influenza A,A(H3),detections,total,0
+SARI virological,Greece,2026-W51,Influenza,Influenza B,B (unknown),detections,total,0
+SARI virological,Greece,2026-W51,Influenza,Influenza untyped,Influenza untyped,detections,total,21
+SARI virological,Greece,2026-W51,RSV,RSV,RSV,detections,total,2
+SARI virological,Greece,2026-W51,RSV,RSV untyped,NA,detections,total,2
+SARI virological,Greece,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,9
 SARI virological,Iceland,2024-W40,Influenza,Influenza,total,detections,total,0
 SARI virological,Iceland,2024-W40,RSV,RSV,RSV,detections,total,0
 SARI virological,Iceland,2024-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,4
@@ -12819,6 +12860,7 @@ SARI virological,Ireland,2026-W44,Influenza,Influenza A,A (unknown),detections,t
 SARI virological,Ireland,2026-W44,Influenza,Influenza A,A(H1)pdm09,detections,total,2
 SARI virological,Ireland,2026-W44,Influenza,Influenza A,A(H3),detections,total,1
 SARI virological,Ireland,2026-W44,Influenza,Influenza B,B (unknown),detections,total,1
+SARI virological,Ireland,2026-W44,Influenza,Influenza B,B/Vic,detections,total,1
 SARI virological,Ireland,2026-W44,RSV,RSV,RSV,detections,total,3
 SARI virological,Ireland,2026-W44,RSV,RSV untyped,NA,detections,total,1
 SARI virological,Ireland,2026-W44,RSV,RSV-A,NA,detections,total,2
@@ -12835,14 +12877,15 @@ SARI virological,Ireland,2026-W46,Influenza,Influenza,total,detections,total,12
 SARI virological,Ireland,2026-W46,Influenza,Influenza A,A (unknown),detections,total,1
 SARI virological,Ireland,2026-W46,Influenza,Influenza A,A(H1)pdm09,detections,total,9
 SARI virological,Ireland,2026-W46,Influenza,Influenza B,B (unknown),detections,total,2
+SARI virological,Ireland,2026-W46,Influenza,Influenza B,B/Vic,detections,total,2
 SARI virological,Ireland,2026-W46,RSV,RSV,RSV,detections,total,10
 SARI virological,Ireland,2026-W46,RSV,RSV untyped,NA,detections,total,1
 SARI virological,Ireland,2026-W46,RSV,RSV-A,NA,detections,total,6
 SARI virological,Ireland,2026-W46,RSV,RSV-B,NA,detections,total,3
 SARI virological,Ireland,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,7
-SARI virological,Ireland,2026-W47,Influenza,Influenza,total,detections,total,24
+SARI virological,Ireland,2026-W47,Influenza,Influenza,total,detections,total,25
 SARI virological,Ireland,2026-W47,Influenza,Influenza A,A (unknown),detections,total,11
-SARI virological,Ireland,2026-W47,Influenza,Influenza A,A(H1)pdm09,detections,total,13
+SARI virological,Ireland,2026-W47,Influenza,Influenza A,A(H1)pdm09,detections,total,14
 SARI virological,Ireland,2026-W47,RSV,RSV,RSV,detections,total,19
 SARI virological,Ireland,2026-W47,RSV,RSV untyped,NA,detections,total,3
 SARI virological,Ireland,2026-W47,RSV,RSV-A,NA,detections,total,11
@@ -12852,7 +12895,7 @@ SARI virological,Ireland,2026-W48,Influenza,Influenza,total,detections,total,26
 SARI virological,Ireland,2026-W48,Influenza,Influenza A,A (unknown),detections,total,14
 SARI virological,Ireland,2026-W48,Influenza,Influenza A,A(H1)pdm09,detections,total,8
 SARI virological,Ireland,2026-W48,Influenza,Influenza B,B (unknown),detections,total,1
-SARI virological,Ireland,2026-W48,Influenza,Influenza B,B/Vic,detections,total,4
+SARI virological,Ireland,2026-W48,Influenza,Influenza B,B/Vic,detections,total,5
 SARI virological,Ireland,2026-W48,Influenza,Influenza untyped,Influenza untyped,detections,total,1
 SARI virological,Ireland,2026-W48,RSV,RSV,RSV,detections,total,29
 SARI virological,Ireland,2026-W48,RSV,RSV untyped,NA,detections,total,5
@@ -12877,6 +12920,12 @@ SARI virological,Ireland,2026-W50,RSV,RSV untyped,NA,detections,total,29
 SARI virological,Ireland,2026-W50,RSV,RSV-A,NA,detections,total,6
 SARI virological,Ireland,2026-W50,RSV,RSV-B,NA,detections,total,2
 SARI virological,Ireland,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,6
+SARI virological,Ireland,2026-W51,Influenza,Influenza,total,detections,total,28
+SARI virological,Ireland,2026-W51,Influenza,Influenza A,A (unknown),detections,total,27
+SARI virological,Ireland,2026-W51,Influenza,Influenza B,B (unknown),detections,total,1
+SARI virological,Ireland,2026-W51,RSV,RSV,RSV,detections,total,2
+SARI virological,Ireland,2026-W51,RSV,RSV untyped,NA,detections,total,2
+SARI virological,Ireland,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,2
 SARI virological,Latvia,2024-W50,Influenza,Influenza,total,detections,total,29
 SARI virological,Latvia,2024-W50,Influenza,Influenza untyped,Influenza untyped,detections,total,29
 SARI virological,Latvia,2024-W50,RSV,RSV,RSV,detections,total,3
@@ -14927,7 +14976,8 @@ SARI virological,Malta,2023-W05,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,tota
 SARI virological,Malta,2023-W06,Influenza,Influenza,total,detections,total,4
 SARI virological,Malta,2023-W06,Influenza,Influenza A,A(H1)pdm09,detections,total,1
 SARI virological,Malta,2023-W06,Influenza,Influenza B,B (unknown),detections,total,3
-SARI virological,Malta,2023-W06,RSV,RSV,RSV,detections,total,0
+SARI virological,Malta,2023-W06,RSV,RSV,RSV,detections,total,1
+SARI virological,Malta,2023-W06,RSV,RSV untyped,NA,detections,total,1
 SARI virological,Malta,2023-W06,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,1
 SARI virological,Malta,2023-W07,Influenza,Influenza,total,detections,total,7
 SARI virological,Malta,2023-W07,Influenza,Influenza A,A(H1)pdm09,detections,total,2
@@ -15414,7 +15464,7 @@ SARI virological,Malta,2025-W02,Influenza,Influenza,total,detections,total,33
 SARI virological,Malta,2025-W02,Influenza,Influenza A,A (unknown),detections,total,17
 SARI virological,Malta,2025-W02,Influenza,Influenza A,A(H1)pdm09,detections,total,7
 SARI virological,Malta,2025-W02,Influenza,Influenza A,A(H3),detections,total,1
-SARI virological,Malta,2025-W02,Influenza,Influenza B,B (unknown),detections,total,2
+SARI virological,Malta,2025-W02,Influenza,Influenza B,B (unknown),detections,total,3
 SARI virological,Malta,2025-W02,Influenza,Influenza B,B/Vic,detections,total,6
 SARI virological,Malta,2025-W02,RSV,RSV,RSV,detections,total,7
 SARI virological,Malta,2025-W02,RSV,RSV untyped,NA,detections,total,7
@@ -15740,15 +15790,16 @@ SARI virological,Malta,2026-W01,Influenza,Influenza,total,detections,total,35
 SARI virological,Malta,2026-W01,Influenza,Influenza A,A (unknown),detections,total,11
 SARI virological,Malta,2026-W01,Influenza,Influenza A,A(H1)pdm09,detections,total,3
 SARI virological,Malta,2026-W01,Influenza,Influenza A,A(H3),detections,total,21
-SARI virological,Malta,2026-W01,RSV,RSV,RSV,detections,total,2
-SARI virological,Malta,2026-W01,RSV,RSV-A,NA,detections,total,2
+SARI virological,Malta,2026-W01,RSV,RSV,RSV,detections,total,11
+SARI virological,Malta,2026-W01,RSV,RSV-A,NA,detections,total,9
 SARI virological,Malta,2026-W01,RSV,RSV-B,NA,detections,total,2
 SARI virological,Malta,2026-W01,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W02,Influenza,Influenza,total,detections,total,13
 SARI virological,Malta,2026-W02,Influenza,Influenza A,A (unknown),detections,total,4
 SARI virological,Malta,2026-W02,Influenza,Influenza A,A(H1)pdm09,detections,total,3
 SARI virological,Malta,2026-W02,Influenza,Influenza A,A(H3),detections,total,6
-SARI virological,Malta,2026-W02,RSV,RSV,RSV,detections,total,3
+SARI virological,Malta,2026-W02,RSV,RSV,RSV,detections,total,14
+SARI virological,Malta,2026-W02,RSV,RSV-A,NA,detections,total,11
 SARI virological,Malta,2026-W02,RSV,RSV-B,NA,detections,total,3
 SARI virological,Malta,2026-W02,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W03,Influenza,Influenza,total,detections,total,11
@@ -15756,58 +15807,69 @@ SARI virological,Malta,2026-W03,Influenza,Influenza A,A (unknown),detections,tot
 SARI virological,Malta,2026-W03,Influenza,Influenza A,A(H1)pdm09,detections,total,2
 SARI virological,Malta,2026-W03,Influenza,Influenza A,A(H3),detections,total,7
 SARI virological,Malta,2026-W03,Influenza,Influenza untyped,Influenza untyped,detections,total,1
-SARI virological,Malta,2026-W03,RSV,RSV,RSV,detections,total,7
+SARI virological,Malta,2026-W03,RSV,RSV,RSV,detections,total,20
 SARI virological,Malta,2026-W03,RSV,RSV untyped,NA,detections,total,1
-SARI virological,Malta,2026-W03,RSV,RSV-B,NA,detections,total,6
+SARI virological,Malta,2026-W03,RSV,RSV-A,NA,detections,total,13
+SARI virological,Malta,2026-W03,RSV,RSV-B,NA,detections,total,7
 SARI virological,Malta,2026-W03,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W04,Influenza,Influenza,total,detections,total,8
 SARI virological,Malta,2026-W04,Influenza,Influenza A,A (unknown),detections,total,5
 SARI virological,Malta,2026-W04,Influenza,Influenza A,A(H1)pdm09,detections,total,1
 SARI virological,Malta,2026-W04,Influenza,Influenza A,A(H3),detections,total,2
-SARI virological,Malta,2026-W04,RSV,RSV,RSV,detections,total,5
+SARI virological,Malta,2026-W04,RSV,RSV,RSV,detections,total,21
+SARI virological,Malta,2026-W04,RSV,RSV-A,NA,detections,total,16
 SARI virological,Malta,2026-W04,RSV,RSV-B,NA,detections,total,5
 SARI virological,Malta,2026-W04,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W05,Influenza,Influenza,total,detections,total,4
 SARI virological,Malta,2026-W05,Influenza,Influenza A,A (unknown),detections,total,2
 SARI virological,Malta,2026-W05,Influenza,Influenza A,A(H3),detections,total,2
-SARI virological,Malta,2026-W05,RSV,RSV,RSV,detections,total,5
+SARI virological,Malta,2026-W05,RSV,RSV,RSV,detections,total,12
+SARI virological,Malta,2026-W05,RSV,RSV-A,NA,detections,total,7
 SARI virological,Malta,2026-W05,RSV,RSV-B,NA,detections,total,5
 SARI virological,Malta,2026-W05,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W06,Influenza,Influenza,total,detections,total,4
 SARI virological,Malta,2026-W06,Influenza,Influenza A,A (unknown),detections,total,3
 SARI virological,Malta,2026-W06,Influenza,Influenza A,A(H1)pdm09,detections,total,1
-SARI virological,Malta,2026-W06,RSV,RSV,RSV,detections,total,6
-SARI virological,Malta,2026-W06,RSV,RSV-B,NA,detections,total,6
+SARI virological,Malta,2026-W06,RSV,RSV,RSV,detections,total,18
+SARI virological,Malta,2026-W06,RSV,RSV-A,NA,detections,total,12
+SARI virological,Malta,2026-W06,RSV,RSV-B,NA,detections,total,7
 SARI virological,Malta,2026-W06,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W07,Influenza,Influenza,total,detections,total,1
 SARI virological,Malta,2026-W07,Influenza,Influenza A,A (unknown),detections,total,1
-SARI virological,Malta,2026-W07,RSV,RSV,RSV,detections,total,7
-SARI virological,Malta,2026-W07,RSV,RSV-B,NA,detections,total,7
+SARI virological,Malta,2026-W07,RSV,RSV,RSV,detections,total,21
+SARI virological,Malta,2026-W07,RSV,RSV-A,NA,detections,total,14
+SARI virological,Malta,2026-W07,RSV,RSV-B,NA,detections,total,8
 SARI virological,Malta,2026-W07,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W08,Influenza,Influenza,total,detections,total,0
-SARI virological,Malta,2026-W08,RSV,RSV,RSV,detections,total,3
-SARI virological,Malta,2026-W08,RSV,RSV-B,NA,detections,total,3
+SARI virological,Malta,2026-W08,RSV,RSV,RSV,detections,total,11
+SARI virological,Malta,2026-W08,RSV,RSV-A,NA,detections,total,8
+SARI virological,Malta,2026-W08,RSV,RSV-B,NA,detections,total,4
 SARI virological,Malta,2026-W08,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W09,Influenza,Influenza,total,detections,total,1
 SARI virological,Malta,2026-W09,Influenza,Influenza A,A (unknown),detections,total,1
-SARI virological,Malta,2026-W09,RSV,RSV,RSV,detections,total,5
+SARI virological,Malta,2026-W09,RSV,RSV,RSV,detections,total,11
+SARI virological,Malta,2026-W09,RSV,RSV-A,NA,detections,total,6
 SARI virological,Malta,2026-W09,RSV,RSV-B,NA,detections,total,5
 SARI virological,Malta,2026-W09,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W10,Influenza,Influenza,total,detections,total,0
-SARI virological,Malta,2026-W10,RSV,RSV,RSV,detections,total,2
+SARI virological,Malta,2026-W10,RSV,RSV,RSV,detections,total,6
+SARI virological,Malta,2026-W10,RSV,RSV-A,NA,detections,total,4
 SARI virological,Malta,2026-W10,RSV,RSV-B,NA,detections,total,2
 SARI virological,Malta,2026-W10,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W11,Influenza,Influenza,total,detections,total,0
-SARI virological,Malta,2026-W11,RSV,RSV,RSV,detections,total,1
+SARI virological,Malta,2026-W11,RSV,RSV,RSV,detections,total,4
+SARI virological,Malta,2026-W11,RSV,RSV-A,NA,detections,total,3
 SARI virological,Malta,2026-W11,RSV,RSV-B,NA,detections,total,1
 SARI virological,Malta,2026-W11,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W12,Influenza,Influenza,total,detections,total,0
-SARI virological,Malta,2026-W12,RSV,RSV,RSV,detections,total,1
+SARI virological,Malta,2026-W12,RSV,RSV,RSV,detections,total,3
+SARI virological,Malta,2026-W12,RSV,RSV-A,NA,detections,total,2
 SARI virological,Malta,2026-W12,RSV,RSV-B,NA,detections,total,1
 SARI virological,Malta,2026-W12,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W13,Influenza,Influenza,total,detections,total,1
 SARI virological,Malta,2026-W13,Influenza,Influenza A,A(H1)pdm09,detections,total,1
-SARI virological,Malta,2026-W13,RSV,RSV,RSV,detections,total,0
+SARI virological,Malta,2026-W13,RSV,RSV,RSV,detections,total,5
+SARI virological,Malta,2026-W13,RSV,RSV-A,NA,detections,total,5
 SARI virological,Malta,2026-W13,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W14,Influenza,Influenza,total,detections,total,0
 SARI virological,Malta,2026-W14,RSV,RSV,RSV,detections,total,1
@@ -15829,7 +15891,8 @@ SARI virological,Malta,2026-W17,RSV,RSV,RSV,detections,total,0
 SARI virological,Malta,2026-W17,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W18,Influenza,Influenza,total,detections,total,1
 SARI virological,Malta,2026-W18,Influenza,Influenza A,A (unknown),detections,total,1
-SARI virological,Malta,2026-W18,RSV,RSV,RSV,detections,total,1
+SARI virological,Malta,2026-W18,RSV,RSV,RSV,detections,total,2
+SARI virological,Malta,2026-W18,RSV,RSV-A,NA,detections,total,1
 SARI virological,Malta,2026-W18,RSV,RSV-B,NA,detections,total,1
 SARI virological,Malta,2026-W18,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Malta,2026-W19,Influenza,Influenza,total,detections,total,0
@@ -15963,23 +16026,30 @@ SARI virological,Malta,2026-W46,Influenza,Influenza A,A(H1)pdm09,detections,tota
 SARI virological,Malta,2026-W46,RSV,RSV,RSV,detections,total,0
 SARI virological,Malta,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,4
 SARI virological,Malta,2026-W47,Influenza,Influenza,total,detections,total,7
-SARI virological,Malta,2026-W47,Influenza,Influenza A,A (unknown),detections,total,6
-SARI virological,Malta,2026-W47,Influenza,Influenza A,A(H1)pdm09,detections,total,1
+SARI virological,Malta,2026-W47,Influenza,Influenza A,A (unknown),detections,total,2
+SARI virological,Malta,2026-W47,Influenza,Influenza A,A(H1)pdm09,detections,total,5
 SARI virological,Malta,2026-W47,RSV,RSV,RSV,detections,total,0
 SARI virological,Malta,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,2
 SARI virological,Malta,2026-W48,Influenza,Influenza,total,detections,total,3
 SARI virological,Malta,2026-W48,Influenza,Influenza A,A (unknown),detections,total,2
-SARI virological,Malta,2026-W48,Influenza,Influenza A,A(H1)pdm09,detections,total,1
+SARI virological,Malta,2026-W48,Influenza,Influenza A,A(H1)pdm09,detections,total,3
 SARI virological,Malta,2026-W48,RSV,RSV,RSV,detections,total,0
 SARI virological,Malta,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,1
 SARI virological,Malta,2026-W49,Influenza,Influenza,total,detections,total,6
-SARI virological,Malta,2026-W49,Influenza,Influenza A,A (unknown),detections,total,6
+SARI virological,Malta,2026-W49,Influenza,Influenza A,A (unknown),detections,total,3
+SARI virological,Malta,2026-W49,Influenza,Influenza A,A(H1)pdm09,detections,total,3
 SARI virological,Malta,2026-W49,RSV,RSV,RSV,detections,total,0
 SARI virological,Malta,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,1
-SARI virological,Malta,2026-W50,Influenza,Influenza,total,detections,total,4
-SARI virological,Malta,2026-W50,Influenza,Influenza A,A (unknown),detections,total,4
+SARI virological,Malta,2026-W50,Influenza,Influenza,total,detections,total,6
+SARI virological,Malta,2026-W50,Influenza,Influenza A,A (unknown),detections,total,6
 SARI virological,Malta,2026-W50,RSV,RSV,RSV,detections,total,0
 SARI virological,Malta,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,1
+SARI virological,Malta,2026-W51,Influenza,Influenza,total,detections,total,3
+SARI virological,Malta,2026-W51,Influenza,Influenza A,A (unknown),detections,total,2
+SARI virological,Malta,2026-W51,Influenza,Influenza untyped,Influenza untyped,detections,total,1
+SARI virological,Malta,2026-W51,RSV,RSV,RSV,detections,total,3
+SARI virological,Malta,2026-W51,RSV,RSV untyped,NA,detections,total,3
+SARI virological,Malta,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,2
 SARI virological,Norway,2022-W25,Influenza,Influenza,total,detections,total,0
 SARI virological,Norway,2022-W26,Influenza,Influenza,total,detections,total,0
 SARI virological,Norway,2022-W27,Influenza,Influenza,total,detections,total,2
@@ -17417,11 +17487,16 @@ SARI virological,Romania,2026-W49,Influenza,Influenza A,A (unknown),detections,t
 SARI virological,Romania,2026-W49,Influenza,Influenza A,A(H1)pdm09,detections,total,8
 SARI virological,Romania,2026-W49,RSV,RSV,RSV,detections,total,0
 SARI virological,Romania,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
-SARI virological,Romania,2026-W50,Influenza,Influenza,total,detections,total,4
+SARI virological,Romania,2026-W50,Influenza,Influenza,total,detections,total,5
 SARI virological,Romania,2026-W50,Influenza,Influenza A,A (unknown),detections,total,2
-SARI virological,Romania,2026-W50,Influenza,Influenza A,A(H1)pdm09,detections,total,2
+SARI virological,Romania,2026-W50,Influenza,Influenza A,A(H1)pdm09,detections,total,3
 SARI virological,Romania,2026-W50,RSV,RSV,RSV,detections,total,0
 SARI virological,Romania,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,1
+SARI virological,Romania,2026-W51,Influenza,Influenza,total,detections,total,9
+SARI virological,Romania,2026-W51,Influenza,Influenza A,A (unknown),detections,total,3
+SARI virological,Romania,2026-W51,Influenza,Influenza A,A(H1)pdm09,detections,total,6
+SARI virological,Romania,2026-W51,RSV,RSV,RSV,detections,total,0
+SARI virological,Romania,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,0
 SARI virological,Slovakia,2022-W47,Influenza,Influenza,total,detections,total,1
 SARI virological,Slovakia,2022-W47,Influenza,Influenza A,A (unknown),detections,total,1
 SARI virological,Slovakia,2022-W47,RSV,RSV,RSV,detections,total,1
@@ -19440,8 +19515,8 @@ SARI virological,Spain,2026-W45,RSV,RSV-A,NA,detections,total,1
 SARI virological,Spain,2026-W45,RSV,RSV-B,NA,detections,total,2
 SARI virological,Spain,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,45
 SARI virological,Spain,2026-W46,Influenza,Influenza,total,detections,total,48
-SARI virological,Spain,2026-W46,Influenza,Influenza A,A (unknown),detections,total,31
-SARI virological,Spain,2026-W46,Influenza,Influenza A,A(H1)pdm09,detections,total,9
+SARI virological,Spain,2026-W46,Influenza,Influenza A,A (unknown),detections,total,30
+SARI virological,Spain,2026-W46,Influenza,Influenza A,A(H1)pdm09,detections,total,10
 SARI virological,Spain,2026-W46,Influenza,Influenza A,A(H3),detections,total,1
 SARI virological,Spain,2026-W46,Influenza,Influenza untyped,Influenza untyped,detections,total,7
 SARI virological,Spain,2026-W46,RSV,RSV,RSV,detections,total,5
@@ -19449,9 +19524,9 @@ SARI virological,Spain,2026-W46,RSV,RSV untyped,NA,detections,total,2
 SARI virological,Spain,2026-W46,RSV,RSV-A,NA,detections,total,2
 SARI virological,Spain,2026-W46,RSV,RSV-B,NA,detections,total,1
 SARI virological,Spain,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,36
-SARI virological,Spain,2026-W47,Influenza,Influenza,total,detections,total,29
+SARI virological,Spain,2026-W47,Influenza,Influenza,total,detections,total,30
 SARI virological,Spain,2026-W47,Influenza,Influenza A,A (unknown),detections,total,13
-SARI virological,Spain,2026-W47,Influenza,Influenza A,A(H1)pdm09,detections,total,6
+SARI virological,Spain,2026-W47,Influenza,Influenza A,A(H1)pdm09,detections,total,7
 SARI virological,Spain,2026-W47,Influenza,Influenza A,A(H3),detections,total,1
 SARI virological,Spain,2026-W47,Influenza,Influenza B,B (unknown),detections,total,1
 SARI virological,Spain,2026-W47,Influenza,Influenza untyped,Influenza untyped,detections,total,8
@@ -19471,24 +19546,34 @@ SARI virological,Spain,2026-W48,RSV,RSV untyped,NA,detections,total,11
 SARI virological,Spain,2026-W48,RSV,RSV-A,NA,detections,total,2
 SARI virological,Spain,2026-W48,RSV,RSV-B,NA,detections,total,3
 SARI virological,Spain,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,21
-SARI virological,Spain,2026-W49,Influenza,Influenza,total,detections,total,45
-SARI virological,Spain,2026-W49,Influenza,Influenza A,A (unknown),detections,total,27
+SARI virological,Spain,2026-W49,Influenza,Influenza,total,detections,total,47
+SARI virological,Spain,2026-W49,Influenza,Influenza A,A (unknown),detections,total,29
 SARI virological,Spain,2026-W49,Influenza,Influenza A,A(H1)pdm09,detections,total,14
 SARI virological,Spain,2026-W49,Influenza,Influenza untyped,Influenza untyped,detections,total,4
 SARI virological,Spain,2026-W49,RSV,RSV,RSV,detections,total,30
 SARI virological,Spain,2026-W49,RSV,RSV untyped,NA,detections,total,23
 SARI virological,Spain,2026-W49,RSV,RSV-A,NA,detections,total,2
 SARI virological,Spain,2026-W49,RSV,RSV-B,NA,detections,total,5
-SARI virological,Spain,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,20
-SARI virological,Spain,2026-W50,Influenza,Influenza,total,detections,total,55
-SARI virological,Spain,2026-W50,Influenza,Influenza A,A (unknown),detections,total,28
-SARI virological,Spain,2026-W50,Influenza,Influenza A,A(H1)pdm09,detections,total,20
-SARI virological,Spain,2026-W50,Influenza,Influenza untyped,Influenza untyped,detections,total,7
+SARI virological,Spain,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,22
+SARI virological,Spain,2026-W50,Influenza,Influenza,total,detections,total,64
+SARI virological,Spain,2026-W50,Influenza,Influenza A,A (unknown),detections,total,34
+SARI virological,Spain,2026-W50,Influenza,Influenza A,A(H1)pdm09,detections,total,22
+SARI virological,Spain,2026-W50,Influenza,Influenza untyped,Influenza untyped,detections,total,8
 SARI virological,Spain,2026-W50,RSV,RSV,RSV,detections,total,38
 SARI virological,Spain,2026-W50,RSV,RSV untyped,NA,detections,total,28
 SARI virological,Spain,2026-W50,RSV,RSV-A,NA,detections,total,4
 SARI virological,Spain,2026-W50,RSV,RSV-B,NA,detections,total,6
-SARI virological,Spain,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,29
+SARI virological,Spain,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,34
+SARI virological,Spain,2026-W51,Influenza,Influenza,total,detections,total,121
+SARI virological,Spain,2026-W51,Influenza,Influenza A,A (unknown),detections,total,72
+SARI virological,Spain,2026-W51,Influenza,Influenza A,A(H1)pdm09,detections,total,43
+SARI virological,Spain,2026-W51,Influenza,Influenza B,B (unknown),detections,total,1
+SARI virological,Spain,2026-W51,Influenza,Influenza untyped,Influenza untyped,detections,total,5
+SARI virological,Spain,2026-W51,RSV,RSV,RSV,detections,total,35
+SARI virological,Spain,2026-W51,RSV,RSV untyped,NA,detections,total,26
+SARI virological,Spain,2026-W51,RSV,RSV-A,NA,detections,total,6
+SARI virological,Spain,2026-W51,RSV,RSV-B,NA,detections,total,3
+SARI virological,Spain,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,detections,total,27
 SARI virological,Belgium,2021-W03,Influenza,Influenza,total,positivity,total,0
 SARI virological,Belgium,2021-W03,RSV,RSV,RSV,positivity,total,0
 SARI virological,Belgium,2021-W03,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,33.3
@@ -21242,6 +21327,8 @@ SARI virological,Cyprus,2026-W48,Influenza,Influenza,total,positivity,total,0
 SARI virological,Cyprus,2026-W48,RSV,RSV,RSV,positivity,total,0
 SARI virological,Cyprus,2026-W49,Influenza,Influenza,total,positivity,total,8.5
 SARI virological,Cyprus,2026-W49,RSV,RSV,RSV,positivity,total,1.7
+SARI virological,Cyprus,2026-W50,Influenza,Influenza,total,positivity,total,9.8
+SARI virological,Cyprus,2026-W50,RSV,RSV,RSV,positivity,total,0
 SARI virological,Denmark,2024-W21,Influenza,Influenza,total,positivity,total,0.7
 SARI virological,Denmark,2024-W21,RSV,RSV,RSV,positivity,total,0
 SARI virological,Denmark,2024-W21,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,4.1
@@ -22011,7 +22098,7 @@ SARI virological,EU/EEA,2023-W05,Influenza,Influenza,total,positivity,total,14.1
 SARI virological,EU/EEA,2023-W05,RSV,RSV,RSV,positivity,total,11.3
 SARI virological,EU/EEA,2023-W05,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,19
 SARI virological,EU/EEA,2023-W06,Influenza,Influenza,total,positivity,total,14.8
-SARI virological,EU/EEA,2023-W06,RSV,RSV,RSV,positivity,total,6.4
+SARI virological,EU/EEA,2023-W06,RSV,RSV,RSV,positivity,total,6.5
 SARI virological,EU/EEA,2023-W06,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,20.7
 SARI virological,EU/EEA,2023-W07,Influenza,Influenza,total,positivity,total,13.8
 SARI virological,EU/EEA,2023-W07,RSV,RSV,RSV,positivity,total,6.5
@@ -22464,43 +22551,43 @@ SARI virological,EU/EEA,2025-W52,Influenza,Influenza,total,positivity,total,38.1
 SARI virological,EU/EEA,2025-W52,RSV,RSV,RSV,positivity,total,8.7
 SARI virological,EU/EEA,2025-W52,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,5.8
 SARI virological,EU/EEA,2026-W01,Influenza,Influenza,total,positivity,total,36.6
-SARI virological,EU/EEA,2026-W01,RSV,RSV,RSV,positivity,total,8.9
+SARI virological,EU/EEA,2026-W01,RSV,RSV,RSV,positivity,total,9
 SARI virological,EU/EEA,2026-W01,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,4.9
 SARI virological,EU/EEA,2026-W02,Influenza,Influenza,total,positivity,total,31.4
-SARI virological,EU/EEA,2026-W02,RSV,RSV,RSV,positivity,total,8.5
+SARI virological,EU/EEA,2026-W02,RSV,RSV,RSV,positivity,total,8.7
 SARI virological,EU/EEA,2026-W02,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,4.2
 SARI virological,EU/EEA,2026-W03,Influenza,Influenza,total,positivity,total,31.7
-SARI virological,EU/EEA,2026-W03,RSV,RSV,RSV,positivity,total,11.8
+SARI virological,EU/EEA,2026-W03,RSV,RSV,RSV,positivity,total,12.1
 SARI virological,EU/EEA,2026-W03,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,3.8
 SARI virological,EU/EEA,2026-W04,Influenza,Influenza,total,positivity,total,32
-SARI virological,EU/EEA,2026-W04,RSV,RSV,RSV,positivity,total,13.4
+SARI virological,EU/EEA,2026-W04,RSV,RSV,RSV,positivity,total,13.8
 SARI virological,EU/EEA,2026-W04,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,4
 SARI virological,EU/EEA,2026-W05,Influenza,Influenza,total,positivity,total,34.7
-SARI virological,EU/EEA,2026-W05,RSV,RSV,RSV,positivity,total,13.9
+SARI virological,EU/EEA,2026-W05,RSV,RSV,RSV,positivity,total,14
 SARI virological,EU/EEA,2026-W05,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,3.8
 SARI virological,EU/EEA,2026-W06,Influenza,Influenza,total,positivity,total,36.6
-SARI virological,EU/EEA,2026-W06,RSV,RSV,RSV,positivity,total,13.6
+SARI virological,EU/EEA,2026-W06,RSV,RSV,RSV,positivity,total,13.8
 SARI virological,EU/EEA,2026-W06,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,3.1
 SARI virological,EU/EEA,2026-W07,Influenza,Influenza,total,positivity,total,34.4
-SARI virological,EU/EEA,2026-W07,RSV,RSV,RSV,positivity,total,16.1
+SARI virological,EU/EEA,2026-W07,RSV,RSV,RSV,positivity,total,16.3
 SARI virological,EU/EEA,2026-W07,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,3.2
 SARI virological,EU/EEA,2026-W08,Influenza,Influenza,total,positivity,total,27.6
-SARI virological,EU/EEA,2026-W08,RSV,RSV,RSV,positivity,total,17.8
+SARI virological,EU/EEA,2026-W08,RSV,RSV,RSV,positivity,total,17.9
 SARI virological,EU/EEA,2026-W08,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,2.7
 SARI virological,EU/EEA,2026-W09,Influenza,Influenza,total,positivity,total,23
-SARI virological,EU/EEA,2026-W09,RSV,RSV,RSV,positivity,total,19.6
+SARI virological,EU/EEA,2026-W09,RSV,RSV,RSV,positivity,total,19.7
 SARI virological,EU/EEA,2026-W09,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,2.6
 SARI virological,EU/EEA,2026-W10,Influenza,Influenza,total,positivity,total,14.4
-SARI virological,EU/EEA,2026-W10,RSV,RSV,RSV,positivity,total,20.3
+SARI virological,EU/EEA,2026-W10,RSV,RSV,RSV,positivity,total,20.4
 SARI virological,EU/EEA,2026-W10,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,2.9
 SARI virological,EU/EEA,2026-W11,Influenza,Influenza,total,positivity,total,10.2
-SARI virological,EU/EEA,2026-W11,RSV,RSV,RSV,positivity,total,19.5
+SARI virological,EU/EEA,2026-W11,RSV,RSV,RSV,positivity,total,19.6
 SARI virological,EU/EEA,2026-W11,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,2.5
 SARI virological,EU/EEA,2026-W12,Influenza,Influenza,total,positivity,total,7
-SARI virological,EU/EEA,2026-W12,RSV,RSV,RSV,positivity,total,18
+SARI virological,EU/EEA,2026-W12,RSV,RSV,RSV,positivity,total,18.1
 SARI virological,EU/EEA,2026-W12,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,2.1
 SARI virological,EU/EEA,2026-W13,Influenza,Influenza,total,positivity,total,4.2
-SARI virological,EU/EEA,2026-W13,RSV,RSV,RSV,positivity,total,16.4
+SARI virological,EU/EEA,2026-W13,RSV,RSV,RSV,positivity,total,16.5
 SARI virological,EU/EEA,2026-W13,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,1.8
 SARI virological,EU/EEA,2026-W14,Influenza,Influenza,total,positivity,total,3.7
 SARI virological,EU/EEA,2026-W14,RSV,RSV,RSV,positivity,total,13.5
@@ -22579,40 +22666,43 @@ SARI virological,EU/EEA,2026-W38,RSV,RSV,RSV,positivity,total,0.2
 SARI virological,EU/EEA,2026-W38,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,5.9
 SARI virological,EU/EEA,2026-W39,Influenza,Influenza,total,positivity,total,4.4
 SARI virological,EU/EEA,2026-W39,RSV,RSV,RSV,positivity,total,0.1
-SARI virological,EU/EEA,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,7.3
+SARI virological,EU/EEA,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,7.4
 SARI virological,EU/EEA,2026-W40,Influenza,Influenza,total,positivity,total,4.8
 SARI virological,EU/EEA,2026-W40,RSV,RSV,RSV,positivity,total,0.4
 SARI virological,EU/EEA,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,10.1
-SARI virological,EU/EEA,2026-W41,Influenza,Influenza,total,positivity,total,5.1
+SARI virological,EU/EEA,2026-W41,Influenza,Influenza,total,positivity,total,5.2
 SARI virological,EU/EEA,2026-W41,RSV,RSV,RSV,positivity,total,0.5
 SARI virological,EU/EEA,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8.4
 SARI virological,EU/EEA,2026-W42,Influenza,Influenza,total,positivity,total,4.9
 SARI virological,EU/EEA,2026-W42,RSV,RSV,RSV,positivity,total,0.7
-SARI virological,EU/EEA,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8.8
+SARI virological,EU/EEA,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8.9
 SARI virological,EU/EEA,2026-W43,Influenza,Influenza,total,positivity,total,6
 SARI virological,EU/EEA,2026-W43,RSV,RSV,RSV,positivity,total,1.1
-SARI virological,EU/EEA,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,7.6
-SARI virological,EU/EEA,2026-W44,Influenza,Influenza,total,positivity,total,8.2
+SARI virological,EU/EEA,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,7.7
+SARI virological,EU/EEA,2026-W44,Influenza,Influenza,total,positivity,total,8.3
 SARI virological,EU/EEA,2026-W44,RSV,RSV,RSV,positivity,total,1.1
 SARI virological,EU/EEA,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,9.4
 SARI virological,EU/EEA,2026-W45,Influenza,Influenza,total,positivity,total,9.5
 SARI virological,EU/EEA,2026-W45,RSV,RSV,RSV,positivity,total,1.1
 SARI virological,EU/EEA,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,7.8
-SARI virological,EU/EEA,2026-W46,Influenza,Influenza,total,positivity,total,12
+SARI virological,EU/EEA,2026-W46,Influenza,Influenza,total,positivity,total,12.1
 SARI virological,EU/EEA,2026-W46,RSV,RSV,RSV,positivity,total,1.8
 SARI virological,EU/EEA,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8.2
-SARI virological,EU/EEA,2026-W47,Influenza,Influenza,total,positivity,total,15.7
+SARI virological,EU/EEA,2026-W47,Influenza,Influenza,total,positivity,total,15.9
 SARI virological,EU/EEA,2026-W47,RSV,RSV,RSV,positivity,total,3
-SARI virological,EU/EEA,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,9.1
-SARI virological,EU/EEA,2026-W48,Influenza,Influenza,total,positivity,total,19
+SARI virological,EU/EEA,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,9
+SARI virological,EU/EEA,2026-W48,Influenza,Influenza,total,positivity,total,19.1
 SARI virological,EU/EEA,2026-W48,RSV,RSV,RSV,positivity,total,4
-SARI virological,EU/EEA,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,9
-SARI virological,EU/EEA,2026-W49,Influenza,Influenza,total,positivity,total,27.3
+SARI virological,EU/EEA,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,9.1
+SARI virological,EU/EEA,2026-W49,Influenza,Influenza,total,positivity,total,27.2
 SARI virological,EU/EEA,2026-W49,RSV,RSV,RSV,positivity,total,4.1
 SARI virological,EU/EEA,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,11.6
 SARI virological,EU/EEA,2026-W50,Influenza,Influenza,total,positivity,total,19.7
-SARI virological,EU/EEA,2026-W50,RSV,RSV,RSV,positivity,total,6.5
-SARI virological,EU/EEA,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8.1
+SARI virological,EU/EEA,2026-W50,RSV,RSV,RSV,positivity,total,5.6
+SARI virological,EU/EEA,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,9
+SARI virological,EU/EEA,2026-W51,Influenza,Influenza,total,positivity,total,25.3
+SARI virological,EU/EEA,2026-W51,RSV,RSV,RSV,positivity,total,5.3
+SARI virological,EU/EEA,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,6.4
 SARI virological,Estonia,2020-W40,Influenza,Influenza,total,positivity,total,0
 SARI virological,Estonia,2020-W40,RSV,RSV,RSV,positivity,total,0
 SARI virological,Estonia,2020-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,32.9
@@ -23539,7 +23629,7 @@ SARI virological,Estonia,2026-W34,RSV,RSV,RSV,positivity,total,0
 SARI virological,Estonia,2026-W34,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,1.5
 SARI virological,Estonia,2026-W35,Influenza,Influenza,total,positivity,total,1.4
 SARI virological,Estonia,2026-W35,RSV,RSV,RSV,positivity,total,1.5
-SARI virological,Estonia,2026-W35,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8.7
+SARI virological,Estonia,2026-W35,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8.6
 SARI virological,Estonia,2026-W36,Influenza,Influenza,total,positivity,total,2.5
 SARI virological,Estonia,2026-W36,RSV,RSV,RSV,positivity,total,1.3
 SARI virological,Estonia,2026-W36,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,2.6
@@ -23551,40 +23641,43 @@ SARI virological,Estonia,2026-W38,RSV,RSV,RSV,positivity,total,1.2
 SARI virological,Estonia,2026-W38,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,3.1
 SARI virological,Estonia,2026-W39,Influenza,Influenza,total,positivity,total,1.6
 SARI virological,Estonia,2026-W39,RSV,RSV,RSV,positivity,total,0
-SARI virological,Estonia,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,2.5
+SARI virological,Estonia,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,3.3
 SARI virological,Estonia,2026-W40,Influenza,Influenza,total,positivity,total,2
 SARI virological,Estonia,2026-W40,RSV,RSV,RSV,positivity,total,0
 SARI virological,Estonia,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,6.2
-SARI virological,Estonia,2026-W41,Influenza,Influenza,total,positivity,total,5.3
+SARI virological,Estonia,2026-W41,Influenza,Influenza,total,positivity,total,6
 SARI virological,Estonia,2026-W41,RSV,RSV,RSV,positivity,total,0
 SARI virological,Estonia,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,4
-SARI virological,Estonia,2026-W42,Influenza,Influenza,total,positivity,total,4.8
+SARI virological,Estonia,2026-W42,Influenza,Influenza,total,positivity,total,4.7
 SARI virological,Estonia,2026-W42,RSV,RSV,RSV,positivity,total,0.9
 SARI virological,Estonia,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,3.3
-SARI virological,Estonia,2026-W43,Influenza,Influenza,total,positivity,total,5.8
-SARI virological,Estonia,2026-W43,RSV,RSV,RSV,positivity,total,0.9
-SARI virological,Estonia,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,11.4
-SARI virological,Estonia,2026-W44,Influenza,Influenza,total,positivity,total,5.5
+SARI virological,Estonia,2026-W43,Influenza,Influenza,total,positivity,total,6.3
+SARI virological,Estonia,2026-W43,RSV,RSV,RSV,positivity,total,0.8
+SARI virological,Estonia,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,12.5
+SARI virological,Estonia,2026-W44,Influenza,Influenza,total,positivity,total,6.1
 SARI virological,Estonia,2026-W44,RSV,RSV,RSV,positivity,total,0
-SARI virological,Estonia,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,14
-SARI virological,Estonia,2026-W45,Influenza,Influenza,total,positivity,total,13.9
-SARI virological,Estonia,2026-W45,RSV,RSV,RSV,positivity,total,2.2
-SARI virological,Estonia,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,14.2
-SARI virological,Estonia,2026-W46,Influenza,Influenza,total,positivity,total,14.5
+SARI virological,Estonia,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,13.8
+SARI virological,Estonia,2026-W45,Influenza,Influenza,total,positivity,total,14.4
+SARI virological,Estonia,2026-W45,RSV,RSV,RSV,positivity,total,2.1
+SARI virological,Estonia,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,13.8
+SARI virological,Estonia,2026-W46,Influenza,Influenza,total,positivity,total,14.8
 SARI virological,Estonia,2026-W46,RSV,RSV,RSV,positivity,total,1.6
-SARI virological,Estonia,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,11.3
-SARI virological,Estonia,2026-W47,Influenza,Influenza,total,positivity,total,26.5
-SARI virological,Estonia,2026-W47,RSV,RSV,RSV,positivity,total,5.3
-SARI virological,Estonia,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,10.8
-SARI virological,Estonia,2026-W48,Influenza,Influenza,total,positivity,total,22.2
-SARI virological,Estonia,2026-W48,RSV,RSV,RSV,positivity,total,1.4
-SARI virological,Estonia,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,13.2
-SARI virological,Estonia,2026-W49,Influenza,Influenza,total,positivity,total,28.8
-SARI virological,Estonia,2026-W49,RSV,RSV,RSV,positivity,total,1
-SARI virological,Estonia,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,16.2
-SARI virological,Estonia,2026-W50,Influenza,Influenza,total,positivity,total,41.3
-SARI virological,Estonia,2026-W50,RSV,RSV,RSV,positivity,total,0
-SARI virological,Estonia,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,19.4
+SARI virological,Estonia,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,11.1
+SARI virological,Estonia,2026-W47,Influenza,Influenza,total,positivity,total,27.8
+SARI virological,Estonia,2026-W47,RSV,RSV,RSV,positivity,total,5.1
+SARI virological,Estonia,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,10.5
+SARI virological,Estonia,2026-W48,Influenza,Influenza,total,positivity,total,23.1
+SARI virological,Estonia,2026-W48,RSV,RSV,RSV,positivity,total,1.3
+SARI virological,Estonia,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,14.4
+SARI virological,Estonia,2026-W49,Influenza,Influenza,total,positivity,total,28.1
+SARI virological,Estonia,2026-W49,RSV,RSV,RSV,positivity,total,0.7
+SARI virological,Estonia,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,15.2
+SARI virological,Estonia,2026-W50,Influenza,Influenza,total,positivity,total,33.1
+SARI virological,Estonia,2026-W50,RSV,RSV,RSV,positivity,total,0.9
+SARI virological,Estonia,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,18.6
+SARI virological,Estonia,2026-W51,Influenza,Influenza,total,positivity,total,43.4
+SARI virological,Estonia,2026-W51,RSV,RSV,RSV,positivity,total,1.8
+SARI virological,Estonia,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,18.9
 SARI virological,Germany,2020-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,10.1
 SARI virological,Germany,2020-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,14.2
 SARI virological,Germany,2020-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,26.8
@@ -24800,6 +24893,12 @@ SARI virological,Greece,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,tot
 SARI virological,Greece,2026-W49,Influenza,Influenza,total,positivity,total,15.4
 SARI virological,Greece,2026-W49,RSV,RSV,RSV,positivity,total,0
 SARI virological,Greece,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,20.5
+SARI virological,Greece,2026-W50,Influenza,Influenza,total,positivity,total,19.4
+SARI virological,Greece,2026-W50,RSV,RSV,RSV,positivity,total,0
+SARI virological,Greece,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,21
+SARI virological,Greece,2026-W51,Influenza,Influenza,total,positivity,total,27.6
+SARI virological,Greece,2026-W51,RSV,RSV,RSV,positivity,total,2.6
+SARI virological,Greece,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,11.8
 SARI virological,Iceland,2024-W40,Influenza,Influenza,total,positivity,total,0
 SARI virological,Iceland,2024-W40,RSV,RSV,RSV,positivity,total,0
 SARI virological,Iceland,2024-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,100
@@ -25838,19 +25937,19 @@ SARI virological,Ireland,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,to
 SARI virological,Ireland,2026-W42,Influenza,Influenza,total,positivity,total,8.8
 SARI virological,Ireland,2026-W42,RSV,RSV,RSV,positivity,total,3.5
 SARI virological,Ireland,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,10.5
-SARI virological,Ireland,2026-W43,Influenza,Influenza,total,positivity,total,8
-SARI virological,Ireland,2026-W43,RSV,RSV,RSV,positivity,total,4.6
-SARI virological,Ireland,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,5.7
+SARI virological,Ireland,2026-W43,Influenza,Influenza,total,positivity,total,8.1
+SARI virological,Ireland,2026-W43,RSV,RSV,RSV,positivity,total,4.7
+SARI virological,Ireland,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,5.8
 SARI virological,Ireland,2026-W44,Influenza,Influenza,total,positivity,total,11.4
 SARI virological,Ireland,2026-W44,RSV,RSV,RSV,positivity,total,4.3
 SARI virological,Ireland,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8.6
 SARI virological,Ireland,2026-W45,Influenza,Influenza,total,positivity,total,16.1
 SARI virological,Ireland,2026-W45,RSV,RSV,RSV,positivity,total,5.7
 SARI virological,Ireland,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,6.9
-SARI virological,Ireland,2026-W46,Influenza,Influenza,total,positivity,total,12.4
-SARI virological,Ireland,2026-W46,RSV,RSV,RSV,positivity,total,10.3
-SARI virological,Ireland,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,7.2
-SARI virological,Ireland,2026-W47,Influenza,Influenza,total,positivity,total,22.4
+SARI virological,Ireland,2026-W46,Influenza,Influenza,total,positivity,total,12.6
+SARI virological,Ireland,2026-W46,RSV,RSV,RSV,positivity,total,10.5
+SARI virological,Ireland,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,7.4
+SARI virological,Ireland,2026-W47,Influenza,Influenza,total,positivity,total,23.4
 SARI virological,Ireland,2026-W47,RSV,RSV,RSV,positivity,total,17.9
 SARI virological,Ireland,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,3.8
 SARI virological,Ireland,2026-W48,Influenza,Influenza,total,positivity,total,21
@@ -25862,6 +25961,9 @@ SARI virological,Ireland,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,to
 SARI virological,Ireland,2026-W50,Influenza,Influenza,total,positivity,total,24.1
 SARI virological,Ireland,2026-W50,RSV,RSV,RSV,positivity,total,25.3
 SARI virological,Ireland,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,4.1
+SARI virological,Ireland,2026-W51,Influenza,Influenza,total,positivity,total,34.1
+SARI virological,Ireland,2026-W51,RSV,RSV,RSV,positivity,total,2.4
+SARI virological,Ireland,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,2.4
 SARI virological,Latvia,2024-W50,Influenza,Influenza,total,positivity,total,8.5
 SARI virological,Latvia,2024-W50,RSV,RSV,RSV,positivity,total,9.7
 SARI virological,Latvia,2024-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,1.8
@@ -26957,8 +27059,8 @@ SARI virological,Malta,2023-W04,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,tota
 SARI virological,Malta,2023-W05,Influenza,Influenza,total,positivity,total,6.2
 SARI virological,Malta,2023-W05,RSV,RSV,RSV,positivity,total,0
 SARI virological,Malta,2023-W05,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
-SARI virological,Malta,2023-W06,Influenza,Influenza,total,positivity,total,9.1
-SARI virological,Malta,2023-W06,RSV,RSV,RSV,positivity,total,0
+SARI virological,Malta,2023-W06,Influenza,Influenza,total,positivity,total,8.9
+SARI virological,Malta,2023-W06,RSV,RSV,RSV,positivity,total,2.2
 SARI virological,Malta,2023-W06,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,50
 SARI virological,Malta,2023-W07,Influenza,Influenza,total,positivity,total,13.5
 SARI virological,Malta,2023-W07,RSV,RSV,RSV,positivity,total,0
@@ -27003,8 +27105,8 @@ SARI virological,Malta,2023-W20,Influenza,Influenza,total,positivity,total,0
 SARI virological,Malta,2023-W20,RSV,RSV,RSV,positivity,total,8.8
 SARI virological,Malta,2023-W20,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,2.9
 SARI virological,Malta,2023-W21,Influenza,Influenza,total,positivity,total,0
-SARI virological,Malta,2023-W21,RSV,RSV,RSV,positivity,total,16.7
-SARI virological,Malta,2023-W21,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8
+SARI virological,Malta,2023-W21,RSV,RSV,RSV,positivity,total,17.4
+SARI virological,Malta,2023-W21,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8.3
 SARI virological,Malta,2023-W22,Influenza,Influenza,total,positivity,total,0
 SARI virological,Malta,2023-W22,RSV,RSV,RSV,positivity,total,2.5
 SARI virological,Malta,2023-W22,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,5.4
@@ -27128,7 +27230,7 @@ SARI virological,Malta,2024-W09,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,tota
 SARI virological,Malta,2024-W10,Influenza,Influenza,total,positivity,total,7.5
 SARI virological,Malta,2024-W10,RSV,RSV,RSV,positivity,total,2.5
 SARI virological,Malta,2024-W10,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
-SARI virological,Malta,2024-W11,Influenza,Influenza,total,positivity,total,6.5
+SARI virological,Malta,2024-W11,Influenza,Influenza,total,positivity,total,6.4
 SARI virological,Malta,2024-W11,RSV,RSV,RSV,positivity,total,0
 SARI virological,Malta,2024-W11,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2024-W12,Influenza,Influenza,total,positivity,total,2.3
@@ -27167,7 +27269,7 @@ SARI virological,Malta,2024-W22,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,tota
 SARI virological,Malta,2024-W23,Influenza,Influenza,total,positivity,total,0
 SARI virological,Malta,2024-W23,RSV,RSV,RSV,positivity,total,0
 SARI virological,Malta,2024-W23,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,11.8
-SARI virological,Malta,2024-W24,Influenza,Influenza,total,positivity,total,5.6
+SARI virological,Malta,2024-W24,Influenza,Influenza,total,positivity,total,5.4
 SARI virological,Malta,2024-W24,RSV,RSV,RSV,positivity,total,0
 SARI virological,Malta,2024-W24,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,13.9
 SARI virological,Malta,2024-W25,Influenza,Influenza,total,positivity,total,2.2
@@ -27411,43 +27513,43 @@ SARI virological,Malta,2025-W52,Influenza,Influenza,total,positivity,total,51.5
 SARI virological,Malta,2025-W52,RSV,RSV,RSV,positivity,total,11.9
 SARI virological,Malta,2025-W52,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W01,Influenza,Influenza,total,positivity,total,40.7
-SARI virological,Malta,2026-W01,RSV,RSV,RSV,positivity,total,2.3
+SARI virological,Malta,2026-W01,RSV,RSV,RSV,positivity,total,12.8
 SARI virological,Malta,2026-W01,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W02,Influenza,Influenza,total,positivity,total,20.3
-SARI virological,Malta,2026-W02,RSV,RSV,RSV,positivity,total,4.7
+SARI virological,Malta,2026-W02,RSV,RSV,RSV,positivity,total,21.9
 SARI virological,Malta,2026-W02,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W03,Influenza,Influenza,total,positivity,total,18.6
-SARI virological,Malta,2026-W03,RSV,RSV,RSV,positivity,total,11.9
+SARI virological,Malta,2026-W03,RSV,RSV,RSV,positivity,total,33.9
 SARI virological,Malta,2026-W03,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W04,Influenza,Influenza,total,positivity,total,11.6
-SARI virological,Malta,2026-W04,RSV,RSV,RSV,positivity,total,7.2
+SARI virological,Malta,2026-W04,RSV,RSV,RSV,positivity,total,30.4
 SARI virological,Malta,2026-W04,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W05,Influenza,Influenza,total,positivity,total,8.9
-SARI virological,Malta,2026-W05,RSV,RSV,RSV,positivity,total,11.1
+SARI virological,Malta,2026-W05,RSV,RSV,RSV,positivity,total,26.7
 SARI virological,Malta,2026-W05,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W06,Influenza,Influenza,total,positivity,total,7.4
-SARI virological,Malta,2026-W06,RSV,RSV,RSV,positivity,total,11.1
+SARI virological,Malta,2026-W06,RSV,RSV,RSV,positivity,total,33.3
 SARI virological,Malta,2026-W06,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W07,Influenza,Influenza,total,positivity,total,1.6
-SARI virological,Malta,2026-W07,RSV,RSV,RSV,positivity,total,10.9
+SARI virological,Malta,2026-W07,RSV,RSV,RSV,positivity,total,32.8
 SARI virological,Malta,2026-W07,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W08,Influenza,Influenza,total,positivity,total,0
-SARI virological,Malta,2026-W08,RSV,RSV,RSV,positivity,total,8.1
+SARI virological,Malta,2026-W08,RSV,RSV,RSV,positivity,total,29.7
 SARI virological,Malta,2026-W08,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W09,Influenza,Influenza,total,positivity,total,2.2
-SARI virological,Malta,2026-W09,RSV,RSV,RSV,positivity,total,11.1
+SARI virological,Malta,2026-W09,RSV,RSV,RSV,positivity,total,24.4
 SARI virological,Malta,2026-W09,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W10,Influenza,Influenza,total,positivity,total,0
-SARI virological,Malta,2026-W10,RSV,RSV,RSV,positivity,total,4.1
+SARI virological,Malta,2026-W10,RSV,RSV,RSV,positivity,total,12.2
 SARI virological,Malta,2026-W10,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W11,Influenza,Influenza,total,positivity,total,0
-SARI virological,Malta,2026-W11,RSV,RSV,RSV,positivity,total,3.1
+SARI virological,Malta,2026-W11,RSV,RSV,RSV,positivity,total,12.5
 SARI virological,Malta,2026-W11,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W12,Influenza,Influenza,total,positivity,total,0
-SARI virological,Malta,2026-W12,RSV,RSV,RSV,positivity,total,1.9
+SARI virological,Malta,2026-W12,RSV,RSV,RSV,positivity,total,5.7
 SARI virological,Malta,2026-W12,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W13,Influenza,Influenza,total,positivity,total,1.9
-SARI virological,Malta,2026-W13,RSV,RSV,RSV,positivity,total,0
+SARI virological,Malta,2026-W13,RSV,RSV,RSV,positivity,total,9.6
 SARI virological,Malta,2026-W13,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W14,Influenza,Influenza,total,positivity,total,0
 SARI virological,Malta,2026-W14,RSV,RSV,RSV,positivity,total,3.4
@@ -27462,7 +27564,7 @@ SARI virological,Malta,2026-W17,Influenza,Influenza,total,positivity,total,11.1
 SARI virological,Malta,2026-W17,RSV,RSV,RSV,positivity,total,0
 SARI virological,Malta,2026-W17,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W18,Influenza,Influenza,total,positivity,total,5
-SARI virological,Malta,2026-W18,RSV,RSV,RSV,positivity,total,5
+SARI virological,Malta,2026-W18,RSV,RSV,RSV,positivity,total,10
 SARI virological,Malta,2026-W18,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Malta,2026-W19,Influenza,Influenza,total,positivity,total,0
 SARI virological,Malta,2026-W19,RSV,RSV,RSV,positivity,total,0
@@ -27559,7 +27661,10 @@ SARI virological,Malta,2026-W49,RSV,RSV,RSV,positivity,total,0
 SARI virological,Malta,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,6.2
 SARI virological,Malta,2026-W50,Influenza,Influenza,total,positivity,total,25
 SARI virological,Malta,2026-W50,RSV,RSV,RSV,positivity,total,0
-SARI virological,Malta,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,6.2
+SARI virological,Malta,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,4.2
+SARI virological,Malta,2026-W51,Influenza,Influenza,total,positivity,total,7.7
+SARI virological,Malta,2026-W51,RSV,RSV,RSV,positivity,total,7.7
+SARI virological,Malta,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,5.3
 SARI virological,Norway,2022-W25,Influenza,Influenza,total,positivity,total,0
 SARI virological,Norway,2022-W26,Influenza,Influenza,total,positivity,total,0
 SARI virological,Norway,2022-W27,Influenza,Influenza,total,positivity,total,0.2
@@ -28368,9 +28473,12 @@ SARI virological,Romania,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,to
 SARI virological,Romania,2026-W49,Influenza,Influenza,total,positivity,total,47.1
 SARI virological,Romania,2026-W49,RSV,RSV,RSV,positivity,total,0
 SARI virological,Romania,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
-SARI virological,Romania,2026-W50,Influenza,Influenza,total,positivity,total,20
+SARI virological,Romania,2026-W50,Influenza,Influenza,total,positivity,total,22.7
 SARI virological,Romania,2026-W50,RSV,RSV,RSV,positivity,total,0
-SARI virological,Romania,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,5
+SARI virological,Romania,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,4.5
+SARI virological,Romania,2026-W51,Influenza,Influenza,total,positivity,total,39.1
+SARI virological,Romania,2026-W51,RSV,RSV,RSV,positivity,total,0
+SARI virological,Romania,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
 SARI virological,Slovakia,2022-W47,Influenza,Influenza,total,positivity,total,50
 SARI virological,Slovakia,2022-W47,RSV,RSV,RSV,positivity,total,50
 SARI virological,Slovakia,2022-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,0
@@ -29252,37 +29360,40 @@ SARI virological,Spain,2026-W39,RSV,RSV,RSV,positivity,total,0.3
 SARI virological,Spain,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,18.3
 SARI virological,Spain,2026-W40,Influenza,Influenza,total,positivity,total,5.2
 SARI virological,Spain,2026-W40,RSV,RSV,RSV,positivity,total,0.3
-SARI virological,Spain,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,23.3
+SARI virological,Spain,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,23.4
 SARI virological,Spain,2026-W41,Influenza,Influenza,total,positivity,total,3.4
 SARI virological,Spain,2026-W41,RSV,RSV,RSV,positivity,total,1.1
-SARI virological,Spain,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,21.2
+SARI virological,Spain,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,21.3
 SARI virological,Spain,2026-W42,Influenza,Influenza,total,positivity,total,2.4
 SARI virological,Spain,2026-W42,RSV,RSV,RSV,positivity,total,0.3
-SARI virological,Spain,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,21.1
+SARI virological,Spain,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,21.2
 SARI virological,Spain,2026-W43,Influenza,Influenza,total,positivity,total,4.9
 SARI virological,Spain,2026-W43,RSV,RSV,RSV,positivity,total,0.8
-SARI virological,Spain,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,13.5
-SARI virological,Spain,2026-W44,Influenza,Influenza,total,positivity,total,5.6
+SARI virological,Spain,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,13.6
+SARI virological,Spain,2026-W44,Influenza,Influenza,total,positivity,total,5.7
 SARI virological,Spain,2026-W44,RSV,RSV,RSV,positivity,total,1
-SARI virological,Spain,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,14
-SARI virological,Spain,2026-W45,Influenza,Influenza,total,positivity,total,6.6
-SARI virological,Spain,2026-W45,RSV,RSV,RSV,positivity,total,1.9
-SARI virological,Spain,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,9.6
-SARI virological,Spain,2026-W46,Influenza,Influenza,total,positivity,total,11
+SARI virological,Spain,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,14.1
+SARI virological,Spain,2026-W45,Influenza,Influenza,total,positivity,total,6.7
+SARI virological,Spain,2026-W45,RSV,RSV,RSV,positivity,total,2
+SARI virological,Spain,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,9.7
+SARI virological,Spain,2026-W46,Influenza,Influenza,total,positivity,total,11.1
 SARI virological,Spain,2026-W46,RSV,RSV,RSV,positivity,total,1.2
 SARI virological,Spain,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,8.3
-SARI virological,Spain,2026-W47,Influenza,Influenza,total,positivity,total,6.9
+SARI virological,Spain,2026-W47,Influenza,Influenza,total,positivity,total,7.2
 SARI virological,Spain,2026-W47,RSV,RSV,RSV,positivity,total,2.4
 SARI virological,Spain,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,6.7
 SARI virological,Spain,2026-W48,Influenza,Influenza,total,positivity,total,8.9
 SARI virological,Spain,2026-W48,RSV,RSV,RSV,positivity,total,4
 SARI virological,Spain,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,5.2
 SARI virological,Spain,2026-W49,Influenza,Influenza,total,positivity,total,10.8
-SARI virological,Spain,2026-W49,RSV,RSV,RSV,positivity,total,7.3
-SARI virological,Spain,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,4.8
-SARI virological,Spain,2026-W50,Influenza,Influenza,total,positivity,total,13.2
-SARI virological,Spain,2026-W50,RSV,RSV,RSV,positivity,total,9.5
-SARI virological,Spain,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,6.9
+SARI virological,Spain,2026-W49,RSV,RSV,RSV,positivity,total,7
+SARI virological,Spain,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,5.1
+SARI virological,Spain,2026-W50,Influenza,Influenza,total,positivity,total,13.7
+SARI virological,Spain,2026-W50,RSV,RSV,RSV,positivity,total,8.4
+SARI virological,Spain,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,7.3
+SARI virological,Spain,2026-W51,Influenza,Influenza,total,positivity,total,21.9
+SARI virological,Spain,2026-W51,RSV,RSV,RSV,positivity,total,6.4
+SARI virological,Spain,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,positivity,total,4.9
 SARI virological,Belgium,2021-W03,Influenza,Influenza,total,tests,total,3
 SARI virological,Belgium,2021-W03,RSV,RSV,RSV,tests,total,3
 SARI virological,Belgium,2021-W03,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,3
@@ -31053,6 +31164,8 @@ SARI virological,Cyprus,2026-W48,Influenza,Influenza,total,tests,total,29
 SARI virological,Cyprus,2026-W48,RSV,RSV,RSV,tests,total,29
 SARI virological,Cyprus,2026-W49,Influenza,Influenza,total,tests,total,59
 SARI virological,Cyprus,2026-W49,RSV,RSV,RSV,tests,total,59
+SARI virological,Cyprus,2026-W50,Influenza,Influenza,total,tests,total,41
+SARI virological,Cyprus,2026-W50,RSV,RSV,RSV,tests,total,41
 SARI virological,Denmark,2024-W21,Influenza,Influenza,total,tests,total,296
 SARI virological,Denmark,2024-W21,RSV,RSV,RSV,tests,total,174
 SARI virological,Denmark,2024-W21,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,293
@@ -31821,8 +31934,8 @@ SARI virological,EU/EEA,2023-W04,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,12
 SARI virological,EU/EEA,2023-W05,Influenza,Influenza,total,tests,total,2514
 SARI virological,EU/EEA,2023-W05,RSV,RSV,RSV,tests,total,1159
 SARI virological,EU/EEA,2023-W05,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1241
-SARI virological,EU/EEA,2023-W06,Influenza,Influenza,total,tests,total,2611
-SARI virological,EU/EEA,2023-W06,RSV,RSV,RSV,tests,total,1287
+SARI virological,EU/EEA,2023-W06,Influenza,Influenza,total,tests,total,2612
+SARI virological,EU/EEA,2023-W06,RSV,RSV,RSV,tests,total,1288
 SARI virological,EU/EEA,2023-W06,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1362
 SARI virological,EU/EEA,2023-W07,Influenza,Influenza,total,tests,total,2534
 SARI virological,EU/EEA,2023-W07,RSV,RSV,RSV,tests,total,1258
@@ -31866,9 +31979,9 @@ SARI virological,EU/EEA,2023-W19,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,99
 SARI virological,EU/EEA,2023-W20,Influenza,Influenza,total,tests,total,1772
 SARI virological,EU/EEA,2023-W20,RSV,RSV,RSV,tests,total,893
 SARI virological,EU/EEA,2023-W20,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1008
-SARI virological,EU/EEA,2023-W21,Influenza,Influenza,total,tests,total,1625
-SARI virological,EU/EEA,2023-W21,RSV,RSV,RSV,tests,total,796
-SARI virological,EU/EEA,2023-W21,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,872
+SARI virological,EU/EEA,2023-W21,Influenza,Influenza,total,tests,total,1624
+SARI virological,EU/EEA,2023-W21,RSV,RSV,RSV,tests,total,795
+SARI virological,EU/EEA,2023-W21,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,871
 SARI virological,EU/EEA,2023-W22,Influenza,Influenza,total,tests,total,1598
 SARI virological,EU/EEA,2023-W22,RSV,RSV,RSV,tests,total,801
 SARI virological,EU/EEA,2023-W22,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,896
@@ -31992,9 +32105,9 @@ SARI virological,EU/EEA,2024-W09,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,19
 SARI virological,EU/EEA,2024-W10,Influenza,Influenza,total,tests,total,2861
 SARI virological,EU/EEA,2024-W10,RSV,RSV,RSV,tests,total,1736
 SARI virological,EU/EEA,2024-W10,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1800
-SARI virological,EU/EEA,2024-W11,Influenza,Influenza,total,tests,total,2769
-SARI virological,EU/EEA,2024-W11,RSV,RSV,RSV,tests,total,1743
-SARI virological,EU/EEA,2024-W11,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1787
+SARI virological,EU/EEA,2024-W11,Influenza,Influenza,total,tests,total,2770
+SARI virological,EU/EEA,2024-W11,RSV,RSV,RSV,tests,total,1744
+SARI virological,EU/EEA,2024-W11,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1788
 SARI virological,EU/EEA,2024-W12,Influenza,Influenza,total,tests,total,2696
 SARI virological,EU/EEA,2024-W12,RSV,RSV,RSV,tests,total,1661
 SARI virological,EU/EEA,2024-W12,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1717
@@ -32031,8 +32144,8 @@ SARI virological,EU/EEA,2024-W22,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,15
 SARI virological,EU/EEA,2024-W23,Influenza,Influenza,total,tests,total,2085
 SARI virological,EU/EEA,2024-W23,RSV,RSV,RSV,tests,total,1187
 SARI virological,EU/EEA,2024-W23,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1417
-SARI virological,EU/EEA,2024-W24,Influenza,Influenza,total,tests,total,2114
-SARI virological,EU/EEA,2024-W24,RSV,RSV,RSV,tests,total,1188
+SARI virological,EU/EEA,2024-W24,Influenza,Influenza,total,tests,total,2115
+SARI virological,EU/EEA,2024-W24,RSV,RSV,RSV,tests,total,1189
 SARI virological,EU/EEA,2024-W24,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1477
 SARI virological,EU/EEA,2024-W25,Influenza,Influenza,total,tests,total,2250
 SARI virological,EU/EEA,2024-W25,RSV,RSV,RSV,tests,total,1256
@@ -32376,9 +32489,9 @@ SARI virological,EU/EEA,2026-W33,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,89
 SARI virological,EU/EEA,2026-W34,Influenza,Influenza,total,tests,total,1486
 SARI virological,EU/EEA,2026-W34,RSV,RSV,RSV,tests,total,1364
 SARI virological,EU/EEA,2026-W34,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,888
-SARI virological,EU/EEA,2026-W35,Influenza,Influenza,total,tests,total,1634
-SARI virological,EU/EEA,2026-W35,RSV,RSV,RSV,tests,total,1499
-SARI virological,EU/EEA,2026-W35,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,946
+SARI virological,EU/EEA,2026-W35,Influenza,Influenza,total,tests,total,1635
+SARI virological,EU/EEA,2026-W35,RSV,RSV,RSV,tests,total,1500
+SARI virological,EU/EEA,2026-W35,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,947
 SARI virological,EU/EEA,2026-W36,Influenza,Influenza,total,tests,total,1804
 SARI virological,EU/EEA,2026-W36,RSV,RSV,RSV,tests,total,1736
 SARI virological,EU/EEA,2026-W36,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1116
@@ -32388,42 +32501,45 @@ SARI virological,EU/EEA,2026-W37,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,11
 SARI virological,EU/EEA,2026-W38,Influenza,Influenza,total,tests,total,1992
 SARI virological,EU/EEA,2026-W38,RSV,RSV,RSV,tests,total,1893
 SARI virological,EU/EEA,2026-W38,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1252
-SARI virological,EU/EEA,2026-W39,Influenza,Influenza,total,tests,total,2103
-SARI virological,EU/EEA,2026-W39,RSV,RSV,RSV,tests,total,2004
-SARI virological,EU/EEA,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1325
-SARI virological,EU/EEA,2026-W40,Influenza,Influenza,total,tests,total,2230
-SARI virological,EU/EEA,2026-W40,RSV,RSV,RSV,tests,total,2129
-SARI virological,EU/EEA,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1422
+SARI virological,EU/EEA,2026-W39,Influenza,Influenza,total,tests,total,2105
+SARI virological,EU/EEA,2026-W39,RSV,RSV,RSV,tests,total,2006
+SARI virological,EU/EEA,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1327
+SARI virological,EU/EEA,2026-W40,Influenza,Influenza,total,tests,total,2229
+SARI virological,EU/EEA,2026-W40,RSV,RSV,RSV,tests,total,2128
+SARI virological,EU/EEA,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1421
 SARI virological,EU/EEA,2026-W41,Influenza,Influenza,total,tests,total,2277
-SARI virological,EU/EEA,2026-W41,RSV,RSV,RSV,tests,total,2142
+SARI virological,EU/EEA,2026-W41,RSV,RSV,RSV,tests,total,2143
 SARI virological,EU/EEA,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1439
 SARI virological,EU/EEA,2026-W42,Influenza,Influenza,total,tests,total,2252
 SARI virological,EU/EEA,2026-W42,RSV,RSV,RSV,tests,total,2126
-SARI virological,EU/EEA,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1537
-SARI virological,EU/EEA,2026-W43,Influenza,Influenza,total,tests,total,2389
-SARI virological,EU/EEA,2026-W43,RSV,RSV,RSV,tests,total,2254
-SARI virological,EU/EEA,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1532
-SARI virological,EU/EEA,2026-W44,Influenza,Influenza,total,tests,total,2487
-SARI virological,EU/EEA,2026-W44,RSV,RSV,RSV,tests,total,2345
-SARI virological,EU/EEA,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1567
-SARI virological,EU/EEA,2026-W45,Influenza,Influenza,total,tests,total,2486
-SARI virological,EU/EEA,2026-W45,RSV,RSV,RSV,tests,total,2362
-SARI virological,EU/EEA,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1613
-SARI virological,EU/EEA,2026-W46,Influenza,Influenza,total,tests,total,2876
-SARI virological,EU/EEA,2026-W46,RSV,RSV,RSV,tests,total,2711
-SARI virological,EU/EEA,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1832
-SARI virological,EU/EEA,2026-W47,Influenza,Influenza,total,tests,total,3084
-SARI virological,EU/EEA,2026-W47,RSV,RSV,RSV,tests,total,2914
-SARI virological,EU/EEA,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1932
-SARI virological,EU/EEA,2026-W48,Influenza,Influenza,total,tests,total,3295
-SARI virological,EU/EEA,2026-W48,RSV,RSV,RSV,tests,total,3068
-SARI virological,EU/EEA,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,2014
-SARI virological,EU/EEA,2026-W49,Influenza,Influenza,total,tests,total,3661
-SARI virological,EU/EEA,2026-W49,RSV,RSV,RSV,tests,total,3409
-SARI virological,EU/EEA,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,2181
-SARI virological,EU/EEA,2026-W50,Influenza,Influenza,total,tests,total,1326
-SARI virological,EU/EEA,2026-W50,RSV,RSV,RSV,tests,total,1301
-SARI virological,EU/EEA,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1326
+SARI virological,EU/EEA,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1536
+SARI virological,EU/EEA,2026-W43,Influenza,Influenza,total,tests,total,2390
+SARI virological,EU/EEA,2026-W43,RSV,RSV,RSV,tests,total,2255
+SARI virological,EU/EEA,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1534
+SARI virological,EU/EEA,2026-W44,Influenza,Influenza,total,tests,total,2486
+SARI virological,EU/EEA,2026-W44,RSV,RSV,RSV,tests,total,2343
+SARI virological,EU/EEA,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1566
+SARI virological,EU/EEA,2026-W45,Influenza,Influenza,total,tests,total,2484
+SARI virological,EU/EEA,2026-W45,RSV,RSV,RSV,tests,total,2360
+SARI virological,EU/EEA,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1611
+SARI virological,EU/EEA,2026-W46,Influenza,Influenza,total,tests,total,2875
+SARI virological,EU/EEA,2026-W46,RSV,RSV,RSV,tests,total,2709
+SARI virological,EU/EEA,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1831
+SARI virological,EU/EEA,2026-W47,Influenza,Influenza,total,tests,total,3090
+SARI virological,EU/EEA,2026-W47,RSV,RSV,RSV,tests,total,2919
+SARI virological,EU/EEA,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1935
+SARI virological,EU/EEA,2026-W48,Influenza,Influenza,total,tests,total,3318
+SARI virological,EU/EEA,2026-W48,RSV,RSV,RSV,tests,total,3086
+SARI virological,EU/EEA,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,2035
+SARI virological,EU/EEA,2026-W49,Influenza,Influenza,total,tests,total,3716
+SARI virological,EU/EEA,2026-W49,RSV,RSV,RSV,tests,total,3461
+SARI virological,EU/EEA,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,2235
+SARI virological,EU/EEA,2026-W50,Influenza,Influenza,total,tests,total,1555
+SARI virological,EU/EEA,2026-W50,RSV,RSV,RSV,tests,total,1524
+SARI virological,EU/EEA,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1515
+SARI virological,EU/EEA,2026-W51,Influenza,Influenza,total,tests,total,849
+SARI virological,EU/EEA,2026-W51,RSV,RSV,RSV,tests,total,819
+SARI virological,EU/EEA,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,842
 SARI virological,Estonia,2020-W40,Influenza,Influenza,total,tests,total,25
 SARI virological,Estonia,2020-W40,RSV,RSV,RSV,tests,total,25
 SARI virological,Estonia,2020-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,73
@@ -33348,9 +33464,9 @@ SARI virological,Estonia,2026-W33,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,7
 SARI virological,Estonia,2026-W34,Influenza,Influenza,total,tests,total,71
 SARI virological,Estonia,2026-W34,RSV,RSV,RSV,tests,total,63
 SARI virological,Estonia,2026-W34,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,65
-SARI virological,Estonia,2026-W35,Influenza,Influenza,total,tests,total,72
-SARI virological,Estonia,2026-W35,RSV,RSV,RSV,tests,total,67
-SARI virological,Estonia,2026-W35,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,69
+SARI virological,Estonia,2026-W35,Influenza,Influenza,total,tests,total,73
+SARI virological,Estonia,2026-W35,RSV,RSV,RSV,tests,total,68
+SARI virological,Estonia,2026-W35,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,70
 SARI virological,Estonia,2026-W36,Influenza,Influenza,total,tests,total,79
 SARI virological,Estonia,2026-W36,RSV,RSV,RSV,tests,total,76
 SARI virological,Estonia,2026-W36,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,76
@@ -33360,42 +33476,45 @@ SARI virological,Estonia,2026-W37,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,9
 SARI virological,Estonia,2026-W38,Influenza,Influenza,total,tests,total,101
 SARI virological,Estonia,2026-W38,RSV,RSV,RSV,tests,total,85
 SARI virological,Estonia,2026-W38,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,97
-SARI virological,Estonia,2026-W39,Influenza,Influenza,total,tests,total,125
-SARI virological,Estonia,2026-W39,RSV,RSV,RSV,tests,total,116
-SARI virological,Estonia,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,121
+SARI virological,Estonia,2026-W39,Influenza,Influenza,total,tests,total,127
+SARI virological,Estonia,2026-W39,RSV,RSV,RSV,tests,total,118
+SARI virological,Estonia,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,123
 SARI virological,Estonia,2026-W40,Influenza,Influenza,total,tests,total,151
 SARI virological,Estonia,2026-W40,RSV,RSV,RSV,tests,total,132
 SARI virological,Estonia,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,146
-SARI virological,Estonia,2026-W41,Influenza,Influenza,total,tests,total,132
-SARI virological,Estonia,2026-W41,RSV,RSV,RSV,tests,total,111
-SARI virological,Estonia,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,124
-SARI virological,Estonia,2026-W42,Influenza,Influenza,total,tests,total,126
-SARI virological,Estonia,2026-W42,RSV,RSV,RSV,tests,total,115
-SARI virological,Estonia,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,120
-SARI virological,Estonia,2026-W43,Influenza,Influenza,total,tests,total,139
-SARI virological,Estonia,2026-W43,RSV,RSV,RSV,tests,total,117
-SARI virological,Estonia,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,132
-SARI virological,Estonia,2026-W44,Influenza,Influenza,total,tests,total,146
-SARI virological,Estonia,2026-W44,RSV,RSV,RSV,tests,total,129
-SARI virological,Estonia,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,143
-SARI virological,Estonia,2026-W45,Influenza,Influenza,total,tests,total,108
-SARI virological,Estonia,2026-W45,RSV,RSV,RSV,tests,total,93
-SARI virological,Estonia,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,106
-SARI virological,Estonia,2026-W46,Influenza,Influenza,total,tests,total,152
-SARI virological,Estonia,2026-W46,RSV,RSV,RSV,tests,total,125
-SARI virological,Estonia,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,150
-SARI virological,Estonia,2026-W47,Influenza,Influenza,total,tests,total,151
-SARI virological,Estonia,2026-W47,RSV,RSV,RSV,tests,total,132
-SARI virological,Estonia,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,148
-SARI virological,Estonia,2026-W48,Influenza,Influenza,total,tests,total,162
-SARI virological,Estonia,2026-W48,RSV,RSV,RSV,tests,total,140
-SARI virological,Estonia,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,159
-SARI virological,Estonia,2026-W49,Influenza,Influenza,total,tests,total,118
-SARI virological,Estonia,2026-W49,RSV,RSV,RSV,tests,total,102
-SARI virological,Estonia,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,117
-SARI virological,Estonia,2026-W50,Influenza,Influenza,total,tests,total,63
-SARI virological,Estonia,2026-W50,RSV,RSV,RSV,tests,total,54
-SARI virological,Estonia,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,62
+SARI virological,Estonia,2026-W41,Influenza,Influenza,total,tests,total,134
+SARI virological,Estonia,2026-W41,RSV,RSV,RSV,tests,total,113
+SARI virological,Estonia,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,126
+SARI virological,Estonia,2026-W42,Influenza,Influenza,total,tests,total,128
+SARI virological,Estonia,2026-W42,RSV,RSV,RSV,tests,total,117
+SARI virological,Estonia,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,121
+SARI virological,Estonia,2026-W43,Influenza,Influenza,total,tests,total,142
+SARI virological,Estonia,2026-W43,RSV,RSV,RSV,tests,total,120
+SARI virological,Estonia,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,136
+SARI virological,Estonia,2026-W44,Influenza,Influenza,total,tests,total,148
+SARI virological,Estonia,2026-W44,RSV,RSV,RSV,tests,total,130
+SARI virological,Estonia,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,145
+SARI virological,Estonia,2026-W45,Influenza,Influenza,total,tests,total,111
+SARI virological,Estonia,2026-W45,RSV,RSV,RSV,tests,total,96
+SARI virological,Estonia,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,109
+SARI virological,Estonia,2026-W46,Influenza,Influenza,total,tests,total,155
+SARI virological,Estonia,2026-W46,RSV,RSV,RSV,tests,total,127
+SARI virological,Estonia,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,153
+SARI virological,Estonia,2026-W47,Influenza,Influenza,total,tests,total,158
+SARI virological,Estonia,2026-W47,RSV,RSV,RSV,tests,total,137
+SARI virological,Estonia,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,152
+SARI virological,Estonia,2026-W48,Influenza,Influenza,total,tests,total,186
+SARI virological,Estonia,2026-W48,RSV,RSV,RSV,tests,total,159
+SARI virological,Estonia,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,181
+SARI virological,Estonia,2026-W49,Influenza,Influenza,total,tests,total,153
+SARI virological,Estonia,2026-W49,RSV,RSV,RSV,tests,total,134
+SARI virological,Estonia,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,151
+SARI virological,Estonia,2026-W50,Influenza,Influenza,total,tests,total,130
+SARI virological,Estonia,2026-W50,RSV,RSV,RSV,tests,total,113
+SARI virological,Estonia,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,129
+SARI virological,Estonia,2026-W51,Influenza,Influenza,total,tests,total,76
+SARI virological,Estonia,2026-W51,RSV,RSV,RSV,tests,total,56
+SARI virological,Estonia,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,74
 SARI virological,Germany,2020-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,306
 SARI virological,Germany,2020-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,337
 SARI virological,Germany,2020-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,351
@@ -34803,6 +34922,12 @@ SARI virological,Greece,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,48
 SARI virological,Greece,2026-W49,Influenza,Influenza,total,tests,total,39
 SARI virological,Greece,2026-W49,RSV,RSV,RSV,tests,total,39
 SARI virological,Greece,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,39
+SARI virological,Greece,2026-W50,Influenza,Influenza,total,tests,total,62
+SARI virological,Greece,2026-W50,RSV,RSV,RSV,tests,total,62
+SARI virological,Greece,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,62
+SARI virological,Greece,2026-W51,Influenza,Influenza,total,tests,total,76
+SARI virological,Greece,2026-W51,RSV,RSV,RSV,tests,total,76
+SARI virological,Greece,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,76
 SARI virological,Iceland,2024-W40,Influenza,Influenza,total,tests,total,4
 SARI virological,Iceland,2024-W40,RSV,RSV,RSV,tests,total,4
 SARI virological,Iceland,2024-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,4
@@ -35841,18 +35966,18 @@ SARI virological,Ireland,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,8
 SARI virological,Ireland,2026-W42,Influenza,Influenza,total,tests,total,57
 SARI virological,Ireland,2026-W42,RSV,RSV,RSV,tests,total,57
 SARI virological,Ireland,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,57
-SARI virological,Ireland,2026-W43,Influenza,Influenza,total,tests,total,87
-SARI virological,Ireland,2026-W43,RSV,RSV,RSV,tests,total,87
-SARI virological,Ireland,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,87
+SARI virological,Ireland,2026-W43,Influenza,Influenza,total,tests,total,86
+SARI virological,Ireland,2026-W43,RSV,RSV,RSV,tests,total,86
+SARI virological,Ireland,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,86
 SARI virological,Ireland,2026-W44,Influenza,Influenza,total,tests,total,70
 SARI virological,Ireland,2026-W44,RSV,RSV,RSV,tests,total,70
 SARI virological,Ireland,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,70
 SARI virological,Ireland,2026-W45,Influenza,Influenza,total,tests,total,87
 SARI virological,Ireland,2026-W45,RSV,RSV,RSV,tests,total,87
 SARI virological,Ireland,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,87
-SARI virological,Ireland,2026-W46,Influenza,Influenza,total,tests,total,97
-SARI virological,Ireland,2026-W46,RSV,RSV,RSV,tests,total,97
-SARI virological,Ireland,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,97
+SARI virological,Ireland,2026-W46,Influenza,Influenza,total,tests,total,95
+SARI virological,Ireland,2026-W46,RSV,RSV,RSV,tests,total,95
+SARI virological,Ireland,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,95
 SARI virological,Ireland,2026-W47,Influenza,Influenza,total,tests,total,107
 SARI virological,Ireland,2026-W47,RSV,RSV,RSV,tests,total,106
 SARI virological,Ireland,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,106
@@ -35865,6 +35990,9 @@ SARI virological,Ireland,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1
 SARI virological,Ireland,2026-W50,Influenza,Influenza,total,tests,total,145
 SARI virological,Ireland,2026-W50,RSV,RSV,RSV,tests,total,146
 SARI virological,Ireland,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,146
+SARI virological,Ireland,2026-W51,Influenza,Influenza,total,tests,total,82
+SARI virological,Ireland,2026-W51,RSV,RSV,RSV,tests,total,82
+SARI virological,Ireland,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,82
 SARI virological,Latvia,2024-W50,Influenza,Influenza,total,tests,total,341
 SARI virological,Latvia,2024-W50,RSV,RSV,RSV,tests,total,31
 SARI virological,Latvia,2024-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,731
@@ -36963,8 +37091,8 @@ SARI virological,Malta,2023-W04,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,4
 SARI virological,Malta,2023-W05,Influenza,Influenza,total,tests,total,32
 SARI virological,Malta,2023-W05,RSV,RSV,RSV,tests,total,32
 SARI virological,Malta,2023-W05,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,3
-SARI virological,Malta,2023-W06,Influenza,Influenza,total,tests,total,44
-SARI virological,Malta,2023-W06,RSV,RSV,RSV,tests,total,44
+SARI virological,Malta,2023-W06,Influenza,Influenza,total,tests,total,45
+SARI virological,Malta,2023-W06,RSV,RSV,RSV,tests,total,45
 SARI virological,Malta,2023-W06,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,2
 SARI virological,Malta,2023-W07,Influenza,Influenza,total,tests,total,52
 SARI virological,Malta,2023-W07,RSV,RSV,RSV,tests,total,52
@@ -37008,9 +37136,9 @@ SARI virological,Malta,2023-W19,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,20
 SARI virological,Malta,2023-W20,Influenza,Influenza,total,tests,total,34
 SARI virological,Malta,2023-W20,RSV,RSV,RSV,tests,total,34
 SARI virological,Malta,2023-W20,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,35
-SARI virological,Malta,2023-W21,Influenza,Influenza,total,tests,total,24
-SARI virological,Malta,2023-W21,RSV,RSV,RSV,tests,total,24
-SARI virological,Malta,2023-W21,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,25
+SARI virological,Malta,2023-W21,Influenza,Influenza,total,tests,total,23
+SARI virological,Malta,2023-W21,RSV,RSV,RSV,tests,total,23
+SARI virological,Malta,2023-W21,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,24
 SARI virological,Malta,2023-W22,Influenza,Influenza,total,tests,total,40
 SARI virological,Malta,2023-W22,RSV,RSV,RSV,tests,total,40
 SARI virological,Malta,2023-W22,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,37
@@ -37134,9 +37262,9 @@ SARI virological,Malta,2024-W09,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,39
 SARI virological,Malta,2024-W10,Influenza,Influenza,total,tests,total,40
 SARI virological,Malta,2024-W10,RSV,RSV,RSV,tests,total,40
 SARI virological,Malta,2024-W10,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,39
-SARI virological,Malta,2024-W11,Influenza,Influenza,total,tests,total,46
-SARI virological,Malta,2024-W11,RSV,RSV,RSV,tests,total,46
-SARI virological,Malta,2024-W11,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,42
+SARI virological,Malta,2024-W11,Influenza,Influenza,total,tests,total,47
+SARI virological,Malta,2024-W11,RSV,RSV,RSV,tests,total,47
+SARI virological,Malta,2024-W11,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,43
 SARI virological,Malta,2024-W12,Influenza,Influenza,total,tests,total,43
 SARI virological,Malta,2024-W12,RSV,RSV,RSV,tests,total,43
 SARI virological,Malta,2024-W12,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,42
@@ -37173,8 +37301,8 @@ SARI virological,Malta,2024-W22,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,29
 SARI virological,Malta,2024-W23,Influenza,Influenza,total,tests,total,52
 SARI virological,Malta,2024-W23,RSV,RSV,RSV,tests,total,52
 SARI virological,Malta,2024-W23,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,51
-SARI virological,Malta,2024-W24,Influenza,Influenza,total,tests,total,36
-SARI virological,Malta,2024-W24,RSV,RSV,RSV,tests,total,36
+SARI virological,Malta,2024-W24,Influenza,Influenza,total,tests,total,37
+SARI virological,Malta,2024-W24,RSV,RSV,RSV,tests,total,37
 SARI virological,Malta,2024-W24,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,36
 SARI virological,Malta,2024-W25,Influenza,Influenza,total,tests,total,45
 SARI virological,Malta,2024-W25,RSV,RSV,RSV,tests,total,45
@@ -37563,9 +37691,12 @@ SARI virological,Malta,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,11
 SARI virological,Malta,2026-W49,Influenza,Influenza,total,tests,total,16
 SARI virological,Malta,2026-W49,RSV,RSV,RSV,tests,total,16
 SARI virological,Malta,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,16
-SARI virological,Malta,2026-W50,Influenza,Influenza,total,tests,total,16
-SARI virological,Malta,2026-W50,RSV,RSV,RSV,tests,total,16
-SARI virological,Malta,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,16
+SARI virological,Malta,2026-W50,Influenza,Influenza,total,tests,total,24
+SARI virological,Malta,2026-W50,RSV,RSV,RSV,tests,total,24
+SARI virological,Malta,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,24
+SARI virological,Malta,2026-W51,Influenza,Influenza,total,tests,total,39
+SARI virological,Malta,2026-W51,RSV,RSV,RSV,tests,total,39
+SARI virological,Malta,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,38
 SARI virological,Norway,2022-W25,Influenza,Influenza,total,tests,total,1470
 SARI virological,Norway,2022-W26,Influenza,Influenza,total,tests,total,1437
 SARI virological,Norway,2022-W27,Influenza,Influenza,total,tests,total,1260
@@ -38376,9 +38507,12 @@ SARI virological,Romania,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,1
 SARI virological,Romania,2026-W49,Influenza,Influenza,total,tests,total,17
 SARI virological,Romania,2026-W49,RSV,RSV,RSV,tests,total,17
 SARI virological,Romania,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,17
-SARI virological,Romania,2026-W50,Influenza,Influenza,total,tests,total,20
-SARI virological,Romania,2026-W50,RSV,RSV,RSV,tests,total,20
-SARI virological,Romania,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,20
+SARI virological,Romania,2026-W50,Influenza,Influenza,total,tests,total,22
+SARI virological,Romania,2026-W50,RSV,RSV,RSV,tests,total,22
+SARI virological,Romania,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,22
+SARI virological,Romania,2026-W51,Influenza,Influenza,total,tests,total,23
+SARI virological,Romania,2026-W51,RSV,RSV,RSV,tests,total,23
+SARI virological,Romania,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,22
 SARI virological,Slovakia,2022-W47,Influenza,Influenza,total,tests,total,2
 SARI virological,Slovakia,2022-W47,RSV,RSV,RSV,tests,total,2
 SARI virological,Slovakia,2022-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,2
@@ -39258,36 +39392,39 @@ SARI virological,Spain,2026-W38,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,314
 SARI virological,Spain,2026-W39,Influenza,Influenza,total,tests,total,339
 SARI virological,Spain,2026-W39,RSV,RSV,RSV,tests,total,331
 SARI virological,Spain,2026-W39,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,339
-SARI virological,Spain,2026-W40,Influenza,Influenza,total,tests,total,365
-SARI virological,Spain,2026-W40,RSV,RSV,RSV,tests,total,358
-SARI virological,Spain,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,365
-SARI virological,Spain,2026-W41,Influenza,Influenza,total,tests,total,358
-SARI virological,Spain,2026-W41,RSV,RSV,RSV,tests,total,351
-SARI virological,Spain,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,359
-SARI virological,Spain,2026-W42,Influenza,Influenza,total,tests,total,378
-SARI virological,Spain,2026-W42,RSV,RSV,RSV,tests,total,366
-SARI virological,Spain,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,380
-SARI virological,Spain,2026-W43,Influenza,Influenza,total,tests,total,369
-SARI virological,Spain,2026-W43,RSV,RSV,RSV,tests,total,368
-SARI virological,Spain,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,370
-SARI virological,Spain,2026-W44,Influenza,Influenza,total,tests,total,408
-SARI virological,Spain,2026-W44,RSV,RSV,RSV,tests,total,402
-SARI virological,Spain,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,406
-SARI virological,Spain,2026-W45,Influenza,Influenza,total,tests,total,469
-SARI virological,Spain,2026-W45,RSV,RSV,RSV,tests,total,462
-SARI virological,Spain,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,469
-SARI virological,Spain,2026-W46,Influenza,Influenza,total,tests,total,436
-SARI virological,Spain,2026-W46,RSV,RSV,RSV,tests,total,432
-SARI virological,Spain,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,435
-SARI virological,Spain,2026-W47,Influenza,Influenza,total,tests,total,419
+SARI virological,Spain,2026-W40,Influenza,Influenza,total,tests,total,364
+SARI virological,Spain,2026-W40,RSV,RSV,RSV,tests,total,357
+SARI virological,Spain,2026-W40,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,364
+SARI virological,Spain,2026-W41,Influenza,Influenza,total,tests,total,356
+SARI virological,Spain,2026-W41,RSV,RSV,RSV,tests,total,350
+SARI virological,Spain,2026-W41,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,357
+SARI virological,Spain,2026-W42,Influenza,Influenza,total,tests,total,376
+SARI virological,Spain,2026-W42,RSV,RSV,RSV,tests,total,364
+SARI virological,Spain,2026-W42,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,378
+SARI virological,Spain,2026-W43,Influenza,Influenza,total,tests,total,368
+SARI virological,Spain,2026-W43,RSV,RSV,RSV,tests,total,367
+SARI virological,Spain,2026-W43,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,369
+SARI virological,Spain,2026-W44,Influenza,Influenza,total,tests,total,405
+SARI virological,Spain,2026-W44,RSV,RSV,RSV,tests,total,399
+SARI virological,Spain,2026-W44,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,403
+SARI virological,Spain,2026-W45,Influenza,Influenza,total,tests,total,464
+SARI virological,Spain,2026-W45,RSV,RSV,RSV,tests,total,457
+SARI virological,Spain,2026-W45,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,464
+SARI virological,Spain,2026-W46,Influenza,Influenza,total,tests,total,434
+SARI virological,Spain,2026-W46,RSV,RSV,RSV,tests,total,430
+SARI virological,Spain,2026-W46,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,433
+SARI virological,Spain,2026-W47,Influenza,Influenza,total,tests,total,418
 SARI virological,Spain,2026-W47,RSV,RSV,RSV,tests,total,416
-SARI virological,Spain,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,421
-SARI virological,Spain,2026-W48,Influenza,Influenza,total,tests,total,406
-SARI virological,Spain,2026-W48,RSV,RSV,RSV,tests,total,404
-SARI virological,Spain,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,406
-SARI virological,Spain,2026-W49,Influenza,Influenza,total,tests,total,415
-SARI virological,Spain,2026-W49,RSV,RSV,RSV,tests,total,410
-SARI virological,Spain,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,415
-SARI virological,Spain,2026-W50,Influenza,Influenza,total,tests,total,418
-SARI virological,Spain,2026-W50,RSV,RSV,RSV,tests,total,401
-SARI virological,Spain,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,418
+SARI virological,Spain,2026-W47,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,420
+SARI virological,Spain,2026-W48,Influenza,Influenza,total,tests,total,405
+SARI virological,Spain,2026-W48,RSV,RSV,RSV,tests,total,403
+SARI virological,Spain,2026-W48,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,405
+SARI virological,Spain,2026-W49,Influenza,Influenza,total,tests,total,435
+SARI virological,Spain,2026-W49,RSV,RSV,RSV,tests,total,430
+SARI virological,Spain,2026-W49,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,435
+SARI virological,Spain,2026-W50,Influenza,Influenza,total,tests,total,467
+SARI virological,Spain,2026-W50,RSV,RSV,RSV,tests,total,452
+SARI virological,Spain,2026-W50,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,468
+SARI virological,Spain,2026-W51,Influenza,Influenza,total,tests,total,553
+SARI virological,Spain,2026-W51,RSV,RSV,RSV,tests,total,543
+SARI virological,Spain,2026-W51,SARS-CoV-2,SARS-CoV-2,SARS-CoV-2,tests,total,550
