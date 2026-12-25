@@ -16,7 +16,7 @@ extensions = [
 ]
 
 source_suffix = {".md": "markdown"}
-exclude_patterns = ["_build"]
+exclude_patterns = ["_build", "superpowers"]  # superpowers: design notes, not user docs
 
 # MyST: allow ::: fences for admonitions and generate anchors for headings
 myst_enable_extensions = ["colon_fence"]
