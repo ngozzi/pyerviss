@@ -1,6 +1,6 @@
 # Reporting delays: triangles, delay statistics and plots
 
-Status: draft, awaiting approval.
+Status: approved 2026-12-25.
 
 Items marked *(proposed)* are the author's calls, open to correction. Unmarked decisions
 were made in the discussion.
@@ -133,8 +133,11 @@ One row per series and delay (0 to `horizon`), over mature weeks:
 For positivity, `column` can be `"tests"` or `"detections"`. At delay `horizon`,
 completeness is 1 by definition.
 
-Raises `InvalidParameterError` if columns are missing or `horizon` exceeds the largest
-delay in the table. If no week is mature, returns an empty table and warns.
+Raises `InvalidParameterError` if columns are missing. Series without a mature week are
+left out, with a warning that names them and suggests a larger `max_delay` or a smaller
+`horizon`; if none has one, the result is empty. (Changed while planning: the first
+version also raised when `horizon` exceeded the largest delay in the table. That is the
+same situation as having no mature week, and is normal early in a season.)
 
 ### `plot_triangle`
 
@@ -144,8 +147,9 @@ plot_triangle(triangle, facet=None, horizon=8, column="value", ax=None)
 
 A heatmap: weeks down, delays across, colour and cell label showing completeness in
 percent. Colour diverges around 100%, so upward and downward revisions look different.
-Three states are visually distinct: a value, unreported (marked cell) and no release
-(blank).
+Visually distinct states: a value, unreported (marked cell), no release (blank), and a
+value whose completeness is undefined because the final value is 0 or missing (neutral
+cell).
 
 *(proposed)* Weeks that aren't mature yet are the recent edge people look at, so they are
 drawn against their latest value and their labels are marked as provisional.
