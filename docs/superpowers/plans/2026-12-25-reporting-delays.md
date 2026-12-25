@@ -1,5 +1,7 @@
 # Reporting Delays Implementation Plan
 
+> **On hold.** The vintage store (`docs/superpowers/specs/2026-12-25-vintage-store-design.md`) comes first. Task 1's loading steps, the download sizes and the notes on access to ECDC's repository must be updated once it is in place.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add `get_triangle`, `summarize_delays`, `plot_triangle` and `plot_delays` to pyerviss, showing how each week's numbers fill in and change after ECDC first publishes them.
