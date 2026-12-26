@@ -16,7 +16,11 @@ decides: --skip leaves the release out, --accept imports it despite the lost row
 
 Stored rows are never edited, even if ECDC changes a snapshot afterwards: that is only
 reported, and so is a snapshot older than the last one imported. --rebuild recreates a
-file's store from the recorded ECDC versions, including such late snapshots.
+file's store from the recorded ECDC versions, including such late snapshots. If it is
+interrupted, the file's store is refused until --rebuild is run again.
+
+Nothing of a skipped release was stored, so --accept on one reads ECDC's current version:
+this is how to let in a release that ECDC has repaired since.
 
 Set GITHUB_TOKEN to raise the GitHub API's rate limit.
 
@@ -29,7 +33,6 @@ from __future__ import annotations
 
 import argparse
 import io
-import os
 import re
 import sys
 import warnings
@@ -48,8 +51,9 @@ from sync_ecdc import (
     check_scale,
     fetch_ecdc_file,
     format_value,
-    get_ecdc_commit,
+    github_headers,
     read_csv,
+    resolve_ecdc_commit,
     validate,
 )
 
@@ -62,6 +66,12 @@ SNAPSHOTS_TREE_URL = "https://api.github.com/repos/{repo}/git/trees/{commit}:dat
 
 # A release losing a larger share of the previous one's rows is refused as truncated
 MAX_LOSS = 0.1
+
+# In the folder of a file's store while its yearly files are being replaced
+REBUILD_MARKER = "REBUILD_INCOMPLETE"
+
+# Between the reason and the repair note of an accepted release that was also repaired
+REPAIR_SEPARATOR = "; repair: "
 
 _SNAPSHOT_NAME = re.compile(r"^(\d{4}-\d{2}-\d{2})_(.+)$")
 # Lower-case file name -> name in FILES: ECDC's names are not consistently cased
@@ -122,13 +132,9 @@ class Report:
 
 def list_snapshots(session: requests.Session, commit: str) -> Snapshots:
     """Snapshots of each data file at an ECDC commit. Empty files are left out."""
-    headers = {"Accept": "application/vnd.github+json"}
-    token = os.environ.get("GITHUB_TOKEN")
-    if token:
-        headers["Authorization"] = f"Bearer {token}"
     response = session.get(
         SNAPSHOTS_TREE_URL.format(repo=ECDC_REPO, commit=commit),
-        headers=headers,
+        headers=github_headers("application/vnd.github+json"),
         timeout=TIMEOUT_SECONDS,
     )
     response.raise_for_status()
@@ -203,11 +209,13 @@ def read_store(data_dir: Path, file_name: str) -> tuple[pd.DataFrame, pd.DataFra
 
     Raises:
         ValidationError: The log doesn't have the rows that releases.csv says each
-            release added, e.g. because an import was interrupted.
+            release added, or its last rebuild didn't finish.
     """
     spec = FILES[file_name]
     releases = _file_releases(data_dir, file_name)
     advice = f"recreate it with --rebuild {file_name}"
+    if _rebuild_marker(data_dir, file_name).exists():
+        raise ValidationError(f"{file_name}: the store's last rebuild was interrupted; {advice}")
     try:
         years = [_read_log(path, spec) for path in _year_files(data_dir, file_name)]
     except ValueError as error:
@@ -230,7 +238,15 @@ def read_store(data_dir: Path, file_name: str) -> tuple[pd.DataFrame, pd.DataFra
 
 
 def _year_files(data_dir: Path, file_name: str) -> list[Path]:
-    return sorted((data_dir / store.year_file(file_name, 0)).parent.glob("*.csv"))
+    return sorted(_store_folder(data_dir, file_name).glob("*.csv"))
+
+
+def _store_folder(data_dir: Path, file_name: str) -> Path:
+    return (data_dir / store.year_file(file_name, 0)).parent
+
+
+def _rebuild_marker(data_dir: Path, file_name: str) -> Path:
+    return _store_folder(data_dir, file_name) / REBUILD_MARKER
 
 
 def _write_partial(path: Path, content: str) -> Path:
@@ -272,19 +288,27 @@ def _append(data_dir: Path, imported: ImportedRelease) -> None:
 
 
 def _replace(data_dir: Path, file_name: str, releases: list[ImportedRelease]) -> None:
-    """Replace the store of a data file."""
+    """Replace the store of a data file.
+
+    Several files change, so an interruption can leave old and new ones together. A marker
+    makes read_store refuse them from before the first change until after the last.
+    """
     content: dict[Path, str] = {}
     for release in releases:
         if release.log_rows:
             path = data_dir / store.year_file(file_name, release.year)
             content[path] = content.get(path, _log_header(file_name)) + release.log_rows
     partials = {path: _write_partial(path, text) for path, text in content.items()}
+    marker = _rebuild_marker(data_dir, file_name)
+    marker.parent.mkdir(parents=True, exist_ok=True)
+    marker.write_text(f"Interrupted: run import_vintages.py --rebuild {file_name} again.\n")
     for path, partial in partials.items():
         partial.replace(path)
     for path in _year_files(data_dir, file_name):
         if path not in content:
             path.unlink()
     _write_releases(data_dir, file_name, pd.DataFrame([r.record for r in releases]))
+    marker.unlink()
 
 
 # --- importing --------------------------------------------------------------
@@ -314,9 +338,11 @@ def _repair(
         copies = previous[key].merge(copies, on=key)
         once = int((copies["copies"] == 1).sum())
         if 0 < once <= len(copies) / 2:
+            subject = "1 row" if once == 1 else f"{once} rows"
+            verb = "appears" if once == 1 else "appear"
             notes.append(
-                f"{once} rows of the previous release appear only once: ECDC may have "
-                "withdrawn them, which shows at the next clean release"
+                f"{subject} of the previous release {verb} only once, possibly withdrawn by "
+                "ECDC, which shows at the next clean release"
             )
     return repaired, "; ".join(notes)
 
@@ -360,8 +386,7 @@ def _import_release(
         check_scale(previous, current, spec, label)
     if release.decision:
         status, reason = release.decision
-        # On a rebuild, the recorded reason already includes the note
-        note = reason if reason.endswith(note) else f"{reason}; {note}"
+        note = f"{reason}{REPAIR_SEPARATOR}{note}" if note else reason
     elif previous is not None:
         _check_loss(previous, current, spec, label)
 
@@ -451,6 +476,13 @@ def _rebuild(
         report.imported.append(f"{file_name}: rebuilt from {len(rebuilt)} releases")
 
 
+def _recorded_decision(status: str, note: str) -> tuple[str, str] | None:
+    """The decision behind a row of releases.csv, without the repair note, if any."""
+    if status == "accepted":
+        return status, note.partition(REPAIR_SEPARATOR)[0]
+    return (status, note) if status == "skipped" else None
+
+
 def _import_file(
     data_dir: Path,
     session: requests.Session,
@@ -469,7 +501,7 @@ def _import_file(
             r["vintage"],
             r["ecdc_commit"],
             r["blob"],
-            (r["status"], r["note"]) if r["status"] in ("skipped", "accepted") else None,
+            _recorded_decision(r["status"], r["note"]),
         )
         for r in known.to_dict("records")
     }
@@ -477,12 +509,23 @@ def _import_file(
     # Decisions on releases up to the last one stored change what follows them
     decided = {vintage: d for (name, vintage), d in decisions.items() if name == file_name}
     rebuild = rebuild or any(vintage <= last for vintage in decided)
+    skipped = {r["vintage"] for r in known.to_dict("records") if r["status"] == "skipped"}
+    # Nothing of a skipped release was stored: accepting it takes ECDC's current version
+    for vintage, (status, _) in decided.items():
+        if status == "accepted" and vintage in skipped and vintage in snapshots:
+            recorded[vintage] = replace(
+                recorded[vintage], commit=commit, blob=snapshots[vintage].blob
+            )
 
     for vintage, snapshot in sorted(snapshots.items()):
         if vintage in recorded and snapshot.blob != recorded[vintage].blob:
             report.warnings.append(
-                f"{file_name} {vintage}: ECDC changed this snapshot after it was imported; "
-                "the version recorded in releases.csv is kept"
+                f"{file_name} {vintage}: ECDC changed this snapshot after it was "
+                + (
+                    "skipped; if it is right now, import it with --accept"
+                    if vintage in skipped
+                    else "imported; the version recorded in releases.csv is kept"
+                )
             )
         elif vintage not in recorded and vintage < last and not rebuild:
             report.warnings.append(
@@ -510,13 +553,15 @@ def _import_file(
 def _check_request(
     data_dir: Path, snapshots: Snapshots, rebuild: str | None, decisions: Decisions
 ) -> None:
-    """Fail on a file or a release that doesn't exist."""
+    """Fail on a file or a release that doesn't exist, or a reason that can't be stored."""
     releases = _read_releases(data_dir)
     for file_name in [*([rebuild] if rebuild else []), *(name for name, _ in decisions)]:
         if file_name not in FILES:
             raise ValidationError(f"unknown file {file_name!r}; expected one of {', '.join(FILES)}")
     recorded = set(zip(releases["file"], releases["vintage"], strict=True))
-    for file_name, vintage in decisions:
+    for (file_name, vintage), (_, reason) in decisions.items():
+        if REPAIR_SEPARATOR in reason:
+            raise ValidationError(f"the reason can't contain {REPAIR_SEPARATOR!r}")
         if vintage not in snapshots[file_name] and (file_name, vintage) not in recorded:
             raise ValidationError(f"{file_name} {vintage}: ECDC has no snapshot with this date")
 
@@ -542,9 +587,10 @@ def import_vintages(
     """
     report = Report()
     decisions = decisions or {}
-    commit = get_ecdc_commit(session)
-    if commit is None:
-        report.errors.append("could not resolve ECDC's commit; nothing was imported")
+    try:
+        commit = resolve_ecdc_commit(session)
+    except requests.RequestException as error:
+        report.errors.append(f"nothing was imported: could not resolve ECDC's commit ({error})")
         return report
     try:
         listings = {commit: list_snapshots(session, commit)}

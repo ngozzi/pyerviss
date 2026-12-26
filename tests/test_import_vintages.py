@@ -68,7 +68,7 @@ class FakeSession:
         self.commits: dict[str, dict[str, str]] = {}
         self.head: str | None = None
         self.downloads: list[str] = []
-        self.tree_headers: list[dict[str, str]] = []
+        self.api_headers: list[dict[str, str]] = []
         self.publish(files or {})
 
     def publish(self, files: dict[str, str]) -> str:
@@ -85,12 +85,13 @@ class FakeSession:
         pass
 
     def get(self, url: str, **kwargs: object) -> FakeResponse:
+        if "api.github.com" in url:
+            self.api_headers.append(kwargs["headers"])  # type: ignore[arg-type]
         if "/commits/" in url:
             if self.head is None:
                 raise requests.ConnectionError("offline")
             return FakeResponse(self.head)
         if tree := re.search(r"/git/trees/(\w+):data/snapshots$", url):
-            self.tree_headers.append(kwargs["headers"])  # type: ignore[arg-type]
             entries = [
                 {"path": name, "size": len(text), "sha": blob(text)}
                 for name, text in self.commits[tree[1]].items()
@@ -351,7 +352,7 @@ def test_withdrawal_hidden_by_doubling_is_noted(tmp_path):
     assert stored(tmp_path, ILI, "2026-12-18")[withdrawn] == 3838.6
     note = releases(tmp_path, ILI)["2026-12-18"]["note"]
     assert "repeated rows" in note
-    assert "1 rows of the previous release appear only once" in note
+    assert "1 row of the previous release appears only once" in note
 
     session.publish({f"2026-12-24_{ILI}": ili(*kept)})
     # One row of six is a 17% loss in this small file
@@ -366,7 +367,19 @@ def test_few_repeated_rows_are_not_read_as_a_doubled_file(tmp_path):
     run(tmp_path, session)
     note = releases(tmp_path, ILI)["2026-12-18"]["note"]
     assert "1 repeated rows" in note
-    assert "previous release appear only once" not in note
+    assert "only once" not in note
+
+
+def test_several_hidden_withdrawals_are_counted(tmp_path):
+    session = FakeSession(
+        {
+            f"2026-12-11_{ILI}": TWENTY,
+            f"2026-12-18_{ILI}": ili(*weekly(range(1, 21)), *weekly(range(3, 21))),
+        }
+    )
+    run(tmp_path, session)
+    note = releases(tmp_path, ILI)["2026-12-18"]["note"]
+    assert "2 rows of the previous release appear only once" in note
 
 
 def test_ecdc_repairs_the_doubled_file_later(tmp_path):
@@ -491,11 +504,85 @@ def test_accepted_release_that_was_repaired_notes_both(tmp_path):
     decisions = {(ILI, "2026-12-18"): ("accepted", "ECDC removed three weeks")}
     run(tmp_path, session, decisions=decisions)
     note = releases(tmp_path, ILI)["2026-12-18"]["note"]
-    assert note.startswith("ECDC removed three weeks; ECDC published 17 repeated rows")
+    assert note.startswith("ECDC removed three weeks; repair: ECDC published 17 repeated")
 
     before = store_files(tmp_path)
     assert run(tmp_path, session, rebuild=ILI).errors == []
     assert store_files(tmp_path) == before
+
+
+def test_stale_repair_text_is_replaced(tmp_path):
+    """Skipping the release before an accepted one changes its count of withdrawals."""
+    full, kept = weekly(range(1, 21)), weekly(range(1, 18))
+    session = FakeSession(
+        {
+            f"2026-12-04_{ILI}": ili(*kept),
+            f"2026-12-11_{ILI}": ili(*full),
+            f"2026-12-18_{ILI}": ili(*full, *kept),
+        }
+    )
+    decisions = {(ILI, "2026-12-18"): ("accepted", "checked by hand")}
+    run(tmp_path, session, decisions=decisions)
+    assert "3 rows of the previous" in releases(tmp_path, ILI)["2026-12-18"]["note"]
+
+    decisions = {(ILI, "2026-12-11"): ("skipped", "wrong file")}
+    assert run(tmp_path, session, decisions=decisions).errors == []
+    note = releases(tmp_path, ILI)["2026-12-18"]["note"]
+    assert note.startswith("checked by hand; repair: ECDC published 17 repeated rows")
+    assert note.count("repeated rows") == 1
+    assert "previous release appear" not in note
+
+    before = store_files(tmp_path)
+    run(tmp_path, session, rebuild=ILI)
+    assert store_files(tmp_path) == before
+
+
+def test_reason_cannot_imitate_a_repair_note(tmp_path):
+    session = FakeSession({f"2026-12-11_{ILI}": DEC11})
+    decisions = {(ILI, "2026-12-11"): ("accepted", "odd; repair: none")}
+    (error,) = run(tmp_path, session, decisions=decisions).errors
+    assert "; repair: " in error
+    assert store_files(tmp_path) == {}
+
+
+def test_accepting_a_skipped_release_reads_ecdcs_current_version(tmp_path):
+    fixed = ili(*weekly(range(1, 22)))
+    session = FakeSession({f"2026-12-11_{ILI}": TWENTY, f"2026-12-18_{ILI}": TRUNCATED})
+    decisions = {(ILI, "2026-12-18"): ("skipped", "truncated")}
+    run(tmp_path, session, decisions=decisions)
+    session.publish({f"2026-12-18_{ILI}": fixed})
+
+    (warning,) = run(tmp_path, session).warnings
+    assert "2026-12-18" in warning and "--accept" in warning
+
+    decisions = {(ILI, "2026-12-18"): ("accepted", "ECDC repaired it")}
+    report = run(tmp_path, session, decisions=decisions)
+    assert (report.warnings, report.errors) == ([], [])
+    records = releases(tmp_path, ILI)
+    assert records["2026-12-11"]["ecdc_commit"] == "commit1"
+    record = records["2026-12-18"]
+    assert (record["ecdc_commit"], record["blob"]) == ("commit2", blob(fixed))
+    assert (record["status"], record["note"]) == ("accepted", "ECDC repaired it")
+    assert len(stored(tmp_path, ILI, "2026-12-18")) == 21
+
+    # Now it is stored: later changes are left out, even if accepted again
+    session.publish({f"2026-12-18_{ILI}": TWENTY})
+    (warning,) = run(tmp_path, session).warnings
+    assert "--accept" not in warning
+    assert run(tmp_path, session, decisions=decisions).errors == []
+    assert releases(tmp_path, ILI)["2026-12-18"] == record
+
+
+def test_accepting_a_skipped_release_ecdc_has_removed(tmp_path):
+    session = FakeSession({f"2026-12-11_{ILI}": TWENTY, f"2026-12-18_{ILI}": TRUNCATED})
+    run(tmp_path, session, decisions={(ILI, "2026-12-18"): ("skipped", "truncated")})
+    session.commits["commit2"] = {f"2026-12-11_{ILI}": TWENTY}
+    session.head = "commit2"
+
+    decisions = {(ILI, "2026-12-18"): ("accepted", "it was right")}
+    assert run(tmp_path, session, decisions=decisions).errors == []
+    assert releases(tmp_path, ILI)["2026-12-18"]["ecdc_commit"] == "commit1"
+    assert len(stored(tmp_path, ILI, "2026-12-18")) == 17
 
 
 def test_skip(tmp_path):
@@ -646,6 +733,60 @@ def test_inconsistent_store_stops(tmp_path, imported):
     assert store_files(tmp_path) == before
 
 
+@pytest.mark.parametrize("interrupted_at", ["2027.csv", "releases.csv"])
+def test_interrupted_rebuild_is_refused_until_rebuilt(tmp_path, monkeypatch, interrupted_at):
+    """The rebuild changes values but not the number of rows per release."""
+    session = FakeSession(
+        {
+            f"2026-12-04_{ILI}": TWENTY,
+            f"2026-12-11_{ILI}": ili(("Austria", "2026-W01", "total", 1)),
+            f"2026-12-18_{ILI}": TRUNCATED,
+            f"2027-01-08_{ILI}": TWENTY,
+        }
+    )
+    decisions = {
+        (ILI, "2026-12-11"): ("skipped", "one row"),
+        (ILI, "2026-12-18"): ("accepted", "ECDC removed three weeks"),
+    }
+    data_dir, expected_dir = tmp_path / "data", tmp_path / "expected"
+    run(data_dir, session, decisions=decisions)
+    session.publish({f"2027-01-15_{ILI}": ili(*weekly(range(1, 22)))})
+
+    # The importer now reads values ten times larger, as after a fix to the units
+    normalize = import_vintages.normalize_snapshot
+    monkeypatch.setattr(
+        import_vintages,
+        "normalize_snapshot",
+        lambda df, vintage: normalize(df, vintage).assign(value=lambda d: d["value"] * 10),
+    )
+    session.head = "commit1"
+    run(expected_dir, session, decisions=decisions)
+
+    swap = Path.replace
+
+    def interrupted(self: Path, target: Path) -> Path:
+        if target.name == interrupted_at:
+            raise KeyboardInterrupt
+        return swap(self, target)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "replace", interrupted)
+        with pytest.raises(KeyboardInterrupt):
+            run(data_dir, session, rebuild=ILI)
+
+    before = store_files(data_dir)
+    session.head = "commit2"
+    with pytest.raises(ValidationError, match=f"--rebuild {ILI}"):
+        read_store(data_dir, ILI)
+    (error,) = run(data_dir, session).errors
+    assert f"--rebuild {ILI}" in error
+    assert store_files(data_dir) == before
+
+    session.head = "commit1"
+    assert run(data_dir, session, rebuild=ILI).errors == []
+    assert store_files(data_dir) == store_files(expected_dir)
+
+
 def test_import_interrupted_before_the_release_list_is_detected(tmp_path, imported, monkeypatch):
     imported.publish({f"2026-12-24_{ILI}": DEC11})
     decisions = {(ILI, "2026-12-24"): ("accepted", "back to the old file")}
@@ -667,11 +808,13 @@ def test_import_interrupted_before_the_release_list_is_detected(tmp_path, import
 # --- access to ECDC and command line ----------------------------------------
 
 
-def test_stops_when_the_commit_is_unknown(tmp_path):
+def test_stops_when_the_commit_is_unknown(tmp_path, capsys):
     session = FakeSession({f"2026-12-11_{ILI}": DEC11})
     session.head = None
     report = run(tmp_path, session)
-    assert len(report.errors) == 1 and "commit" in report.errors[0]
+    assert len(report.errors) == 1
+    assert "commit" in report.errors[0] and "offline" in report.errors[0]
+    assert "using main" not in capsys.readouterr().out
     assert store_files(tmp_path) == {}
 
 
@@ -700,8 +843,9 @@ def test_token_is_sent_when_set(tmp_path, monkeypatch):
     run(tmp_path, session)
     monkeypatch.setenv("GITHUB_TOKEN", "secret")
     run(tmp_path, session)
-    assert "Authorization" not in session.tree_headers[0]
-    assert session.tree_headers[1]["Authorization"] == "Bearer secret"
+    # The commit and the folder listing, on each run
+    tokens = [headers.get("Authorization") for headers in session.api_headers]
+    assert tokens == [None, None, "Bearer secret", "Bearer secret"]
 
 
 def test_main_prints_and_writes_a_summary(tmp_path, monkeypatch, capsys):
