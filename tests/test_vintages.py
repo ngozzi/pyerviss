@@ -248,6 +248,34 @@ def test_positivity_as_of():
     assert df["vintage"].notna().tolist() == [False, False, False, True]
 
 
+def test_types_published_later_do_not_leak_into_a_release(publish, monkeypatch):
+    name = "sentinelTestsDetectionsPositivity.csv"
+
+    def rsv(week: str, kind: str, value: int) -> str:
+        return f"s,Italy,{week},RSV,{kind},NA,detections,total,{value}\n"
+
+    # The release only had untyped detections for W43, typed by now, and none for W44
+    snapshot = SNAPSHOTS[f"2024-11-01_{name}"] + rsv("2024-W43", "RSV untyped", 28)
+    snapshot += rsv("2024-W45", "RSV-A", 7)
+    mirror = MIRROR[name] + "".join(
+        rsv(week, "RSV-A", 5) + rsv(week, "RSV-B", 23) for week in WEEKS[1:]
+    )
+    monkeypatch.setitem(MIRROR, name, mirror)
+    assert publish({f"2024-11-15_{name}": snapshot}).errors == []
+
+    df = pv.get_detections("rsv", "primary care", as_of="2024-11-15")
+    assert df["vintage"].isna().tolist() == [True] * 4 + [False] * 2
+    assert df[["year_week", "type", "value"]].values.tolist() == [
+        ["2024-W41", "RSV-A", 5],
+        ["2024-W41", "RSV-B", 23],
+        ["2024-W42", "RSV-A", 5],
+        ["2024-W42", "RSV-B", 23],
+        ["2024-W43", "untyped", 28],
+        ["2024-W45", "RSV-A", 7],
+    ]
+    assert df["vintage"].max() == pd.Timestamp("2024-11-15")
+
+
 def test_latest_week_and_coverage_as_of():
     assert pv.latest_week("ili", as_of="2024-11-07") == "2024-W43"
     assert pv.latest_week("ili", as_of="2024-11-08") == "2024-W44"

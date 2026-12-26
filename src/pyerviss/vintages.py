@@ -25,10 +25,11 @@ MAX_RELEASE_AGE = timedelta(days=14)
 # (ECDC publishes on Fridays)
 PUBLICATION_LAG = timedelta(days=5)
 
-# Columns identifying a weekly series. Virology leaves out the indicator so the
-# positivity, tests and detections of a week always come from the same source.
+# Columns identifying a weekly series. Virology leaves out the indicator, so the positivity,
+# tests and detections of a week always come from the same source, and the types and
+# subtypes, so those added to a week after a release don't leak into it.
 _RATE_SERIES = ["countryname", "indicator", "age"]
-_VIROLOGY_SERIES = ["countryname", "pathogen", "pathogentype", "pathogensubtype", "age"]
+_VIROLOGY_SERIES = ["countryname", "pathogen", "age"]
 
 
 def snapshot_dates(file_name: str) -> list[date]:
