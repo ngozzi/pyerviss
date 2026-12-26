@@ -42,7 +42,7 @@ def changes(previous: pd.DataFrame | None, current: pd.DataFrame, key: list[str]
     if previous is None:
         return current[columns].reset_index(drop=True)
     merged = previous[columns].merge(
-        current[columns], on=key, how="outer", suffixes=("_previous", "")
+        current[columns], on=key, how="outer", suffixes=("_previous", ""), validate="one_to_one"
     )
     # A key on one side only has NaN on the other, which differs from any value
     changed = merged["value"] != merged["value_previous"]

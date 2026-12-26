@@ -1,6 +1,7 @@
 """Tests for the vintage store: releases kept as differences."""
 
 import pandas as pd
+import pytest
 
 from pyerviss import store
 
@@ -103,3 +104,9 @@ def test_rebuild_before_the_first_release_is_empty():
 
 def test_year_file():
     assert store.year_file("ILIARIRates.csv", 2026) == "vintages/ILIARIRates/2026.csv"
+
+
+def test_changes_refuses_repeated_keys():
+    repeated = pd.concat([DEC11, DEC11])
+    with pytest.raises(pd.errors.MergeError):
+        store.changes(DEC11, repeated, KEY)
