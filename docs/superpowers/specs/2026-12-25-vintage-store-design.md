@@ -232,6 +232,11 @@ The same holds for the weeks imported once from ECDC's git history.
   revisions and withdrawal: `as_of` returns them before the withdrawal and not after.
   Current data keeps them. The first import should report whether they were found.
 
+**Decided:** `as_of` shows what ECDC showed, holes included. The mirror fills only weeks
+before a series starts in a release, never a gap inside it, even when the mirror has a
+value. Example: Norway ILI 2024-W01 (67, from RespiCast) is in current data, but not in
+`as_of` results for dates after ECDC removed it. A unit test covers this.
+
 ## In the package
 
 - `load_as_of` rebuilds a release from the store. What follows is unchanged: older weeks
