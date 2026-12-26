@@ -32,11 +32,6 @@ _RATE_SERIES = ["countryname", "indicator", "age"]
 _VIROLOGY_SERIES = ["countryname", "pathogen", "age"]
 
 
-def snapshot_dates(file_name: str) -> list[date]:
-    """Dates of the releases of a data file, oldest first."""
-    return store.release_dates(file_name)
-
-
 def parse_as_of(value: date | str) -> date:
     """Normalize an as_of date given as a date, datetime or "YYYY-MM-DD" string."""
     if isinstance(value, datetime):
@@ -59,7 +54,7 @@ def load_as_of(file_name: str, as_of: date) -> pd.DataFrame:
     vintage is the date of the release a row comes from, or NaT for weeks older than
     the release covers, which come from the mirror.
     """
-    published = [d for d in snapshot_dates(file_name) if d <= as_of]
+    published = [d for d in store.release_dates(file_name) if d <= as_of]
     if not published:
         return _reconstruct(file_name, as_of)
     vintage = published[-1]

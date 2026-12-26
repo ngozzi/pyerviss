@@ -149,7 +149,7 @@ And error tests:
 
 - [ ] **Step 5: Export it, add it to `docs/api.md`** under a new "Reporting delays" heading, and run `pytest tests/test_delays.py tests/test_docs.py --no-cov -q`. Expected: PASS.
 
-- [ ] **Step 6: Add a live test** `test_triangle_matches_as_of` for one country and three weeks of SARI: for each `vintage`, reported values equal `get_sari(as_of=vintage)`. Run `pytest -m live -k triangle --no-cov`. It downloads from the pyerviss repository; without access, serve `data/` locally and set `PYERVISS_DATA_URL`.
+- [ ] **Step 6: Add a live test** `test_triangle_matches_as_of` for one country and three weeks of SARI: for each `vintage`, reported values equal `get_sari(as_of=vintage)`. Run `pytest -m live -k triangle --no-cov`. It downloads from the pyerviss repository; without access, serve `data/` locally and patch `data_loader.DEFAULT_DATA_URL` (`tests/conftest.py` deletes `PYERVISS_DATA_URL`), or run it after merging.
 
 - [ ] **Step 7: Run the full checks and commit** as "Add get_triangle: values by reporting delay".
 

@@ -28,8 +28,10 @@ All notable changes to pyerviss are documented here. The format follows
   weeks the release already covered. For example, RSV in Luxembourg for 2022-W47 as of
   2025-02-28 gave 56 detections instead of ECDC's 28. Most releases were affected. Now:
   - a week that a release covers without detections by type has no rows, including weeks
-    where the release only has the pathogen's total (usually 0). Before, such weeks were
-    filled from current data;
+    where the release only has the pathogen's total (usually 0). Before, types that start
+    later in a release were filled from current data. Primary care RSV as of a date before
+    2024-11-08 had no such rows and still has none, because ECDC did not publish it by type
+    yet; `get_positivity` has the totals;
   - weeks before a release's first week for a country and pathogen are filled from current
     data for all types; before, some types could be missing.
 

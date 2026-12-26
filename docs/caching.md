@@ -32,10 +32,10 @@ pv.update_data()  # check for new data now, regardless of the hourly interval
 pv.clear_cache()  # delete the cache; the next query downloads everything again
 ```
 
-`update_data` checks the current data, the list of past releases, and the files of past
-releases you have already downloaded.
+`update_data` checks the current data and, if you have used `as_of`, the list and the files
+of past releases you have already downloaded.
 
-pyerviss 0.3 kept ECDC's snapshots in the cache, about 2.5 MB each. They are no longer
+pyerviss 0.3 kept ECDC's snapshots in the cache, up to about 6 MB each. They are no longer
 used; `clear_cache` frees the space.
 
 The mirror itself is updated once a day (see {doc}`data`), so checking more often than

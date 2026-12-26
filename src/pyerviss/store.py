@@ -15,6 +15,7 @@ from datetime import date
 from pathlib import PurePosixPath
 
 import pandas as pd
+import requests
 
 from .data_loader import fetch_file, read_frame
 from .exceptions import DataFetchError
@@ -124,13 +125,21 @@ def _load_year(name: str, vintage: date, added: dict[str, int]) -> pd.DataFrame:
     old values must not be returned as the new release's. A rebuild of the store that only
     changes values, not counts, may go unnoticed until the file's next hourly check.
     """
+    outdated = DataFetchError(
+        f"{name} is missing or doesn't match the list of releases, probably because an "
+        "update is still being published or the file could not be refreshed; try again in a "
+        "few minutes, running pyerviss.update_data() first"
+    )
     for force_refresh in (False, True):
-        log = read_frame(fetch_file(name, force_refresh=force_refresh))
+        try:
+            path = fetch_file(name, force_refresh=force_refresh)
+        except DataFetchError as error:
+            cause = error.__cause__
+            if isinstance(cause, requests.HTTPError) and cause.response.status_code == 404:
+                raise outdated from error
+            raise
+        log = read_frame(path)
         log = log[log["vintage"] <= vintage.isoformat()]
         if log["vintage"].value_counts().to_dict() == added:
             return log
-    raise DataFetchError(
-        f"{name} doesn't match the list of releases, probably because an update is still "
-        "being published or the file could not be refreshed; try again in a few minutes, "
-        "running pyerviss.update_data() first"
-    )
+    raise outdated

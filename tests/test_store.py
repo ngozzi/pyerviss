@@ -4,8 +4,9 @@ from datetime import date
 
 import pandas as pd
 import pytest
+import responses
 
-from pyerviss import store
+from pyerviss import data_loader, store
 from pyerviss.exceptions import DataFetchError
 
 KEY = ["countryname", "yearweek", "indicator", "age"]
@@ -222,6 +223,27 @@ def test_year_file_still_stale_raises(repo):
     path.write_text("".join(path.read_text().splitlines(keepends=True)[:-1]))
     with pytest.raises(DataFetchError, match="again in a few minutes"):
         store.load_release(ILI, date(2024, 11, 8))
+
+
+@responses.activate
+def test_year_file_not_published_yet(repo, monkeypatch):
+    # First release of a new year: listed before the server has its file
+    with (repo.folder / store.RELEASES_FILE).open("a") as f:
+        f.write(f"{ILI},2027-01-08,commit,blob,ok,1,\n")
+    monkeypatch.setattr(store, "fetch_file", data_loader.fetch_file)
+    new = data_loader.DEFAULT_DATA_URL + store.year_file(ILI, 2027)
+    responses.get(new, status=404)
+    for name in [store.RELEASES_FILE, store.year_file(ILI, 2024), store.year_file(ILI, 2025)]:
+        responses.get(data_loader.DEFAULT_DATA_URL + name, body=(repo.folder / name).read_text())
+
+    with pytest.raises(DataFetchError, match="again in a few minutes"):
+        store.load_release(ILI, date(2027, 1, 8))
+    assert as_dict(store.load_release(ILI, date(2026, 1, 9))) == {"W44": 12, "W45": 20}
+
+    # Other errors are reported as they are
+    responses.replace(responses.GET, new, status=500)
+    with pytest.raises(DataFetchError, match="Could not download.*500"):
+        store.load_release(ILI, date(2027, 1, 8))
 
 
 def test_unreadable_release_list_suggests_clear_cache(repo):

@@ -217,7 +217,8 @@ def test_get_metadata():
 
 @responses.activate
 def test_update_data_checks_every_file():
-    names = [*DATA_FILES.values(), "metadata.json", RELEASES_FILE]
+    # Not the store: another data location may not have one
+    names = [*DATA_FILES.values(), "metadata.json"]
     for name in names:
         serve(body="{}" if name.endswith("json") else CSV, url=DEFAULT_DATA_URL + name)
     update_data()
@@ -229,13 +230,14 @@ def test_update_data_checks_every_file():
 
 @responses.activate
 def test_update_data_refreshes_store():
-    names = [*DATA_FILES.values(), "metadata.json", RELEASES_FILE]
-    cached = year_file("SARIRates.csv", 2026)
-    for name in [*names, cached]:
+    cached = [RELEASES_FILE, year_file("SARIRates.csv", 2026)]
+    names = [*DATA_FILES.values(), "metadata.json", *cached]
+    for name in names:
         serve(url=DEFAULT_DATA_URL + name)
-    fetch_file(cached)
+    for name in cached:
+        fetch_file(name)
     responses.calls.reset()
     update_data()
     # Yearly files that aren't cached are left for the queries that need them
     urls = [call.request.url for call in responses.calls]
-    assert sorted(urls) == sorted(DEFAULT_DATA_URL + name for name in [*names, cached])
+    assert sorted(urls) == sorted(DEFAULT_DATA_URL + name for name in names)

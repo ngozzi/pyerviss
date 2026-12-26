@@ -47,9 +47,10 @@ from .indicators import (
     Indicator,
     get_indicator,
 )
+from .store import release_dates
 from .types import AGE_GROUPS, COUNTRY_ALIASES, COUNTRY_CODES
 from .utils import parse_season, season_of, to_yearweek, yearweek_to_date
-from .vintages import load_as_of, parse_as_of, snapshot_dates
+from .vintages import load_as_of, parse_as_of
 
 COLUMNS = [
     "indicator",
@@ -450,7 +451,7 @@ def list_vintages(indicator: str, setting: OneOrMany = None) -> list[date]:
         if setting is not None:
             raise InvalidParameterError("setting only applies to positivity")
         files = [get_indicator(indicator).data_file]
-    return sorted({d for file_name in files for d in snapshot_dates(file_name)})
+    return sorted({d for file_name in files for d in release_dates(file_name)})
 
 
 # --- helpers ----------------------------------------------------------------
@@ -533,7 +534,7 @@ def _load_detections(
         df = df.assign(type=types, subtype=subtypes.where(df["pathogen"] != "RSV", types))
         aggregations = {"value": ("value", "sum")}
         if VINTAGE in df.columns:
-            # Categories of a week can come from different sources; keep the latest
+            # The same for all of a week's categories
             aggregations[VINTAGE] = (VINTAGE, "max")
         out = (
             df.groupby([*columns, "countryname", "yearweek"], sort=False)

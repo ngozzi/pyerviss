@@ -84,6 +84,10 @@ len(pv.get_ili(**norway, as_of="2025-08-08"))  # 0
 release covers without detections by type. This includes weeks where the release only has
 the total for the pathogen, which is usually 0.
 
+ECDC has published primary care RSV detections by type only since its release of
+2024-11-08. For an earlier `as_of`, `get_detections` has no RSV rows for the weeks the release
+covers, although there were detections; {func}`~pyerviss.get_positivity` has their totals.
+
 ## The vintage column
 
 With `as_of`, results have an extra last column, `vintage`: the date of the release a

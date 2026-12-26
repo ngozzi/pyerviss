@@ -144,13 +144,13 @@ def get_metadata(force_refresh: bool = False) -> dict[str, Any]:
 def update_data() -> None:
     """Check all data files for updates now and download any that changed.
 
-    Of the past releases used by as_of, only the files already downloaded are checked.
+    Of the files used by as_of, only those already downloaded are checked.
     """
     # Imported here because store imports this module
-    from .store import RELEASES_FILE, STORE_DIR
+    from .store import STORE_DIR
 
     cache_dir = get_cache_dir()
-    years = sorted(cache_dir.glob(f"{STORE_DIR}/*/*.csv"))
-    cached = [path.relative_to(cache_dir).as_posix() for path in years]
-    for file_name in [*DATA_FILES.values(), METADATA_FILE, RELEASES_FILE, *cached]:
+    paths = sorted(cache_dir.glob(f"{STORE_DIR}/**/*.csv"))
+    cached = [path.relative_to(cache_dir).as_posix() for path in paths]
+    for file_name in [*DATA_FILES.values(), METADATA_FILE, *cached]:
         fetch_file(file_name, force_refresh=True)
