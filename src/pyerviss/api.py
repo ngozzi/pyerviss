@@ -521,8 +521,15 @@ def _load_detections(
             & (df["pathogentype"] != df["pathogen"])
             & (df["age"] == "total")
         ]
+        # Before 2024-01-12 ECDC also published influenza A and B totals, which would count
+        # their subtypes twice
+        is_total = df["pathogensubtype"] == "total"
+        week_type = [df[c] for c in ["countryname", "yearweek", "pathogen", "pathogentype"]]
+        df = df[~is_total | is_total.groupby(week_type).transform("all")]
         types = df["pathogentype"].map(lambda t: _TYPES.get(t, t))
         subtypes = df["pathogensubtype"].map(lambda t: _SUBTYPES.get(t, t))
+        # A type's total on its own: detections of unknown subtype
+        subtypes = subtypes.mask(subtypes == "total", types + " (unknown)")
         df = df.assign(type=types, subtype=subtypes.where(df["pathogen"] != "RSV", types))
         aggregations = {"value": ("value", "sum")}
         if VINTAGE in df.columns:
