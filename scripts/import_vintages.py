@@ -28,6 +28,7 @@ Set GITHUB_TOKEN to raise the GitHub API's rate limit.
 Usage:
     python scripts/import_vintages.py [--data-dir data] [--summary-file PATH]
         [--rebuild FILE] [(--skip | --accept) FILE DATE --reason TEXT]
+    python scripts/import_vintages.py [--data-dir data] --check
 """
 
 from __future__ import annotations
@@ -622,6 +623,17 @@ def import_vintages(
     return report
 
 
+def check_store(data_dir: Path) -> list[str]:
+    """What is inconsistent in the store on disk, e.g. after an interrupted import."""
+    errors = []
+    for file_name in FILES:
+        try:
+            read_store(data_dir, file_name)
+        except ValidationError as error:
+            errors.append(str(error))
+    return errors
+
+
 def summarize(report: Report) -> str:
     sections = [
         ("Imported", report.imported),
@@ -658,9 +670,21 @@ def main(argv: list[str] | None = None) -> int:
         "also brings in a skipped release that ECDC has since repaired",
     )
     parser.add_argument("--reason", help="Why, for --skip and --accept; kept in releases.csv")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Only check that the store is consistent, without contacting ECDC",
+    )
     args = parser.parse_args(argv)
 
     decided = args.skip or args.accept
+    if args.check:
+        if args.rebuild or decided:
+            parser.error("--check can't be combined with --rebuild, --skip or --accept")
+        errors = check_store(args.data_dir)
+        for error in errors:
+            print(f"error: {error}", file=sys.stderr)
+        return 1 if errors else 0
     if decided and not args.reason:
         parser.error("--skip and --accept need a --reason")
     decisions: Decisions = {}

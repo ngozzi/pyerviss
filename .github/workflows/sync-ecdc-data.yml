@@ -31,14 +31,18 @@ jobs:
       - name: Install dependencies
         run: pip install .
 
+      # The limits of the sync and the import leave time for the commit within the job's
       - name: Sync from ECDC
         id: sync
+        timeout-minutes: 8
         run: python scripts/sync_ecdc.py --data-dir data --summary-file sync-summary.md
 
       # This and the commit also run if a step before them failed, so that a problem in one
       # part doesn't hold back the other's data; the job still ends as failed
       - name: Import new releases into the vintage store
+        id: import
         if: ${{ !cancelled() }}
+        timeout-minutes: 15
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/import_vintages.py --data-dir data --summary-file sync-summary.md
@@ -47,12 +51,24 @@ jobs:
         if: ${{ !cancelled() }}
         env:
           SYNC_OUTCOME: ${{ steps.sync.outcome }}
+          IMPORT_OUTCOME: ${{ steps.import.outcome }}
         run: |
-          cat sync-summary.md >> "$GITHUB_STEP_SUMMARY"
           if [ "$SYNC_OUTCOME" != "success" ]; then
             # The sync writes nothing if it refuses the data, but it may have crashed halfway
             git restore -- data ':(exclude)data/vintages'
           fi
+          if [ "$IMPORT_OUTCOME" != "success" ]; then
+            # Releases completed before a failure are kept, but not a half-written store:
+            # it would be refused until rebuilt, while the next run can start from the old one
+            if ! reason=$(python scripts/import_vintages.py --data-dir data --check 2>&1); then
+              echo "::error::Discarding today's changes to the vintage store"
+              echo "$reason"
+              printf '\nChanges to the vintage store were discarded:\n\n%s\n' "$reason" >> sync-summary.md
+              git clean -fdq -- data/vintages
+              git restore -- data/vintages
+            fi
+          fi
+          cat sync-summary.md >> "$GITHUB_STEP_SUMMARY"
           git add -- data ':(exclude)*.partial'
           if git diff --cached --quiet; then
             echo "No data changes."

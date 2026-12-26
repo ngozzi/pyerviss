@@ -883,3 +883,55 @@ def test_help_says_what_accept_does_with_a_repaired_release(capsys):
         main(["--help"])
     text = " ".join(capsys.readouterr().out.split())
     assert "more than 10% of the rows; also brings in a skipped release" in text
+
+
+# --- --check ----------------------------------------------------------------
+
+
+@pytest.fixture
+def no_requests(monkeypatch):
+    def session() -> None:
+        raise AssertionError("--check must not contact ECDC")
+
+    monkeypatch.setattr(import_vintages.requests, "Session", session)
+
+
+def test_check_accepts_a_consistent_store(tmp_path, imported, no_requests, capsys):
+    # A refused release leaves the completed ones before it
+    imported.publish({f"2026-12-24_{ILI}": ili(*DEC18_ROWS[:1])})
+    assert run(tmp_path, imported).errors
+    before = store_files(tmp_path)
+    assert main(["--data-dir", str(tmp_path), "--check"]) == 0
+    assert capsys.readouterr().err == ""
+    assert store_files(tmp_path) == before
+
+
+def test_check_accepts_a_missing_store(tmp_path, no_requests):
+    assert main(["--data-dir", str(tmp_path), "--check"]) == 0
+
+
+def test_check_reports_an_import_that_died_before_the_release_list(
+    tmp_path, imported, monkeypatch, no_requests, capsys
+):
+    imported.publish({f"2027-01-08_{ILI}": ili(*DEC18_ROWS, ("Austria", "2026-W51", "total", 1))})
+
+    def killed(*args: object) -> None:
+        raise KeyboardInterrupt
+
+    with monkeypatch.context() as patch:
+        patch.setattr(import_vintages, "_write_releases", killed)
+        with pytest.raises(KeyboardInterrupt):
+            run(tmp_path, imported)
+
+    assert main(["--data-dir", str(tmp_path), "--check"]) == 1
+    error = capsys.readouterr().err
+    assert ILI in error and "2027-01-08" in error
+
+
+@pytest.mark.parametrize(
+    "other", [["--rebuild", ILI], ["--skip", ILI, "2026-12-18", "--reason", "x"]]
+)
+def test_check_changes_nothing_so_it_excludes_other_options(other, no_requests, capsys):
+    with pytest.raises(SystemExit):
+        main(["--check", *other])
+    assert "--check" in capsys.readouterr().err
