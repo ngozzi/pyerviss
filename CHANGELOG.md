@@ -6,8 +6,34 @@ All notable changes to pyerviss are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- `as_of` and `list_vintages` read ECDC's past releases from pyerviss's own record of them
+  (`data/vintages/`) instead of downloading ECDC's snapshots:
+  - downloads are much smaller: about 2 MB for all ILI and ARI releases since 2023, instead
+    of about 2.5 MB for each release;
+  - `GITHUB_TOKEN` is no longer used;
+  - a new release appears after the next daily sync rather than immediately;
+  - errors in ECDC's files are repaired once, when a release is added, so queries no longer
+    warn about repeated rows. Repairs are listed in `data/vintages/releases.csv`.
+
+  Snapshots downloaded by earlier versions stay in the cache but are no longer used;
+  `clear_cache()` frees the space.
+
 ### Fixed
 
+- `get_detections` with `as_of` from 2023-12-01 to 2024-01-11 counted primary care influenza
+  A and B twice, because ECDC's files then had a total for each type next to its subtypes.
+- `get_detections` with `as_of` added types and subtypes that ECDC published only later to
+  weeks the release already covered. For example, RSV in Luxembourg for 2022-W47 as of
+  2025-02-28 gave 56 detections instead of ECDC's 28. Most releases were affected. Now:
+  - a week that a release covers without detections by type has no rows, including weeks
+    where the release only has the pathogen's total (usually 0). Before, such weeks were
+    filled from current data;
+  - weeks before a release's first week for a country and pathogen are filled from current
+    data for all types; before, some types could be missing.
+
+  `get_positivity` and rates are unchanged.
 - While ECDC's files repeat rows with an old and a revised value, the daily data sync
   put the old value back on every second run, so current data had superseded values on
   some days since 2026-12-19. The sync now compares with the release stored in

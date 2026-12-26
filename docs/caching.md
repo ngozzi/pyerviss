@@ -8,6 +8,9 @@ After that:
   it changed;
 - without a connection, the cached copy is used with a warning.
 
+The same applies to ECDC's past releases, which are only downloaded when you use `as_of`
+({doc}`vintages`).
+
 ## Where the cache is
 
 The cache uses your platform's user cache directory, for example:
@@ -29,6 +32,12 @@ pv.update_data()  # check for new data now, regardless of the hourly interval
 pv.clear_cache()  # delete the cache; the next query downloads everything again
 ```
 
+`update_data` checks the current data, the list of past releases, and the files of past
+releases you have already downloaded.
+
+pyerviss 0.3 kept ECDC's snapshots in the cache, about 2.5 MB each. They are no longer
+used; `clear_cache` frees the space.
+
 The mirror itself is updated once a day (see {doc}`data`), so checking more often than
 that rarely finds anything new.
 
@@ -42,6 +51,9 @@ UserWarning: Could not check https://raw.githubusercontent.com/ngozzi/pyerviss/m
 ```
 
 If there is no cached copy, the query raises {class}`~pyerviss.exceptions.DataFetchError`.
+For `as_of`, this happens if a file for the year of `as_of`, or an earlier year, was never
+downloaded. To prepare for working offline, run one query with a recent `as_of`
+for each indicator first.
 
 ## Using another data location
 

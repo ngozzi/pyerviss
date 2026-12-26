@@ -14,9 +14,9 @@ per release in `CHANGELOG.md`.
 
 | Area | State |
 |------|-------|
-| Data mirror | `data/ILIARIRates.csv`, `data/SARIRates.csv`, `data/sentinelTestsDetectionsPositivity.csv`, `data/SARITestsDetectionsPositivity.csv`, `data/metadata.json` |
-| Coverage | ILI/ARI from 2014-W40 (total age only before 2022-W25), SARI and positivity (primary care, hospital) from 2022-W25 |
-| Daily sync | `.github/workflows/sync-ecdc-data.yml` + `scripts/sync_ecdc.py`, 18:17 UTC |
+| Data mirror | `data/ILIARIRates.csv`, `data/SARIRates.csv`, `data/sentinelTestsDetectionsPositivity.csv`, `data/SARITestsDetectionsPositivity.csv`, `data/metadata.json`; ECDC's past releases in `data/vintages/` |
+| Coverage | ILI/ARI from 2014-W40 (some countries total age only before 2022-W25), SARI and hospital positivity from 2020-W40, primary care positivity from 2014-W25; past releases from 2023-11-24 (SARI and hospital from 2024-11-08) |
+| Daily sync | `.github/workflows/sync-ecdc-data.yml` + `scripts/sync_ecdc.py` and `scripts/import_vintages.py`, 18:17 UTC |
 | Library | `get_ili/get_ari/get_sari/get_data`, `get_positivity`, `coverage`, `list_countries`, `list_seasons`, `latest_week`, cache with hourly ETag checks |
 | CI | `.github/workflows/ci.yml`: ruff, mypy, pytest on Python 3.10–3.12, strict docs build |
 | Docs | https://pyerviss.readthedocs.io (Sphinx, `docs/`), rebuilt on every push to `main` |
@@ -61,10 +61,11 @@ per release in `CHANGELOG.md`.
       `plot_seasons` (optional `pyerviss[plot]` extra) with highlights, confidence bands
       and `facet="country"`/`"age"`. Figures in the docs: `scripts/make_doc_figures.py`
 - [ ] ILI+ (ILI × positivity) as a data function; would plot with `plot_seasons` as is
-- [x] Snapshots: `as_of=` on the query functions and `list_vintages`, from ECDC's dated
-      snapshots (downloaded on demand, cached forever; not mirrored)
-- [ ] Archive ECDC's snapshots (the four mirrored files, ~1.1 GB) outside the main repo,
-      e.g. GitHub release or Zenodo, as a fallback if ECDC removes them
+- [x] Past releases: `as_of=` on the query functions and `list_vintages`, from the record
+      of ECDC's releases in `data/vintages/`
+- [ ] Optional backup: archive ECDC's raw snapshots (the four mirrored files, ~1.1 GB)
+      outside the main repo, e.g. GitHub release or Zenodo. Only needed to rebuild
+      `data/vintages/` if ECDC removes them
 
 ## Decisions
 
@@ -90,6 +91,28 @@ Recorded here so they aren't re-litigated.
   removed within it; master wins on overlap. Greece/Latvia SARI were published per
   100,000 admissions until ECDC commit b7a19c7 (2025-10-24), so older versions aren't
   rescaled.
+- **Past releases:** ECDC's releases are stored in this repo (`data/vintages/`), as changes
+  only, and `as_of` no longer contacts ECDC's repository. This replaces the decision not to mirror
+  its snapshots. Reason: ECDC's files can have errors (every row was repeated on
+  2026-12-18), and this way each is repaired once, here, not by every installed version.
+  Full copies would take ~1.1 GB; the changes take about 4 MB to download. `as_of` keeps
+  ECDC's gaps, and imported history is never added to the record. Design:
+  `docs/superpowers/specs/2026-12-25-vintage-store-design.md`.
+- **Refused releases:** the daily job fails if a release loses more than 10% of its rows,
+  changes scale, or repeats rows in a way that can't be resolved. That file then gets no new
+  releases until someone decides; the others continue. Compare ECDC's file with the
+  previous release, run one of these, and commit `data/vintages/`:
+
+  ```bash
+  # ECDC did remove the rows
+  python scripts/import_vintages.py --accept FILE DATE --reason "Why the rows are gone"
+  # The file is broken
+  python scripts/import_vintages.py --skip FILE DATE --reason "What is wrong with it"
+  ```
+
+  `FILE` is e.g. `ILIARIRates.csv`, `DATE` the release's date; the reason is kept in
+  `releases.csv`. `--accept` only allows lost rows: for the other two problems, fix the
+  importer or skip the release. If ECDC repairs a skipped file, `--accept` imports it.
 - **Weeks and seasons:** `date` is the Sunday ending the ISO week (RespiCast `truth_date`);
   a season "2024/25" runs 2024-W40 to 2025-W39.
 - **Output:** long format, snake_case columns `indicator, country, country_code,

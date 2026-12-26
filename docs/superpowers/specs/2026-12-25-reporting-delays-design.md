@@ -1,6 +1,7 @@
 # Reporting delays: triangles, delay statistics and plots
 
-Status: approved 2026-12-25.
+Status: approved 2026-12-25. Updated 2026-12-26: past releases come from the vintage store
+(`2026-12-25-vintage-store-design.md`).
 
 Items marked *(proposed)* are the author's calls, open to correction. Unmarked decisions
 were made in the discussion.
@@ -42,7 +43,7 @@ Consequences for the design:
 
 - Nowcasting, i.e. correcting recent weeks for the delay.
 - Detections by type or subtype (`get_detections`).
-- Mirroring ECDC's snapshots, or precomputing triangles in the daily sync.
+- Precomputing triangles in the daily sync.
 
 It would be a failure if the statistics silently mixed late reporting with revision, or
 presented a skipped ECDC release as a country's delay.
@@ -59,7 +60,7 @@ presented a skipped ECDC release as a country's delay.
 
 ## Definitions
 
-- **Release**: one ECDC snapshot of a data file; its date is the `vintage`.
+- **Release**: one of ECDC's releases of a data file, as kept in the vintage store; its date is the `vintage`.
 - **Delay**: whole weeks from the Sunday ending the week to the release,
   `(vintage - date).days // 7`. The Friday right after the week is delay 0. If two
   releases fall in the same delay, the later one counts.
@@ -89,7 +90,7 @@ get_triangle(
 ```
 
 Filters behave as in the existing query functions. *(proposed)* `season` or `start` is
-required, because without one it would download every snapshot. An argument that doesn't
+required, because without one it would load every release. An argument that doesn't
 apply to the indicator raises `InvalidParameterError`.
 
 Returns the columns of the matching query function (including `tests` and `detections` for
@@ -103,10 +104,10 @@ age group, plus setting and pathogen for positivity.
 - **Never reported**: a week with no value in any release loaded has no rows. It can't be
   told apart from a country not running surveillance that week. So `reported` measures
   lateness among weeks that do arrive, and the docs must say so.
-- **Snapshots only**: older weeks that `as_of` takes from the mirror are never used.
+- **Releases only**: older weeks that `as_of` takes from the mirror are never used.
 - Primary care and hospital positivity have separate release dates and are handled per
   setting.
-- If no snapshot covers the requested weeks, `DataNotFoundError` names the first snapshot
+- If no release covers the requested weeks, `DataNotFoundError` names the first release
   date.
 
 `max_delay=12` *(proposed)* leaves four weeks beyond the horizon to find a final value
@@ -170,20 +171,21 @@ optional, and the existing styling is reused.
 
 ## Constraints
 
-- About 2.5 MB per release: a season of ILI is about 125 MB the first time, then cached.
-  Say so in the docstring and docs.
-- Unit conversion and repeated-row handling must go through the existing snapshot code
-  (`normalize_snapshot`, `drop_duplicate_rows`). Otherwise the October 2025 Greece and
-  Latvia unit change would look like a 1000x revision.
+- Releases are read only from the vintage store (`store.release_dates`,
+  `store.load_release`). Its importer has already repaired repeated rows and converted
+  units, so the October 2025 Greece and Latvia unit change doesn't look like a 1000x
+  revision.
+- Downloads are small: about 2 MB for all ILI and ARI releases, then cached.
 - No new required dependencies. Python 3.10+, mypy and ruff clean.
 
 ## Validation
 
-- Unit tests on small made-up snapshots: late report, upward and downward revision,
+- Unit tests on small made-up releases: late report, upward and downward revision,
   value later withdrawn, skipped release, two releases in one delay, zero final value,
-  Greece/Latvia unit switch, no mature weeks, positivity with one setting published.
-- One `live` test on real snapshots.
-- Before fixing `horizon=8`, compute on the full snapshot history the share of values
+  no mature weeks, positivity with one setting published. Repeated rows and unit switches
+  are covered by the importer's tests.
+- One `live` test on real releases.
+- Before fixing `horizon=8`, compute on all stored releases the share of values
   still changing by more than 1% after each delay, per indicator. If 8 is clearly wrong,
   bring the numbers back before changing it.
 
@@ -195,5 +197,5 @@ in `docs/api.md`, the changelog and `TODO.md`, and a link from the vintages page
 ## Left to the builder
 
 Module layout (suggested: a new module for the table and statistics, plots in
-`plotting.py`), how snapshots are read efficiently, exact colours and hatching, and when
+`plotting.py`), how releases are read efficiently, exact colours and hatching, and when
 cell labels are dropped because cells are too small.

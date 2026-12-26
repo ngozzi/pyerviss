@@ -76,6 +76,54 @@ publishes (for example Norway ILI for the 2023/24 season). Malta ARI for 2014-W4
 2015-W20 was left out: every value was 0, which indicates missing data rather than real
 zeros. Zeros elsewhere were kept as published.
 
+## Past releases
+
+The mirror also has a record of each release of ECDC's four files, used by `as_of`
+({doc}`vintages`). It is in
+[`data/vintages/`](https://github.com/ngozzi/pyerviss/tree/main/data/vintages): a folder
+for each file, with one CSV per year of release, and `releases.csv`, the list of releases.
+The daily job adds new releases.
+
+The first release of a file is stored in full, and each later one only as its differences
+from the one before. A row means that from the release on `vintage` on, this was the value.
+For example, for Austria's ILI rate in 2026-W49, `ILIARIRates/2026.csv` has:
+
+```text
+countryname,yearweek,indicator,age,value,vintage
+Austria,2026-W49,ILIconsultationrate,total,4175.5,2026-12-11
+Austria,2026-W49,ILIconsultationrate,total,4160.2,2026-12-18
+```
+
+ECDC first published 4175.5, then revised it to 4160.2 a week later. An empty `value` means
+that ECDC removed the row. Values are converted to pyerviss units ({doc}`units`).
+
+`releases.csv` has one row per file and release:
+
+| Column | Meaning |
+|---|---|
+| `file`, `vintage` | ECDC's file and the date of the release |
+| `ecdc_commit`, `blob` | the exact version of ECDC's file that was read (git hashes) |
+| `status` | `ok`, `repaired`, `accepted` or `skipped` |
+| `rows` | number of rows the release added; 0 if nothing changed |
+| `note` | what was repaired, or why the release was accepted or skipped |
+
+- **Repaired**: the file repeated rows. Identical copies are dropped. If a row appears with
+  two values, the one that differs from the previous release is kept, because it is the
+  revision. This was needed for the releases of 2026-12-18 and 2026-12-25, in all four
+  files.
+- **Accepted**: the release lost more than 10% of the previous one's rows (not counting
+  older weeks that ECDC dropped from the start), and a check showed that ECDC did remove them.
+  The only case is primary care virology on 2024-01-12, when ECDC stopped publishing the
+  influenza A and B totals.
+- **Skipped**: the release is unusable and was left out. There are none so far.
+
+When a file repeats rows, a row that ECDC removed in that release is still in it. It
+is recorded as removed at the next release without repeats; `note` says how many rows may
+be affected.
+
+The record has what ECDC published, and nothing else: the history described above is not
+in it. Revisions made before a file's first release are not known.
+
 ## Differences from ECDC's data
 
 Because of the above, pyerviss data can differ from what ECDC publishes:
