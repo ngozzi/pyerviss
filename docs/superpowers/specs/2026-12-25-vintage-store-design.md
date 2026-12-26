@@ -211,6 +211,27 @@ What it can and can't recover:
 - **Skipped weeks:** where ECDC published no snapshot (e.g. 2026-05-22 to 2026-08-07), all
   changes made in between appear on the next release's date.
 
+## History from RespiCast and ECDC's earlier files
+
+The imported history stays in the current-data mirror (`data/*.csv`) and is never written
+to the vintage store. A vintage row states what ECDC published on a date; the 13,393
+RespiCast rows come from a single snapshot (2024-10-11) and have no revision history.
+The same holds for the weeks imported once from ECDC's git history.
+
+| Query | Source |
+|---|---|
+| Current data (no `as_of`) | mirror, imported history included, as today |
+| `as_of`, weeks the release covers | vintage store, `vintage` = release date |
+| `as_of`, weeks before the release's first week for that series | mirror, imported history included, `vintage` empty |
+| Triangles and delay statistics | vintage store only |
+
+- 13,329 RespiCast rows are from before 2022-W25 and keep filling in older weeks. As
+  today, they carry their last known value, not necessarily the one visible on `as_of`.
+- 64 are from later weeks that ECDC published and then removed (52 are Norway ILI
+  2023/24). Where ECDC's snapshots of the time still have them, the store records their
+  revisions and withdrawal: `as_of` returns them before the withdrawal and not after.
+  Current data keeps them. The first import should report whether they were found.
+
 ## In the package
 
 - `load_as_of` rebuilds a release from the store. What follows is unchanged: older weeks
