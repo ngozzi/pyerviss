@@ -14,6 +14,9 @@ which keeps one row per key:
 - anything else (no previous release, more than two values, a key missing from the
   previous release, both or neither value equal to it) raises
   :class:`DuplicateRowsError` rather than guessing.
+
+The daily sync reads the same file on several days, when its reference may already be
+the new release; ``resolve_repeats`` in scripts/sync_ecdc.py handles that case first.
 """
 
 from __future__ import annotations

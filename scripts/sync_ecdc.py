@@ -210,7 +210,8 @@ def validate(
     if values.isna().any():
         examples = df.loc[values.isna(), "value"].unique()[:5].tolist()
         raise ValidationError(f"{source}: missing or non-numeric values {examples}")
-    df["value"] = values.astype(float)
+    # Not `values`: to_numeric can be off in the last digit, and values are compared exactly
+    df["value"] = df["value"].astype("float64")
 
     key = list(spec.key)
     duplicates = df.duplicated(key)
@@ -362,21 +363,31 @@ def latest_release(data_dir: Path, file_name: str) -> pd.DataFrame | None:
     paths = sorted((data_dir / store.year_file(file_name, 0)).parent.glob("*.csv"))
     if not paths:
         return None
-    log = pd.concat([read_csv(path) for path in paths], ignore_index=True)
-    log["value"] = log["value"].astype("float64")
-    return store.rebuild(log, log["vintage"].max())
+    try:
+        log = pd.concat([read_csv(path) for path in paths], ignore_index=True)
+        log["value"] = log["value"].astype("float64")
+        return store.rebuild(log, log["vintage"].max())
+    except (KeyError, ValueError) as error:
+        raise ValidationError(f"{file_name}: unreadable vintage store ({error!r})") from error
 
 
 def resolve_repeats(
     incoming: pd.DataFrame, release: pd.DataFrame | None, local: pd.DataFrame, source: str
 ) -> pd.DataFrame:
-    """Keep one row per key if ECDC repeats rows, with the same result on every run.
+    """Keep one row per key where ECDC repeats rows, with the same result on every run.
 
     ECDC's file stays the same between releases, so it may already be the reference that
     tells revised values from old ones. The reference's values are then the revised ones.
+    It is recognized by having one of ECDC's values for every key. Known limits, both only
+    while the file repeats rows:
+
+    - a file that revises values without adding a key keeps the stored values until the
+      importer has stored that release;
+    - a stored release that ECDC publishes again with more keys isn't recognized, so its
+      old values are kept until the next release.
 
     Args:
-        incoming: ECDC's rows.
+        incoming: ECDC's rows, with repeated keys.
         release: The newest stored release, the preferred reference.
         local: The mirror's rows, used if there is no stored release or it can't tell the
             values apart, e.g. because the release after it was refused.
@@ -385,8 +396,6 @@ def resolve_repeats(
     Raises:
         DuplicateRowsError: Neither reference tells which values are the revised ones.
     """
-    if not has_duplicate_rows(incoming):
-        return incoming
     if release is not None:
         try:
             return _resolve_against(incoming, release, source)
@@ -426,10 +435,12 @@ def sync(data_dir: Path, session: requests.Session) -> dict[str, MergeStats]:
             local = validate(read_csv(local_path), spec, f"local {file_name}")
         else:
             local = incoming.iloc[0:0]
-        try:
-            incoming = resolve_repeats(incoming, latest_release(data_dir, file_name), local, source)
-        except DuplicateRowsError as error:
-            raise ValidationError(str(error)) from error
+        if has_duplicate_rows(incoming):
+            release = latest_release(data_dir, file_name)
+            try:
+                incoming = resolve_repeats(incoming, release, local, source)
+            except DuplicateRowsError as error:
+                raise ValidationError(str(error)) from error
         check_scale(local, incoming, spec, f"ECDC {file_name}")
         merged[file_name], stats[file_name] = merge(local, incoming, spec)
 

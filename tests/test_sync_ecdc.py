@@ -556,6 +556,59 @@ def test_sync_uses_the_mirror_if_the_store_lacks_the_previous_release(tmp_path):
         assert (tmp_path / "ILIARIRates.csv").read_text() == ili_csv(*REVISED_ROWS)
 
 
+@pytest.mark.filterwarnings("ignore:.*repeated rows")
+def test_sync_compares_exact_and_converted_values_with_the_store(tmp_path):
+    # pd.to_numeric misreads the last digit of the long value; Malta's is stored x1000
+    long_value = "Austria,2025-W02,ILIconsultationrate,total,363.92543888720706"
+    malta = "Malta,2025-W02,ILIconsultationrate,total,"
+    ecdc = ili_csv(long_value, PREVIOUS_ROW, *REVISED_ROWS, malta + "0.7", malta + "0.7")
+    mirror = ili_csv(long_value, *REVISED_ROWS, malta + "700")
+    write_store(
+        tmp_path,
+        *(f"{row},2025-01-24" for row in (long_value, PREVIOUS_ROW, malta + "700")),
+        *(f"{row},2025-01-31" for row in REVISED_ROWS),
+    )
+    (tmp_path / "ILIARIRates.csv").write_text(mirror)
+
+    sync(tmp_path, FakeSession({**ECDC_FILES, "ILIARIRates.csv": ecdc}))
+
+    assert (tmp_path / "ILIARIRates.csv").read_text() == mirror
+
+
+@pytest.mark.filterwarnings("ignore:.*repeated rows")
+def test_sync_through_several_releases(tmp_path):
+    def row(week: int, value: int) -> str:
+        return f"Austria,2025-W{week:02d},ILIconsultationrate,total,{value}"
+
+    first = [row(3, 20)]
+    second = [row(3, 21), row(4, 30)]
+    third = [row(3, 21), row(4, 33), row(5, 40)]
+    fourth = [row(3, 21), row(4, 34), row(5, 41), row(6, 50)]
+    # ECDC's file, the release it holds, and the log rows the importer adds for it
+    log = [f"{row(3, 20)},2025-01-24"]
+    write_store(tmp_path, *log)
+    steps = [
+        (first + second, second, [f"{r},2025-01-31" for r in second]),
+        (second + third, third, [f"{r},2025-02-07" for r in third[1:]]),
+        (fourth, fourth, [f"{r},2025-02-14" for r in fourth[1:]]),
+    ]
+    for ecdc, release, new_rows in steps:
+        for imported in (False, True):
+            if imported:
+                with (tmp_path / "vintages/ILIARIRates/2025.csv").open("a") as f:
+                    f.writelines(f"{r}\n" for r in new_rows)
+            sync(tmp_path, FakeSession({**ECDC_FILES, "ILIARIRates.csv": ili_csv(*ecdc)}))
+            assert (tmp_path / "ILIARIRates.csv").read_text() == ili_csv(*release)
+
+
+def test_sync_needs_a_readable_store_only_for_repeated_rows(tmp_path):
+    write_store(tmp_path)
+    (tmp_path / "vintages/ILIARIRates/2025.csv").write_text("")
+    sync(tmp_path, FakeSession(ECDC_FILES))
+    with pytest.raises(ValidationError, match="unreadable vintage store"):
+        sync(tmp_path, FakeSession(DOUBLED_FILES))
+
+
 def test_sync_rejects_repeated_rows_it_cannot_resolve(tmp_path):
     doubled = ili_csv(
         "Austria,2025-W03,ILIconsultationrate,total,20",
