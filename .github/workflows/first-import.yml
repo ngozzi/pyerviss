@@ -1,0 +1,81 @@
+name: First vintage import
+
+# Temporary: imports all of ECDC's past releases into data/vintages/ once, checks them and
+# commits them to this branch. Manual triggers only work for workflows on main, so it runs
+# when this file is pushed. The commit is made with the job's own token, which doesn't
+# trigger workflows.
+on:
+  push:
+    branches: [claude/jolly-fermi-9f8ogr]
+    paths: [.github/workflows/first-import.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: first-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Create summary file
+        run: touch import-summary.md
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install .
+
+      # Each step has its own limit, so that the summary is still written if one is hit
+      - name: Import ECDC's releases
+        timeout-minutes: 30
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/import_vintages.py --data-dir data --summary-file import-summary.md
+
+      - name: Compare the store with ECDC's snapshots
+        timeout-minutes: 20
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/verify_vintages.py --data-dir data --summary-file import-summary.md
+
+      - name: Describe the store
+        if: ${{ always() }}
+        run: python scripts/verify_vintages.py --describe --data-dir data --summary-file import-summary.md
+
+      - name: Write summary
+        if: ${{ always() }}
+        run: cat import-summary.md | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Check the store's files
+        run: |
+          leftover=$(find data/vintages -name "*.partial" -o -name REBUILD_INCOMPLETE)
+          too_large=$(find data/vintages -type f -size +50000000c)
+          if [ -n "$leftover" ]; then
+            echo "::error::Unfinished files:" $leftover
+          fi
+          if [ -n "$too_large" ]; then
+            echo "::error::Files over 50 MB:" $too_large
+          fi
+          [ -z "$leftover$too_large" ]
+
+      - name: Commit the store
+        run: |
+          git add -- data/vintages
+          if git diff --cached --quiet; then
+            echo "No changes to the store."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import ECDC's past releases into the vintage store"
+          # The branch may have moved during the import
+          git pull --rebase
+          git push
