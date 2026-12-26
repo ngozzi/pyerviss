@@ -43,8 +43,36 @@ release were stored as if it were good.
 
 ## What is stored
 
-`data/vintages/<data file>/<year>.csv`, one file per year of release *(proposed)*, so
-closed years don't change and only the current one is downloaded again.
+ECDC publishes four data files that pyerviss uses. Each gets a folder with the same name,
+holding one CSV per year **of release** *(proposed)*, so closed years don't change and
+only the current one is downloaded again:
+
+```text
+data/
+  ILIARIRates.csv                          current data, as today
+  SARIRates.csv
+  sentinelTestsDetectionsPositivity.csv
+  SARITestsDetectionsPositivity.csv
+  vintages/                                new
+    releases.csv                           list of every release
+    ILIARIRates/                           2023.csv  2024.csv  2025.csv  2026.csv
+    SARIRates/                                       2024.csv  2025.csv  2026.csv
+    sentinelTestsDetectionsPositivity/     2023.csv  2024.csv  2025.csv  2026.csv
+    SARITestsDetectionsPositivity/                   2024.csv  2025.csv  2026.csv
+```
+
+A release from January 2027 goes in `2027.csv`, including its revisions of 2026 weeks.
+
+**Every indicator pyerviss supports is included:**
+
+| Folder | Indicators | Functions | Releases since |
+|---|---|---|---|
+| `ILIARIRates` | ILI and ARI rates, all age groups | `get_ili`, `get_ari` | 2023-11-24 |
+| `SARIRates` | SARI rates, all age groups | `get_sari` | 2024-11-08 |
+| `sentinelTestsDetectionsPositivity` | primary care tests, detections and positivity for influenza, RSV and SARS-CoV-2, with influenza and RSV types and subtypes | `get_positivity`, `get_detections` | 2023-12-01 |
+| `SARITestsDetectionsPositivity` | the same for hospital (SARI) patients | `get_positivity`, `get_detections` | 2024-11-08 |
+
+### Rules
 
 - Columns: the key columns of the data file, `value`, `vintage`. `survtype` is dropped
   because it is constant within a file.
@@ -62,6 +90,78 @@ weeks ECDC trims from the start of its window: they are recorded as gone.
 `ecdc_commit`, `blob` (git hash of ECDC's file), `status` (`ok`, `repaired`, `skipped`),
 `note` (e.g. "36,942 repeated rows removed"). It tells "ECDC published nothing" from
 "nothing changed".
+
+### Example
+
+Austria's ILI rates in `data/vintages/ILIARIRates/2026.csv` (two age groups; values are
+real, taken from this repo's sync commits, with releases dated by ECDC's Fridays):
+
+```text
+countryname,yearweek,indicator,age,value,vintage
+Austria,2026-W48,ILIconsultationrate,0-4,768.7,2026-12-04
+Austria,2026-W48,ILIconsultationrate,total,2989.3,2026-12-04
+Austria,2026-W48,ILIconsultationrate,0-4,1500.7,2026-12-11
+Austria,2026-W48,ILIconsultationrate,total,3838.6,2026-12-11
+Austria,2026-W49,ILIconsultationrate,0-4,4849,2026-12-11
+Austria,2026-W49,ILIconsultationrate,total,4175.5,2026-12-11
+```
+
+W48 was first published on 4 December and revised on 11 December, when W49 first appeared.
+
+The two virology folders have the pathogen columns as well:
+
+```text
+countryname,yearweek,pathogen,pathogentype,pathogensubtype,indicator,age,value,vintage
+Austria,2026-W49,Influenza,Influenza,total,tests,total,150,2026-12-11
+Austria,2026-W49,Influenza,Influenza,total,detections,total,20,2026-12-11
+Austria,2026-W49,Influenza,Influenza A,A(H1)pdm09,detections,total,16,2026-12-11
+```
+
+`releases.csv` (hashes shortened; the `blob` values are made up):
+
+```text
+file,vintage,ecdc_commit,blob,status,note
+ILIARIRates.csv,2026-12-11,75c2a96,1f0c9ab,ok,
+ILIARIRates.csv,2026-12-18,d678039,8b27e4d,repaired,"36,942 repeated rows removed; 441 keys took the revised value"
+```
+
+## A weekly update, step by step
+
+The release of 18 December 2026, the one with every row repeated:
+
+1. The daily job finds a snapshot dated 2026-12-18 that is not in `releases.csv`.
+2. ECDC's file has 74,931 rows: 36,942 are exact copies, and 441 keys appear with two
+   values. For Austria, W49, ages 0-4, it has both 4849 and 5077.8.
+3. The stored release of 11 December has 4849, so 5077.8 is the revision and is kept. The
+   repair is written to `note`.
+4. The repaired release is compared with the one of 11 December, for the same two age
+   groups:
+
+   | Week | Age | 11 Dec | 18 Dec | Stored |
+   |---|---|---|---|---|
+   | W48 | 0-4 | 1500.7 | 1500.7 | nothing |
+   | W48 | total | 3838.6 | 3838.6 | nothing |
+   | W49 | 0-4 | 4849 | 5077.8 | revised row |
+   | W49 | total | 4175.5 | 4160.2 | revised row |
+   | W50 | 0-4 | not published | 2012.8 | new row |
+   | W50 | total | not published | 3783.7 | new row |
+
+5. These four rows are added to `2026.csv`. Existing rows are never edited:
+
+   ```text
+   Austria,2026-W49,ILIconsultationrate,0-4,5077.8,2026-12-18
+   Austria,2026-W49,ILIconsultationrate,total,4160.2,2026-12-18
+   Austria,2026-W50,ILIconsultationrate,0-4,2012.8,2026-12-18
+   Austria,2026-W50,ILIconsultationrate,total,3783.7,2026-12-18
+   ```
+
+   Across all countries and age groups, ILI and ARI get about 600 rows this week (165 new
+   and 441 revised, as seen in the current-data mirror) instead of a copy of about 37,500.
+6. The job commits. From then on, for Austria, W49, total age:
+   `as_of="2026-12-17"` gives 4175.5 and `as_of="2026-12-18"` gives 4160.2.
+
+If ECDC had withdrawn the W49 total instead, the row added would have an empty value:
+`Austria,2026-W49,ILIconsultationrate,total,,2026-12-18`.
 
 ## Size
 
@@ -95,8 +195,21 @@ importer, or records the release as skipped with a reason
 because it is what was published at the time, and the job reports it. `--rebuild FILE`
 recreates a file's store from the recorded ECDC versions, applying recorded skips.
 
-**The first import** of all past releases uses the same script in GitHub Actions, on a
-branch, so the data is reviewed before it reaches `main`.
+## Rebuilding past revisions
+
+Yes, the revisions so far are reconstructed. A one-time first import runs the same script
+over every dated snapshot ECDC has published, oldest first, for all four files. It runs in
+GitHub Actions on a branch, so the data is reviewed before it reaches `main`.
+
+What it can and can't recover:
+
+- **Recovered:** every change between consecutive releases, back to the dates in the table
+  above.
+- **Not recovered:** revisions made before a file's first release. That release is stored
+  in full as the starting point, so a week from summer 2023 has `vintage` 2023-11-24
+  although it was published earlier. Reporting delays must not be computed for such weeks.
+- **Skipped weeks:** where ECDC published no snapshot (e.g. 2026-05-22 to 2026-08-07), all
+  changes made in between appear on the next release's date.
 
 ## In the package
 
