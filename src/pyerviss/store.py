@@ -5,14 +5,20 @@ A log row says that from the release on ``vintage`` (an ISO date) on, its key ha
 of a file is stored in full, each later one only as its differences (:func:`changes`),
 and :func:`rebuild` turns the log back into a release.
 
-No network or file access: the importer and the package share this logic.
+The importer (scripts/import_vintages.py) writes the log and the list of releases; the
+package reads them with :func:`release_dates` and :func:`load_release`.
 """
 
 from __future__ import annotations
 
+from datetime import date
 from pathlib import PurePosixPath
 
 import pandas as pd
+import requests
+
+from .data_loader import fetch_file, read_frame
+from .exceptions import DataFetchError
 
 # Paths relative to the repository's data directory
 STORE_DIR = "vintages"
@@ -63,3 +69,77 @@ def rebuild(log: pd.DataFrame, vintage: str) -> pd.DataFrame:
     published = log[log["vintage"] <= vintage].sort_values("vintage", kind="stable")
     latest = published.drop_duplicates(key, keep="last").dropna(subset=["value"])
     return latest.drop(columns="vintage").reset_index(drop=True)
+
+
+def release_dates(file_name: str) -> list[date]:
+    """Dates of the usable releases of a data file, oldest first."""
+    releases = _releases(file_name)
+    usable = releases.loc[releases["status"] != "skipped", "vintage"]
+    return sorted(date.fromisoformat(v) for v in usable)
+
+
+def load_release(file_name: str, vintage: date) -> pd.DataFrame:
+    """Rows of a data file in the release on ``vintage``, one of :func:`release_dates`.
+
+    Returns:
+        ECDC's columns without survtype, values in pyerviss units, and ``vintage``.
+
+    Raises:
+        DataFetchError: A file could not be downloaded, or is older than the list of
+            releases.
+    """
+    releases = _releases(file_name)
+    # Releases that changed nothing have no rows in the log, and a year of them has no file
+    releases = releases[(releases["vintage"] <= vintage.isoformat()) & (releases["rows"] > 0)]
+    added = dict(zip(releases["vintage"], releases["rows"], strict=True))
+    years = [
+        _load_year(
+            year_file(file_name, int(year)),
+            vintage,
+            {v: rows for v, rows in added.items() if v.startswith(year)},
+        )
+        for year in sorted({v[:4] for v in added})
+    ]
+    release = rebuild(pd.concat(years, ignore_index=True), vintage.isoformat())
+    release["vintage"] = pd.Timestamp(vintage).as_unit("ns")
+    return release
+
+
+def _releases(file_name: str) -> pd.DataFrame:
+    """Rows of releases.csv for a data file."""
+    path = fetch_file(RELEASES_FILE)
+    try:
+        releases = pd.read_csv(path, dtype=str, keep_default_na=False)
+        releases = releases[releases["file"] == file_name]
+        return releases.astype({"rows": "int64"})
+    except (KeyError, ValueError) as error:
+        raise DataFetchError(
+            f"Cached file {path} is unreadable ({error}); run pyerviss.clear_cache()"
+        ) from error
+
+
+def _load_year(name: str, vintage: date, added: dict[str, int]) -> pd.DataFrame:
+    """A yearly log up to ``vintage``, which must have the rows ``added`` by each release.
+
+    Files are cached separately, so the log can be older than the list of releases. Its
+    old values must not be returned as the new release's. A rebuild of the store that only
+    changes values, not counts, may go unnoticed until the file's next hourly check.
+    """
+    outdated = DataFetchError(
+        f"{name} is missing or doesn't match the list of releases, probably because an "
+        "update is still being published or the file could not be refreshed; try again in a "
+        "few minutes, running pyerviss.update_data() first"
+    )
+    for force_refresh in (False, True):
+        try:
+            path = fetch_file(name, force_refresh=force_refresh)
+        except DataFetchError as error:
+            cause = error.__cause__
+            if isinstance(cause, requests.HTTPError) and cause.response.status_code == 404:
+                raise outdated from error
+            raise
+        log = read_frame(path)
+        log = log[log["vintage"] <= vintage.isoformat()]
+        if log["vintage"].value_counts().to_dict() == added:
+            return log
+    raise outdated

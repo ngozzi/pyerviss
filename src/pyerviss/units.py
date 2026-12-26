@@ -1,7 +1,7 @@
 """Conversion of ECDC's per-100 rates to per 100,000.
 
-Shared by the daily sync (scripts/sync_ecdc.py), the history import and the vintage
-loader, so that mirrored and snapshot values use the same units.
+Shared by the daily sync (scripts/sync_ecdc.py) and the imports of history and of past
+releases, so that current and past values use the same units.
 """
 
 from __future__ import annotations

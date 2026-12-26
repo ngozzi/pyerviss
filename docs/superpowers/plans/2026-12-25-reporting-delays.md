@@ -1,12 +1,10 @@
 # Reporting Delays Implementation Plan
 
-> **On hold.** The vintage store (`docs/superpowers/specs/2026-12-25-vintage-store-design.md`) comes first. Task 1's loading steps, the download sizes and the notes on access to ECDC's repository must be updated once it is in place.
-
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add `get_triangle`, `summarize_delays`, `plot_triangle` and `plot_delays` to pyerviss, showing how each week's numbers fill in and change after ECDC first publishes them.
 
-**Architecture:** `get_triangle` stacks ECDC's dated snapshots into one long DataFrame with a `delay` column. `summarize_delays` and both plots take that DataFrame and share one private helper that computes final values and completeness. Snapshot reading, unit conversion and repeated-row handling reuse `vintages.py`; output columns reuse `api.py`.
+**Architecture:** `get_triangle` stacks ECDC's past releases into one long DataFrame with a `delay` column. `summarize_delays` and both plots take that DataFrame and share one private helper that computes final values and completeness. Releases are read from the vintage store with `store.release_dates` and `store.load_release`, already repaired and in pyerviss units; output columns reuse `api.py`.
 
 **Tech Stack:** Python 3.10+, pandas, matplotlib (optional), pytest, ruff, mypy, Sphinx.
 
@@ -17,8 +15,8 @@
 - Python 3.10+; no new required dependencies; matplotlib only through `_import_pyplot()`.
 - `delay = (vintage - date).days // 7`, where `date` is the Sunday ending the week.
 - Defaults: `max_delay=12`, `horizon=8`, `column="value"`.
-- Snapshot rows only; never rows `as_of` takes from the mirror.
-- Snapshots go through `_read_snapshot` and `normalize_snapshot`.
+- Rows of releases only; never rows `as_of` takes from the mirror.
+- Releases are read only through `store.release_dates` and `store.load_release`.
 - Statistics are never pooled across countries.
 - Before each commit: `ruff check . && ruff format --check . && mypy src && pytest` all pass. `test_docs.py` fails if a public function is missing from `docs/api.md`, so each task adds its own entry there.
 - Google-style docstrings, as in `api.py`. No model names in code or commits.
@@ -28,14 +26,12 @@
 1. **Final value of 0** (summer SARI, detections): completeness is empty, not infinite, and the week still counts in `reported`. Task 2; drawn as a neutral cell in Task 4.
 2. **Current season, no mature week yet**: `summarize_delays` warns and returns an empty table; `plot_triangle` still draws, marked provisional. Tasks 2 and 4.
 3. **Table filtered or reordered by the user first**: same statistics for the rows kept. Task 2.
-4. **ECDC's doubled 2026-12-18 snapshot**: one row per week and release, with the revised value. Task 1.
-5. **`start` with no `end`, and weeks across New Year**: no date overflow from the open end; delays keep counting across the year boundary. Task 1.
+4. **`start` with no `end`, and weeks across New Year**: no date overflow from the open end; delays keep counting across the year boundary. Task 1.
 
 ## File Structure
 
 | File | Change |
 |---|---|
-| `src/pyerviss/vintages.py` | Extract `load_snapshot` from `load_as_of` |
 | `src/pyerviss/api.py` | Extract `_pathogen_positivity` from `_load_positivity` |
 | `src/pyerviss/types.py` | Receives `SERIES_COLUMNS` from `plotting.py` |
 | `src/pyerviss/delays.py` | New: `get_triangle`, `summarize_delays`, `_with_completeness` |
@@ -51,22 +47,21 @@
 
 **Files:**
 - Create: `src/pyerviss/delays.py`, `tests/test_delays.py`
-- Modify: `src/pyerviss/vintages.py`, `api.py`, `types.py`, `plotting.py`, `__init__.py`, `docs/api.md`, `tests/test_vintages_live.py`
+- Modify: `src/pyerviss/api.py`, `types.py`, `plotting.py`, `__init__.py`, `docs/api.md`, `tests/test_vintages_live.py`
 
 **Interfaces:**
-- Consumes: `vintages.snapshot_index()`, `vintages._read_snapshot(snapshots)`, `units.normalize_snapshot(df, vintage)`, and from `api`: `_week_ranges`, `_filter_weeks`, `_resolve_age_groups`, `_resolve_pathogens`, `_resolve_settings`, `_resolve_countries`, `_load`, `_load_positivity`, `_to_output`, `_positivity_output`.
+- Consumes: `store.release_dates(file_name) -> list[date]` (oldest first), `store.load_release(file_name, vintage) -> pd.DataFrame` (ECDC's columns without `survtype`, values in pyerviss units, and `vintage`), and from `api`: `_week_ranges`, `_filter_weeks`, `_resolve_age_groups`, `_resolve_pathogens`, `_resolve_settings`, `_resolve_countries`, `_load`, `_load_positivity`, `_to_output`, `_positivity_output`.
 - Produces:
-  - `vintages.load_snapshot(snapshots: list[tuple[date, str]]) -> pd.DataFrame`: the last snapshot in the list, units normalized, with `vintage`.
   - `api._pathogen_positivity(df: pd.DataFrame, setting: str) -> pd.DataFrame`: the loop body of `_load_positivity`, for one raw file.
   - `types.SERIES_COLUMNS = ["indicator", "setting", "pathogen", "country", "age"]`.
   - `delays.get_triangle(indicator, countries=None, start=None, end=None, season=None, age_groups=None, pathogen=None, setting=None, max_delay=12) -> pd.DataFrame`.
 
-- [ ] **Step 1: Refactor without behavior change.** Extract `load_snapshot` (used by `load_as_of`) and `_pathogen_positivity` (used by `_load_positivity`); move `SERIES_COLUMNS` to `types.py` and import it in `plotting.py`.
+- [ ] **Step 1: Refactor without behavior change.** Extract `_pathogen_positivity` (used by `_load_positivity`); move `SERIES_COLUMNS` to `types.py` and import it in `plotting.py`.
 
 Run: `pytest tests/test_vintages.py tests/test_api.py tests/test_plotting.py tests/test_detections.py --no-cov -q`
 Expected: all pass.
 
-- [ ] **Step 2: Write the failing tests** in `tests/test_delays.py`. Import `rates`, `virology` and `frame` from `tests.test_vintages`. Add an autouse fixture like its `fake_ecdc`, patching the same names, over these files:
+- [ ] **Step 2: Write the failing tests** in `tests/test_delays.py`. Import `rates`, `virology` and `frame` from `tests.test_vintages`. Add an autouse fixture like its `publish`, which imports snapshots into a store and patches the same names, over these files:
 
 ```python
 ILI = "ILIconsultationrate"
@@ -86,7 +81,7 @@ SNAPSHOTS = {
 }
 ```
 
-The mirror holds W40 and W41 for Italy, Spain and France with value 999, so any leak shows; its other files are header-only. The fixture yields the folder so tests can add snapshots.
+The mirror holds W40 and W41 for Italy, Spain and France with value 999, so any leak shows; its other files are header-only. The fixture yields a function that imports a given set of files into an empty store. Tests that add or change a release pass it the full set, because the importer leaves out a snapshot older than the last one imported.
 
 ```python
 def cells(tri, country):
@@ -110,9 +105,9 @@ def test_unreported_is_an_empty_value_and_never_reported_has_no_rows():
     assert cells(tri, "Spain") == [("2024-W40", 0, None), ("2024-W40", 1, 50), ("2024-W40", 3, 50)]
     assert tri[["country_code", "date", "unit", "vintage"]].notna().all().all()
 
-def test_max_delay_limits_rows_and_downloads():
-    # with fetch_snapshot patched to record names
-    # triangle(end="2024-W40", max_delay=1): delays {0, 1}; 2024-11-01 is not fetched
+def test_max_delay_limits_rows_and_releases_read():
+    # with store.load_release wrapped to record vintages
+    # triangle(end="2024-W40", max_delay=1): delays {0, 1}; 2024-11-01 is not read
 ```
 
 Further tests, one each:
@@ -121,12 +116,12 @@ Further tests, one each:
 |---|---|---|
 | `test_later_release_in_a_delay_counts` | add 2024-10-15, Italy W40 = 85 | W40 delay 1 is 90 from 2024-10-18; delay 0 is 80 once |
 | `test_two_releases_same_delay` | add 2024-10-12, Italy W40 = 82 | W40 delay 0 is 82, vintage 2024-10-12, one row |
-| `test_withdrawn_value_is_unreported` | 2024-11-01 without Italy W41 | W41 delay 2 is empty |
-| `test_unit_switch_is_not_a_revision` | SARI files 2025-10-17 (Greece 2025-W41 = 3800) and 2025-10-24 (3.8) | both rows 3800 |
-| `test_doubled_snapshot` | 2024-11-08 repeats 2024-11-01's rows plus Italy W41 = 105 | warns "repeated rows"; W41 delay 3 is 105, one row |
+| `test_withdrawn_value_is_unreported` | 2024-11-01 without Italy W41, with an `accepted` decision (it loses 1 of 3 rows) | W41 delay 2 is empty |
 | `test_open_end` | `start="2024-W40"`, no `end` | same as `triangle()` |
 | `test_delay_across_new_year` | files 2025-01-03 and 2025-01-10, Italy 2024-W52 | delays 0 and 1 |
 | `test_positivity_settings_have_their_own_releases` | primary care files 2024-10-11 and 2024-10-18, hospital 2024-10-18 only, W40 | primary care delays [0, 1], hospital [1]; `tests` and `detections` present |
+
+Repeated rows and the 2025 unit change of Greece and Latvia SARI need no tests here: the importer handles them, and `tests/test_import_vintages.py` covers them.
 
 And error tests:
 
@@ -135,26 +130,26 @@ And error tests:
 | `get_triangle("ili")` | `InvalidParameterError`, match "season or start" |
 | `pathogen` or `setting` with "ili"; `age_groups` with "positivity" | `InvalidParameterError` naming the argument |
 | `max_delay=-1`, `max_delay=1.5` | `InvalidParameterError`, match "max_delay" |
-| `season="2020/21"` | `DataNotFoundError`, match "2024-10-11" (first snapshot) |
-| `countries="Norway"` | `DataNotFoundError`, before any snapshot is fetched |
+| `season="2020/21"` | `DataNotFoundError`, match "2024-10-11" (first release) |
+| `countries="Norway"` | `DataNotFoundError`, before any release is read |
 
-`triangle(countries="France")` (in the mirror, never in a snapshot) returns an empty frame with all columns.
+`triangle(countries="France")` (in the mirror, never in a release) returns an empty frame with all columns.
 
 - [ ] **Step 3: Run them.** `pytest tests/test_delays.py --no-cov -q`. Expected: FAIL, no attribute `get_triangle`.
 
 - [ ] **Step 4: Implement `get_triangle`:**
-  1. Validate arguments; resolve countries against the current mirror data, so mistakes fail before downloading.
+  1. Validate arguments; resolve countries against the current mirror data, so mistakes fail before any release is read.
   2. Clamp each range's last week to the current week (`min(last, date_to_yearweek(date.today()))`). The open end `"9999-W52"` overflows `date` otherwise.
-  3. Per data file, choose the snapshots with a delay of 0 to `max_delay` for at least one requested week. If none in any file, raise `DataNotFoundError`.
-  4. Load each with `load_snapshot(index[file][: i + 1])`, filter at once, and convert with `_to_output` or `_positivity_output`.
+  3. Per data file, choose the releases from `store.release_dates` with a delay of 0 to `max_delay` for at least one requested week. If none in any file, raise `DataNotFoundError`.
+  4. Load each with `store.load_release(file, vintage)`, filter at once, and convert with `_to_output` or `_positivity_output`.
   5. Per data file, build the grid: distinct (series, week) × chosen releases; compute `delay`; keep 0 to `max_delay`; keep the last vintage per (series, week, delay); left-join the values; drop weeks with no value at any delay. The grid is what tells unreported (row, empty value) from skipped (no row).
   6. Sort by setting, pathogen, country, age (`AGE_GROUPS` order), date, vintage. `delay` is `int64`.
 
-  The docstring states the download size (about 2.5 MB per release, 125 MB for a season of ILI) and that never-reported weeks have no rows.
+  The docstring states that never-reported weeks have no rows. Download size needs no warning: about 2 MB for all ILI and ARI releases since 2023, 0.2 MB for SARI, 1.2 MB for primary care and 0.7 MB for hospital positivity. Loading takes longer: about 0.1 s per ILI release (60 releases: 6 s).
 
 - [ ] **Step 5: Export it, add it to `docs/api.md`** under a new "Reporting delays" heading, and run `pytest tests/test_delays.py tests/test_docs.py --no-cov -q`. Expected: PASS.
 
-- [ ] **Step 6: Add a live test** `test_triangle_matches_as_of` for one country and three weeks of SARI: for each `vintage`, reported values equal `get_sari(as_of=vintage)`. Run `pytest -m live -k triangle --no-cov`. Needs access to ECDC's GitHub repository; if refused, report it as not run.
+- [ ] **Step 6: Add a live test** `test_triangle_matches_as_of` for one country and three weeks of SARI: for each `vintage`, reported values equal `get_sari(as_of=vintage)`. Run `pytest -m live -k triangle --no-cov`. It downloads from the pyerviss repository; without access, serve `data/` locally and patch `data_loader.DEFAULT_DATA_URL` (`tests/conftest.py` deletes `PYERVISS_DATA_URL`), or run it after merging.
 
 - [ ] **Step 7: Run the full checks and commit** as "Add get_triangle: values by reporting delay".
 
@@ -204,7 +199,7 @@ def test_summary_per_country_and_delay():
 - [ ] **Step 3: Implement both functions.** Take quantiles with pandas' default (linear) interpolation. Output every delay from 0 to `horizon`, including those with `n_weeks` 0.
 - [ ] **Step 4: Export, add to `docs/api.md`, and run** `pytest tests/test_delays.py tests/test_docs.py --no-cov -q`. Expected: PASS.
 - [ ] **Step 5: Run the full checks and commit** as "Add summarize_delays: reporting and revision by delay".
-- [ ] **Step 6: Check the 8-week default on real data.** For ILI, ARI, SARI and primary care influenza `tests`, all seasons with snapshots, total age: build `get_triangle(..., max_delay=20)`, call `_with_completeness(tri, 16, column)`, and tabulate by delay the share of mature values with `abs(completeness - 1) > 0.01`. Downloads several hundred MB from ECDC's GitHub repository. Record the table in the spec's Validation section and commit it. **If more than 10% of any indicator's values still change after delay 8, stop and bring the numbers to the user.** If ECDC's repository can't be reached, say so and leave the check open; don't mark it done.
+- [ ] **Step 6: Check the 8-week default on real data.** For ILI, ARI, SARI and primary care influenza `tests`, all seasons with releases, total age: build `get_triangle(..., max_delay=20)`, call `_with_completeness(tri, 16, column)`, and tabulate by delay the share of mature values with `abs(completeness - 1) > 0.01`. Reads about 3 MB from the vintage store, which can also be served locally from `data/`. Record the table in the spec's Validation section and commit it. **If more than 10% of any indicator's values still change after delay 8, stop and bring the numbers to the user.**
 
 ### Task 3: `plot_delays`
 
@@ -221,7 +216,7 @@ def test_summary_per_country_and_delay():
 
 - [ ] **Step 1: Load the `dataviz` skill** if available, before any chart code.
 - [ ] **Step 2: Extract the helpers** and run `pytest tests/test_plotting.py --no-cov -q`. Expected: all pass.
-- [ ] **Step 3: Write the failing tests.** Use a `make_triangle(values)` helper that builds a table directly from `{(country, week): {delay: value}}`; no snapshots needed.
+- [ ] **Step 3: Write the failing tests.** Use a `make_triangle(values)` helper that builds a table directly from `{(country, week): {delay: value}}`; no releases needed.
 
 | Test | Assert |
 |---|---|
@@ -271,8 +266,8 @@ def test_summary_per_country_and_delay():
 - Create: `docs/delays.md`, `docs/_static/plotting/triangle.png`, `docs/_static/plotting/delays.png`
 - Modify: `docs/index.md`, `docs/vintages.md`, `scripts/make_doc_figures.py`, `CHANGELOG.md`, `TODO.md`
 
-- [ ] **Step 1: Add both figures to `make_doc_figures.py`** (SARI, season 2025/26: triangle for Austria, delays faceted over Austria, Germany, Latvia and Spain) and run it. Needs ECDC's repository. If unreachable, stop and ask the user to run it; don't commit invented figures.
-- [ ] **Step 2: Write `docs/delays.md`:** a worked example with real output; the definitions of delay, reported, final value and completeness; how to read each plot; and these caveats: never-reported weeks are not counted as late, skipped releases stay blank, completeness can exceed 100%, recent weeks are provisional, download size.
+- [ ] **Step 1: Add both figures to `make_doc_figures.py`** (SARI, season 2025/26: triangle for Austria, delays faceted over Austria, Germany, Latvia and Spain) and run it. It reads the vintage store, so it doesn't need ECDC's repository.
+- [ ] **Step 2: Write `docs/delays.md`:** a worked example with real output; the definitions of delay, reported, final value and completeness; how to read each plot; and these caveats: never-reported weeks are not counted as late, skipped releases stay blank, completeness can exceed 100%, recent weeks are provisional.
 - [ ] **Step 3: Link it** from the index toctree and contents list, and from `docs/vintages.md`. Add the four functions under "Unreleased / Added" in `CHANGELOG.md` and a ticked item under "Later" in `TODO.md`.
 - [ ] **Step 4: Build:** `sphinx-build -W --keep-going -n -b html docs docs/_build/html`. Expected: succeeds. Where the Python, pandas and matplotlib documentation sites are blocked, the only warnings allowed are about them; CI is the real check.
 - [ ] **Step 5: Run the full checks and commit** as "Document reporting delays".
