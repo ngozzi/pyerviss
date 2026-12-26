@@ -16,6 +16,7 @@ from pyerviss.data_loader import (
     update_data,
 )
 from pyerviss.exceptions import DataFetchError
+from pyerviss.store import RELEASES_FILE, year_file
 from pyerviss.types import DATA_FILES
 
 URL = DEFAULT_DATA_URL + "SARIRates.csv"
@@ -50,6 +51,11 @@ def test_cache_dir_uses_env_override(isolated_cache):
 
 def test_clear_cache_removes_files(isolated_cache):
     (get_cache_dir() / "SARIRates.csv").write_text(CSV)
+    # The vintage store, and snapshots cached by versions up to 0.3
+    for name in [year_file("SARIRates.csv", 2026), "snapshots/2024-11-08_SARIRates.csv"]:
+        path = isolated_cache / name
+        path.parent.mkdir(parents=True)
+        path.write_text(CSV)
     clear_cache()
     assert not isolated_cache.exists()
     clear_cache()  # clearing an absent cache is fine
@@ -157,6 +163,14 @@ def test_data_url_env_override(monkeypatch):
     assert fetch_file("SARIRates.csv").read_text() == CSV
 
 
+@responses.activate
+def test_fetch_file_creates_subfolders(isolated_cache):
+    name = "vintages/ILIARIRates/2026.csv"
+    serve(url=DEFAULT_DATA_URL + name)
+    assert fetch_file(name) == isolated_cache / name
+    assert (isolated_cache / name).read_text() == CSV
+
+
 # --- load_csv / metadata ----------------------------------------------------
 
 
@@ -203,11 +217,25 @@ def test_get_metadata():
 
 @responses.activate
 def test_update_data_checks_every_file():
-    names = [*DATA_FILES.values(), "metadata.json"]
+    names = [*DATA_FILES.values(), "metadata.json", RELEASES_FILE]
     for name in names:
         serve(body="{}" if name.endswith("json") else CSV, url=DEFAULT_DATA_URL + name)
     update_data()
     update_data()  # forced: checks again despite the interval
     assert len(responses.calls) == 2 * len(names)
-    cached = sorted(p.name for p in get_cache_dir().glob("*") if "state" not in p.name)
-    assert cached == sorted(names)
+    files = [p for p in get_cache_dir().rglob("*") if p.is_file() and "state" not in p.name]
+    assert sorted(p.relative_to(get_cache_dir()).as_posix() for p in files) == sorted(names)
+
+
+@responses.activate
+def test_update_data_refreshes_store():
+    names = [*DATA_FILES.values(), "metadata.json", RELEASES_FILE]
+    cached = year_file("SARIRates.csv", 2026)
+    for name in [*names, cached]:
+        serve(url=DEFAULT_DATA_URL + name)
+    fetch_file(cached)
+    responses.calls.reset()
+    update_data()
+    # Yearly files that aren't cached are left for the queries that need them
+    urls = [call.request.url for call in responses.calls]
+    assert sorted(urls) == sorted(DEFAULT_DATA_URL + name for name in [*names, cached])

@@ -151,8 +151,8 @@ _RETURNS_RAISES = """
         DataFrame with columns indicator ("ili", "ari" or "sari"), country,
         country_code, year_week, date (Sunday of the week), age, value (the rate) and
         unit (e.g. "per 100,000 population"). Empty if nothing matches. With as_of,
-        also vintage: the date of the ECDC snapshot a row comes from, or NaT for weeks
-        older than the snapshot covers.
+        also vintage: the date of the ECDC release a row comes from, or NaT for weeks
+        older than the release covers.
 
     Raises:
         InvalidParameterError: Unknown indicator, country or age group, a malformed
@@ -279,8 +279,8 @@ def get_positivity(
         (Sunday of the week), age ("total"), value (positivity in percent), unit ("%"),
         tests and detections (the counts positivity is computed from; small numbers of
         tests make positivity noisy). Empty if nothing matches. With as_of, also
-        vintage: the date of the ECDC snapshot a row comes from, or NaT for weeks older
-        than the snapshot covers.
+        vintage: the date of the ECDC release a row comes from, or NaT for weeks older
+        than the release covers.
 
     Raises:
         InvalidParameterError: Unknown pathogen, setting or country, a malformed week
@@ -433,16 +433,16 @@ def latest_week(indicator: str | None = None, as_of: DateLike | None = None) -> 
 
 
 def list_vintages(indicator: str, setting: OneOrMany = None) -> list[date]:
-    """Dates of ECDC's snapshots of an indicator, usable as as_of, oldest first.
+    """Dates of ECDC's releases of an indicator, usable as as_of, oldest first.
 
     Args:
         indicator: "ili", "ari", "sari" or "positivity".
         setting: For positivity, "primary care" or "hospital", or a list. Default: both
             (dates on which either was published).
 
-    ILI and ARI snapshots start on 2023-11-24, primary care positivity on 2023-12-01,
-    SARI and hospital positivity on 2024-11-08. Most weeks have one snapshot, but ECDC
-    skipped some weeks.
+    ILI and ARI releases start on 2023-11-24, primary care positivity on 2023-12-01,
+    SARI and hospital positivity on 2024-11-08. Most weeks have one release, but ECDC
+    skipped some weeks. A new release is listed after this repository's next daily update.
     """
     if _is_positivity(indicator):
         files = [POSITIVITY_FILES[s] for s in _resolve_settings(setting)]

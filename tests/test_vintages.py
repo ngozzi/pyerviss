@@ -1,16 +1,18 @@
-"""Tests for as_of queries, on a fake ECDC snapshot folder and a small mirror."""
+"""Tests for as_of queries, on a small mirror and a store imported from fake snapshots."""
 
-import json
-import time
+import re
+import warnings
 from datetime import date, datetime
 
 import pandas as pd
 import pytest
 import responses
+from import_vintages import import_vintages
 
 import pyerviss as pv
-from pyerviss import api, vintages
-from pyerviss.exceptions import DataFetchError, DuplicateRowsError, InvalidParameterError
+from pyerviss import api, data_loader, store, vintages
+from pyerviss.exceptions import DuplicateRowsError, InvalidParameterError
+from tests.test_import_vintages import FakeSession
 
 RATE_HEADER = "survtype,countryname,yearweek,indicator,age,value\n"
 VIROLOGY_HEADER = (
@@ -95,23 +97,35 @@ SNAPSHOTS = {
 }
 
 
-@pytest.fixture(autouse=True)
-def fake_ecdc(tmp_path, monkeypatch):
-    folder = tmp_path / "snapshots"
-    folder.mkdir()
-    for name, text in SNAPSHOTS.items():
-        (folder / name).write_text(text)
+# The 2024-11-08 file has lost Malta's row, 1 of 3: the importer needs a decision
+ACCEPT = {("ILIARIRates.csv", "2024-11-08"): ("accepted", "small test file")}
 
-    def tree_entries():
-        return [{"path": p.name, "size": p.stat().st_size} for p in folder.iterdir()]
+
+@pytest.fixture
+def data_dir(tmp_path):
+    folder = tmp_path / "data"
+    folder.mkdir()
+    return folder
+
+
+@pytest.fixture(autouse=True)
+def publish(data_dir, monkeypatch):
+    """Snapshots imported into a store that as_of reads. Call it to publish more."""
+    session = FakeSession()
+
+    def publish(files, decisions=None):
+        session.publish(files)
+        return import_vintages(data_dir, session, decisions=decisions)
+
+    assert publish(SNAPSHOTS, ACCEPT).errors == []
 
     def load_csv(file_name: str) -> pd.DataFrame:
         return frame(MIRROR[file_name])
 
-    monkeypatch.setattr(vintages, "_tree_entries", tree_entries)
-    monkeypatch.setattr(vintages, "fetch_snapshot", lambda name: folder / name)
+    monkeypatch.setattr(store, "fetch_file", lambda name, force_refresh=False: data_dir / name)
     monkeypatch.setattr(vintages, "load_csv", load_csv)
     monkeypatch.setattr(api, "load_csv", load_csv)
+    return publish
 
 
 def values(df: pd.DataFrame, country: str) -> list[tuple]:
@@ -253,72 +267,52 @@ def test_with_as_of_vintage_is_last_column():
     assert str(df["vintage"].dtype) == "datetime64[ns]"
 
 
-# --- snapshot listing and download ------------------------------------------
+# --- the store as source ----------------------------------------------------
 
 
-REAL_TREE_ENTRIES = vintages._tree_entries
-REAL_FETCH_SNAPSHOT = vintages.fetch_snapshot
+def test_gap_inside_a_release_is_not_filled(publish):
+    text = rates(
+        ("Italy", "2024-W41", "ILIconsultationrate", "total", 19),
+        ("Italy", "2024-W43", "ILIconsultationrate", "total", 21),
+        ("Italy", "2024-W44", "ILIconsultationrate", "total", 22),
+    )
+    decision = {("ILIARIRates.csv", "2024-11-15"): ("accepted", "W42 withdrawn")}
+    assert publish({"2024-11-15_ILIARIRates.csv": text}, decision).errors == []
+    df = pv.get_ili(countries="Italy", as_of="2024-11-15")
+    assert df["year_week"].tolist() == ["2024-W40", "2024-W41", "2024-W43", "2024-W44"]
+    assert "2024-W42" in pv.get_ili(countries="Italy")["year_week"].tolist()
 
 
-@pytest.fixture
-def github(monkeypatch):
-    monkeypatch.setattr(vintages, "_tree_entries", REAL_TREE_ENTRIES)
-    monkeypatch.setattr(vintages, "fetch_snapshot", REAL_FETCH_SNAPSHOT)
-    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
-    with responses.RequestsMock() as mock:
-        yield mock
+def test_skipped_release_is_not_listed_or_used(publish):
+    decision = {("ILIARIRates.csv", "2024-11-15"): ("skipped", "broken")}
+    publish({"2024-11-15_ILIARIRates.csv": DOUBLED}, decision)
+    assert pv.list_vintages("ili") == [date(2024, 11, 1), date(2024, 11, 8)]
+    df = pv.get_ili(countries="Italy", as_of="2024-11-15")
+    assert df["vintage"].max() == pd.Timestamp("2024-11-08")
+    with pytest.warns(UserWarning, match="no usable release in between"):
+        pv.get_ili(as_of="2024-11-30")
 
 
-TREE = {
-    "tree": [
-        {"path": "2023-11-24_ILIARIRates.csv", "size": 100},
-        {"path": "2023-11-24_sentineltestsDetectionsPositivity.csv", "size": 0},
-        {"path": "2023-12-01_sentineltestsDetectionsPositivity.csv", "size": 100},
-        {"path": "2023-11-24_variants.csv", "size": 100},
-        {"path": "README.md", "size": 10},
-    ],
-    "truncated": False,
-}
-
-
-def test_snapshot_index_from_github(github, monkeypatch):
-    monkeypatch.setenv("GITHUB_TOKEN", "secret")
-    github.get(vintages.SNAPSHOTS_TREE_URL, json=TREE)
-    index = vintages.snapshot_index()
-    assert index["ILIARIRates.csv"] == [(date(2023, 11, 24), "2023-11-24_ILIARIRates.csv")]
-    assert index["sentinelTestsDetectionsPositivity.csv"] == [
-        (date(2023, 12, 1), "2023-12-01_sentineltestsDetectionsPositivity.csv")
+@responses.activate
+def test_no_access_to_ecdc(data_dir, monkeypatch):
+    for name, text in MIRROR.items():
+        (data_dir / name).write_text(text)
+    monkeypatch.setattr(store, "fetch_file", data_loader.fetch_file)
+    monkeypatch.setattr(vintages, "load_csv", data_loader.load_csv)
+    # Any other request fails
+    base = data_loader.DEFAULT_DATA_URL
+    responses.add_callback(
+        responses.GET,
+        re.compile(re.escape(base)),
+        lambda request: (200, {}, (data_dir / request.url.removeprefix(base)).read_text()),
+    )
+    df = pv.get_ili(countries="Italy", as_of="2024-11-07")
+    assert df["value"].tolist() == [100, 101, 10, 11]
+    assert [call.request.url.removeprefix(base) for call in responses.calls] == [
+        "vintages/releases.csv",
+        "vintages/ILIARIRates/2024.csv",
+        "ILIARIRates.csv",
     ]
-    assert index["SARIRates.csv"] == []
-    assert github.calls[0].request.headers["Authorization"] == "Bearer secret"
-    # Cached: no second request within the hour
-    vintages.snapshot_index()
-    assert len(github.calls) == 1
-
-
-def test_snapshot_index_falls_back_to_stale_copy(github, isolated_cache):
-    index = isolated_cache / "snapshots" / vintages.INDEX_FILE
-    index.parent.mkdir(parents=True)
-    stale = {"checked_at": time.time() - 2 * vintages.INDEX_CHECK_SECONDS, "entries": TREE["tree"]}
-    index.write_text(json.dumps(stale))
-    github.get(vintages.SNAPSHOTS_TREE_URL, status=500)
-    with pytest.warns(UserWarning, match="Could not list"):
-        assert vintages.snapshot_dates("ILIARIRates.csv") == [date(2023, 11, 24)]
-
-
-def test_snapshot_index_fails_without_cache(github):
-    github.get(vintages.SNAPSHOTS_TREE_URL, status=500)
-    with pytest.raises(DataFetchError):
-        vintages.snapshot_index()
-
-
-def test_snapshots_are_downloaded_once(github):
-    name = "2023-11-24_ILIARIRates.csv"
-    github.get(vintages.SNAPSHOT_URL.format(name=name), body="a,b\n")
-    path = vintages.fetch_snapshot(name)
-    assert vintages.fetch_snapshot(name) == path
-    assert path.read_text() == "a,b\n"
-    assert len(github.calls) == 1
 
 
 # --- repeated rows ----------------------------------------------------------
@@ -335,17 +329,38 @@ DOUBLED = rates(
     ("Italy", "2024-W45", "ILIconsultationrate", "total", 24),
 )
 
+# These two expect the query itself to warn or raise, as when it read ECDC's files
+REPAIRED_AT_IMPORT = pytest.mark.xfail(
+    strict=True, reason="repeated rows are now resolved when a release is imported"
+)
 
-def test_repeated_snapshot_rows_keep_the_revised_value(tmp_path):
-    (tmp_path / "snapshots" / "2024-11-15_ILIARIRates.csv").write_text(DOUBLED)
+
+@REPAIRED_AT_IMPORT
+def test_repeated_snapshot_rows_keep_the_revised_value(publish):
+    publish({"2024-11-15_ILIARIRates.csv": DOUBLED})
     with pytest.warns(UserWarning, match="repeated rows"):
         df = pv.get_ili(countries="Italy", as_of="2024-11-15")
     assert df["value"].tolist() == [100, 101, 20, 23, 22, 24]
     assert df["year_week"].is_unique
 
 
-def test_unresolvable_snapshot_rows_raise(tmp_path):
-    text = DOUBLED.replace(",21\n", ",99\n")
-    (tmp_path / "snapshots" / "2024-11-15_ILIARIRates.csv").write_text(text)
+@REPAIRED_AT_IMPORT
+def test_unresolvable_snapshot_rows_raise(publish):
+    publish({"2024-11-15_ILIARIRates.csv": DOUBLED.replace(",21\n", ",99\n")})
     with pytest.raises(DuplicateRowsError, match="2024-11-15_ILIARIRates.csv"):
         pv.get_ili(countries="Italy", as_of="2024-11-15")
+
+
+def test_repairs_happen_at_import_not_in_queries(publish):
+    publish({"2024-11-15_ILIARIRates.csv": DOUBLED})
+    with warnings.catch_warnings():
+        warnings.simplefilter("error")
+        df = pv.get_ili(countries="Italy", as_of="2024-11-15")
+    assert df["value"].tolist() == [100, 101, 20, 23, 22, 24]
+
+
+def test_release_that_could_not_be_imported_is_not_used(publish):
+    report = publish({"2024-11-15_ILIARIRates.csv": DOUBLED.replace(",21\n", ",99\n")})
+    assert "2024-11-15" in report.errors[0]
+    df = pv.get_ili(countries="Italy", as_of="2024-11-15")
+    assert df["vintage"].max() == pd.Timestamp("2024-11-08")

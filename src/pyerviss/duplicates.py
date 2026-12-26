@@ -4,9 +4,9 @@ On 2026-12-18 ECDC published every data file, and every snapshot, with each row 
 the rows of its previous release and those of the new one. Weeks it revised that week
 therefore appear with two values, the old one and the revised one.
 
-Both import paths, the daily sync of the mirror (scripts/sync_ecdc.py) and the snapshot
-loader (vintages.load_as_of), pass ECDC's rows through :func:`drop_duplicate_rows`,
-which keeps one row per key:
+Both import paths, the daily sync of the mirror (scripts/sync_ecdc.py) and the import of
+past releases (scripts/import_vintages.py), pass ECDC's rows through
+:func:`drop_duplicate_rows`, which keeps one row per key:
 
 - identical rows are kept once;
 - a key with two different values keeps the one that differs from the previous

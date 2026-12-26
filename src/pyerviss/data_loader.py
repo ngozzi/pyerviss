@@ -61,7 +61,8 @@ def fetch_file(file_name: str, force_refresh: bool = False) -> Path:
     """Return the path of an up-to-date cached copy of a data file.
 
     Args:
-        file_name: File name in the repository's data/ folder, e.g. "ILIARIRates.csv".
+        file_name: Path in the repository's data/ folder, e.g. "ILIARIRates.csv" or
+            "vintages/releases.csv".
         force_refresh: Check for updates now instead of waiting for the check interval.
 
     Raises:
@@ -97,6 +98,7 @@ def fetch_file(file_name: str, force_refresh: bool = False) -> Path:
 
     # Write to a temporary file first so an interrupted download never leaves a
     # truncated file in the cache
+    path.parent.mkdir(parents=True, exist_ok=True)
     partial = path.with_name(path.name + ".partial")
     partial.write_bytes(response.content)
     partial.replace(path)
@@ -140,6 +142,15 @@ def get_metadata(force_refresh: bool = False) -> dict[str, Any]:
 
 
 def update_data() -> None:
-    """Check all data files for updates now and download any that changed."""
-    for file_name in [*DATA_FILES.values(), METADATA_FILE]:
+    """Check all data files for updates now and download any that changed.
+
+    Of the past releases used by as_of, only the files already downloaded are checked.
+    """
+    # Imported here because store imports this module
+    from .store import RELEASES_FILE, STORE_DIR
+
+    cache_dir = get_cache_dir()
+    years = sorted(cache_dir.glob(f"{STORE_DIR}/*/*.csv"))
+    cached = [path.relative_to(cache_dir).as_posix() for path in years]
+    for file_name in [*DATA_FILES.values(), METADATA_FILE, RELEASES_FILE, *cached]:
         fetch_file(file_name, force_refresh=True)
