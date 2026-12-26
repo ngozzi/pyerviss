@@ -199,6 +199,9 @@ A new script, `scripts/import_vintages.py`, run by the daily sync job as its own
    check for scale changes, with the functions the sync already uses.
 3. Refuse a release that loses more than 10% of the rows the previous one had, not counting
    weeks trimmed from the start of the window *(proposed)*. This catches truncated files.
+   Both sides are counted **after** repair, one row per key, so ECDC going from a doubled
+   file back to a normal one is not a loss: 37,548 distinct rows on 2026-12-18, although
+   the file had 74,931.
 4. Append the differences and the `releases.csv` row. Check the invariant before writing.
 
 **If a release can't be imported**, nothing is written for it or later releases of that
@@ -209,7 +212,13 @@ ECDC really did remove that many rows, `--accept FILE DATE --reason TEXT` import
 release anyway; without it, every later release would be refused too. *(Added while
 planning.)*
 
-**If ECDC changes a file already imported** (its hash differs), the stored version is kept,
+**A row ECDC withdraws in the same release that is doubled** is still in the file, through
+the old copy, so it can only be recorded as gone at the next clean release. It is
+recognizable (a key of the previous release that appears once instead of twice) and counted
+in `note`. For ILI and ARI on 2026-12-18 there were none.
+
+**If ECDC changes a file already imported** (its hash differs), for example to remove the
+repeated rows from the 2026-12-18 snapshot, the stored version is kept,
 because it is what was published at the time, and the job reports it. `--rebuild FILE`
 recreates a file's store from the recorded ECDC versions, applying recorded skips and
 acceptances. If a snapshot appears with a date before the last one imported, the job

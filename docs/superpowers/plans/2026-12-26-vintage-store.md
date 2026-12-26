@@ -17,7 +17,7 @@
 - `releases.csv` columns, in order: `file,vintage,ecdc_commit,blob,status,rows,note`; `status` is `ok`, `repaired`, `accepted` or `skipped`.
 - Values in pyerviss units, formatted with `sync_ecdc.format_value`. Dates as `YYYY-MM-DD`.
 - Existing rows are never edited, except by `--rebuild`.
-- A release that loses more than 10% of the previous release's rows, not counting weeks before its own first week, is refused.
+- A release that loses more than 10% of the previous release's rows, not counting weeks before its own first week, is refused. Both sides are counted after repair, one row per key; never compare raw file lengths.
 - Stop and bring the sizes to the user if any file exceeds 50 MB.
 - The current-data mirror (`data/*.csv`) and its merge rules don't change. Imported history never enters the store.
 - `as_of` results are the same as before, gaps included.
@@ -131,6 +131,9 @@ Also: `test_identical_release_has_no_changes` (empty frame, same columns); `test
 | `test_second_run_changes_nothing` | run twice | files byte-identical; no snapshot fetched the second time |
 | `test_new_year_leaves_old_file_untouched` | add 2027-01-08 revising 2026-W51 | the row is in `2027.csv`; `2026.csv` byte-identical |
 | `test_repeated_rows_are_repaired_and_noted` | the doubled 2026-12-18 file | same rows as a clean import; status `repaired`; `note` contains "repeated rows" |
+| `test_clean_release_after_a_doubled_one` | doubled 2026-12-18, then a normal 2026-12-24 | 2026-12-24 imported as `ok`, no loss reported; only its real changes are stored |
+| `test_withdrawal_hidden_by_doubling_is_noted` | doubled file where one previous key appears once | row kept; `note` counts it; the next clean release stores it empty |
+| `test_ecdc_repairs_the_doubled_file_later` | the 2026-12-18 file is replaced by a clean one | warning; files unchanged; a rebuild from the recorded commit gives the same files |
 | `test_unresolvable_rows_stop_only_that_file` | bad ILI 2026-12-18, good ILI 2026-12-24, good SARI | ILI stays at 2026-12-11, SARI imported, one error naming file and date, `main` returns 1 |
 | `test_units_do_not_appear_as_revisions` | Greece SARI 3800 on 2025-10-17, 3.8 on 2025-10-24 | second release: `rows` 0, status `ok` |
 | `test_scale_change_is_refused` | three weeks × 1000 for a country not in the unit list | error; nothing written |
@@ -147,7 +150,7 @@ Also: `test_identical_release_has_no_changes` (empty frame, same columns); `test
 - [ ] **Step 2: Run them.** Expected: FAIL, no module `import_vintages`.
 - [ ] **Step 3: Implement.** For each file, oldest release first:
   1. Resolve ECDC's commit and stop with an error if that fails, because the commit is recorded. List `data/snapshots` at that commit through the GitHub tree API, sending `GITHUB_TOKEN` if set. Fetch raw files at the recorded commit.
-  2. Read and drop blank values; select the expected columns, raising if any is missing; `validate(..., allow_duplicates=True)`; `normalize_snapshot`; `drop_duplicate_rows` against the previous stored release, keeping its warning text as `note`.
+  2. Read and drop blank values; select the expected columns, raising if any is missing; `validate(..., allow_duplicates=True)`; `normalize_snapshot`; `drop_duplicate_rows` against the previous stored release, keeping its warning text as `note`, plus the number of previous keys that appear only once in a doubled file (withdrawals that can't take effect yet).
   3. `check_scale`, then the loss check. The loss counts previous rows from the new release's first week on.
   4. `changes`, then confirm that rebuilding from the extended log gives exactly the new release (same keys and values).
   5. Write the yearly file, then `releases.csv`, each through a temporary file and a rename. Sort new rows with the sync's `sort_order`.
