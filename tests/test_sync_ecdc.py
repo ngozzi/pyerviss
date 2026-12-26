@@ -2,6 +2,7 @@
 
 import io
 import json
+from pathlib import Path
 
 import pandas as pd
 import pytest
@@ -497,6 +498,115 @@ def test_sync_drops_repeated_rows_keeping_revisions(tmp_path):
         "Austria,2025-W03,ILIconsultationrate,total,21",
         "Austria,2025-W04,ILIconsultationrate,total,30",
     )
+
+
+# A release repeating the one before it: 20 -> 21, W04 added
+PREVIOUS_ROW = "Austria,2025-W03,ILIconsultationrate,total,20"
+REVISED_ROWS = (
+    "Austria,2025-W03,ILIconsultationrate,total,21",
+    "Austria,2025-W04,ILIconsultationrate,total,30",
+)
+DOUBLED_FILES = {
+    **ECDC_FILES,
+    "ILIARIRates.csv": ili_csv(PREVIOUS_ROW, *REVISED_ROWS, REVISED_ROWS[1]),
+}
+
+
+def write_store(data_dir: Path, *rows: str) -> None:
+    path = data_dir / "vintages" / "ILIARIRates" / "2025.csv"
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        "countryname,yearweek,indicator,age,value,vintage\n" + "".join(f"{r}\n" for r in rows)
+    )
+
+
+@pytest.mark.filterwarnings("ignore:.*repeated rows")
+def test_sync_of_the_same_repeated_rows_keeps_the_revisions(tmp_path):
+    sync(tmp_path, FakeSession(ECDC_FILES))
+    for run in range(3):
+        stats = sync(tmp_path, FakeSession(DOUBLED_FILES))
+        assert (tmp_path / "ILIARIRates.csv").read_text() == ili_csv(*REVISED_ROWS), run
+        assert stats["ILIARIRates.csv"].changed == (run == 0)
+
+
+@pytest.mark.filterwarnings("ignore:.*repeated rows")
+@pytest.mark.parametrize("stored_release", ["previous", "same"])
+def test_sync_restores_revisions_from_the_store(tmp_path, stored_release):
+    # An earlier sync put the old value back
+    sync(tmp_path, FakeSession(ECDC_FILES))
+    (tmp_path / "ILIARIRates.csv").write_text(ili_csv(PREVIOUS_ROW, REVISED_ROWS[1]))
+    log = [f"{PREVIOUS_ROW},2025-01-24"]
+    if stored_release == "same":
+        log += [f"{row},2025-01-31" for row in REVISED_ROWS]
+    write_store(tmp_path, *log)
+
+    for _ in range(2):
+        sync(tmp_path, FakeSession(DOUBLED_FILES))
+        assert (tmp_path / "ILIARIRates.csv").read_text() == ili_csv(*REVISED_ROWS)
+
+
+@pytest.mark.filterwarnings("ignore:.*repeated rows")
+def test_sync_uses_the_mirror_if_the_store_lacks_the_previous_release(tmp_path):
+    # The store stops before the release that ECDC repeats, e.g. because it was refused
+    sync(tmp_path, FakeSession(ECDC_FILES))
+    write_store(tmp_path, "Austria,2025-W03,ILIconsultationrate,total,19,2025-01-17")
+
+    for _ in range(2):
+        sync(tmp_path, FakeSession(DOUBLED_FILES))
+        assert (tmp_path / "ILIARIRates.csv").read_text() == ili_csv(*REVISED_ROWS)
+
+
+@pytest.mark.filterwarnings("ignore:.*repeated rows")
+def test_sync_compares_exact_and_converted_values_with_the_store(tmp_path):
+    # pd.to_numeric misreads the last digit of the long value; Malta's is stored x1000
+    long_value = "Austria,2025-W02,ILIconsultationrate,total,363.92543888720706"
+    malta = "Malta,2025-W02,ILIconsultationrate,total,"
+    ecdc = ili_csv(long_value, PREVIOUS_ROW, *REVISED_ROWS, malta + "0.7", malta + "0.7")
+    mirror = ili_csv(long_value, *REVISED_ROWS, malta + "700")
+    write_store(
+        tmp_path,
+        *(f"{row},2025-01-24" for row in (long_value, PREVIOUS_ROW, malta + "700")),
+        *(f"{row},2025-01-31" for row in REVISED_ROWS),
+    )
+    (tmp_path / "ILIARIRates.csv").write_text(mirror)
+
+    sync(tmp_path, FakeSession({**ECDC_FILES, "ILIARIRates.csv": ecdc}))
+
+    assert (tmp_path / "ILIARIRates.csv").read_text() == mirror
+
+
+@pytest.mark.filterwarnings("ignore:.*repeated rows")
+def test_sync_through_several_releases(tmp_path):
+    def row(week: int, value: int) -> str:
+        return f"Austria,2025-W{week:02d},ILIconsultationrate,total,{value}"
+
+    first = [row(3, 20)]
+    second = [row(3, 21), row(4, 30)]
+    third = [row(3, 21), row(4, 33), row(5, 40)]
+    fourth = [row(3, 21), row(4, 34), row(5, 41), row(6, 50)]
+    # ECDC's file, the release it holds, and the log rows the importer adds for it
+    log = [f"{row(3, 20)},2025-01-24"]
+    write_store(tmp_path, *log)
+    steps = [
+        (first + second, second, [f"{r},2025-01-31" for r in second]),
+        (second + third, third, [f"{r},2025-02-07" for r in third[1:]]),
+        (fourth, fourth, [f"{r},2025-02-14" for r in fourth[1:]]),
+    ]
+    for ecdc, release, new_rows in steps:
+        for imported in (False, True):
+            if imported:
+                with (tmp_path / "vintages/ILIARIRates/2025.csv").open("a") as f:
+                    f.writelines(f"{r}\n" for r in new_rows)
+            sync(tmp_path, FakeSession({**ECDC_FILES, "ILIARIRates.csv": ili_csv(*ecdc)}))
+            assert (tmp_path / "ILIARIRates.csv").read_text() == ili_csv(*release)
+
+
+def test_sync_needs_a_readable_store_only_for_repeated_rows(tmp_path):
+    write_store(tmp_path)
+    (tmp_path / "vintages/ILIARIRates/2025.csv").write_text("")
+    sync(tmp_path, FakeSession(ECDC_FILES))
+    with pytest.raises(ValidationError, match="unreadable vintage store"):
+        sync(tmp_path, FakeSession(DOUBLED_FILES))
 
 
 def test_sync_rejects_repeated_rows_it_cannot_resolve(tmp_path):

@@ -6,6 +6,13 @@ All notable changes to pyerviss are documented here. The format follows
 
 ## [Unreleased]
 
+### Fixed
+
+- While ECDC's files repeat rows with an old and a revised value, the daily data sync
+  put the old value back on every second run, so current data had superseded values on
+  some days since 2026-12-19. The sync now compares with the release stored in
+  `data/vintages/`, and gives the same result however often it runs.
+
 ## [0.3.1] - 2026-12-20
 
 ### Fixed
