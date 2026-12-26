@@ -378,13 +378,14 @@ def resolve_repeats(
 
     ECDC's file stays the same between releases, so it may already be the reference that
     tells revised values from old ones. The reference's values are then the revised ones.
-    It is recognized by having one of ECDC's values for every key. Known limits, both only
+    It is recognized by having one of ECDC's values for every key. Known limits, only
     while the file repeats rows:
 
     - a file that revises values without adding a key keeps the stored values until the
       importer has stored that release;
-    - a stored release that ECDC publishes again with more keys isn't recognized, so its
-      old values are kept until the next release.
+    - a stored release that ECDC publishes again with changes isn't recognized: its old
+      values may be kept, or the sync fails, until the next release;
+    - if the store is two releases behind and the mirror has old values, these stay.
 
     Args:
         incoming: ECDC's rows, with repeated keys.
