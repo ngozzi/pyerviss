@@ -61,7 +61,20 @@ data/
     SARITestsDetectionsPositivity/                   2024.csv  2025.csv  2026.csv
 ```
 
-A release from January 2027 goes in `2027.csv`, including its revisions of 2026 weeks.
+The year is the year of the release, not of the week. A release from January 2027 goes in
+`2027.csv`, including its revisions of 2026 weeks; `2026.csv` is not touched:
+
+```text
+2026.csv   Austria,2026-W51,ILIconsultationrate,total,3671,2026-12-24
+2027.csv   Austria,2026-W51,ILIconsultationrate,total,3702.5,2027-01-08   (invented)
+```
+
+A query reads every file up to the year of `as_of` and takes each key's latest row, so
+`as_of="2026-12-31"` gives 3671 and `as_of="2027-01-08"` gives 3702.5.
+
+Why split at all: a single file would be downloaded again in full after every release, and
+would keep growing towards GitHub's 100 MB limit per file (primary care virology grows by
+up to 29 MB a year). With yearly files, past years are downloaded once and never change.
 
 **Every indicator pyerviss supports is included:**
 
