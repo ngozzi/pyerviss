@@ -54,6 +54,7 @@ from sync_ecdc import (
     fetch_ecdc_file,
     format_value,
     github_headers,
+    open_session,
     read_csv,
     resolve_ecdc_commit,
     validate,
@@ -692,7 +693,7 @@ def main(argv: list[str] | None = None) -> int:
         file_name, vintage = decided
         decisions[file_name, vintage] = ("skipped" if args.skip else "accepted", args.reason)
 
-    with requests.Session() as session:
+    with open_session() as session:
         report = import_vintages(args.data_dir, session, args.rebuild, decisions)
 
     for line in report.imported or ["No new releases."]:
