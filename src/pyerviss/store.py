@@ -88,13 +88,16 @@ def load_release(file_name: str, vintage: date) -> pd.DataFrame:
             releases.
     """
     releases = _releases(file_name)
-    releases = releases[releases["vintage"] <= vintage.isoformat()]
-    added = releases.groupby(releases["vintage"].str[:4])["rows"].sum()
-    # A year whose releases changed nothing has no file
+    # Releases that changed nothing have no rows in the log, and a year of them has no file
+    releases = releases[(releases["vintage"] <= vintage.isoformat()) & (releases["rows"] > 0)]
+    added = dict(zip(releases["vintage"], releases["rows"], strict=True))
     years = [
-        _load_year(year_file(file_name, int(str(year))), vintage, rows)
-        for year, rows in added.items()
-        if rows
+        _load_year(
+            year_file(file_name, int(year)),
+            vintage,
+            {v: rows for v, rows in added.items() if v.startswith(year)},
+        )
+        for year in sorted({v[:4] for v in added})
     ]
     release = rebuild(pd.concat(years, ignore_index=True), vintage.isoformat())
     release["vintage"] = pd.Timestamp(vintage).as_unit("ns")
@@ -114,18 +117,20 @@ def _releases(file_name: str) -> pd.DataFrame:
         ) from error
 
 
-def _load_year(name: str, vintage: date, rows: int) -> pd.DataFrame:
-    """A yearly log up to ``vintage``, which must have ``rows`` rows.
+def _load_year(name: str, vintage: date, added: dict[str, int]) -> pd.DataFrame:
+    """A yearly log up to ``vintage``, which must have the rows ``added`` by each release.
 
     Files are cached separately, so the log can be older than the list of releases. Its
-    old values must not be returned as the new release's.
+    old values must not be returned as the new release's. A rebuild of the store that only
+    changes values, not counts, may go unnoticed until the file's next hourly check.
     """
     for force_refresh in (False, True):
         log = read_frame(fetch_file(name, force_refresh=force_refresh))
         log = log[log["vintage"] <= vintage.isoformat()]
-        if len(log) == rows:
+        if log["vintage"].value_counts().to_dict() == added:
             return log
     raise DataFetchError(
         f"{name} doesn't match the list of releases, probably because an update is still "
-        "being published; run pyerviss.update_data() and try again in a few minutes"
+        "being published or the file could not be refreshed; try again in a few minutes, "
+        "running pyerviss.update_data() first"
     )

@@ -202,6 +202,21 @@ def test_stale_year_file_is_refreshed(repo):
     assert (name, True) in repo.fetched
 
 
+def test_year_file_from_before_a_rebuild_is_refreshed(repo):
+    # Same number of rows in the year, but W45 was then part of the first release
+    name = store.year_file(ILI, 2024)
+    path = repo.folder / name
+    before = path.read_text().replace("20.0,2024-11-08", "20.0,2024-11-01")
+    assert before != path.read_text()
+    repo.cached[name] = before
+    assert as_dict(store.load_release(ILI, date(2024, 11, 8))) == {"W44": 11, "W45": 20}
+    assert (name, True) in repo.fetched
+
+    path.write_text(before)
+    with pytest.raises(DataFetchError, match="could not be refreshed"):
+        store.load_release(ILI, date(2024, 11, 8))
+
+
 def test_year_file_still_stale_raises(repo):
     path = repo.folder / store.year_file(ILI, 2024)
     path.write_text("".join(path.read_text().splitlines(keepends=True)[:-1]))

@@ -11,7 +11,7 @@ from import_vintages import import_vintages
 
 import pyerviss as pv
 from pyerviss import api, data_loader, store, vintages
-from pyerviss.exceptions import DuplicateRowsError, InvalidParameterError
+from pyerviss.exceptions import InvalidParameterError
 from tests.test_import_vintages import FakeSession
 
 RATE_HEADER = "survtype,countryname,yearweek,indicator,age,value\n"
@@ -328,27 +328,6 @@ DOUBLED = rates(
     ("Italy", "2024-W44", "ILIconsultationrate", "total", 22),
     ("Italy", "2024-W45", "ILIconsultationrate", "total", 24),
 )
-
-# These two expect the query itself to warn or raise, as when it read ECDC's files
-REPAIRED_AT_IMPORT = pytest.mark.xfail(
-    strict=True, reason="repeated rows are now resolved when a release is imported"
-)
-
-
-@REPAIRED_AT_IMPORT
-def test_repeated_snapshot_rows_keep_the_revised_value(publish):
-    publish({"2024-11-15_ILIARIRates.csv": DOUBLED})
-    with pytest.warns(UserWarning, match="repeated rows"):
-        df = pv.get_ili(countries="Italy", as_of="2024-11-15")
-    assert df["value"].tolist() == [100, 101, 20, 23, 22, 24]
-    assert df["year_week"].is_unique
-
-
-@REPAIRED_AT_IMPORT
-def test_unresolvable_snapshot_rows_raise(publish):
-    publish({"2024-11-15_ILIARIRates.csv": DOUBLED.replace(",21\n", ",99\n")})
-    with pytest.raises(DuplicateRowsError, match="2024-11-15_ILIARIRates.csv"):
-        pv.get_ili(countries="Italy", as_of="2024-11-15")
 
 
 def test_repairs_happen_at_import_not_in_queries(publish):
