@@ -47,9 +47,10 @@ from .indicators import (
     Indicator,
     get_indicator,
 )
+from .store import release_dates
 from .types import AGE_GROUPS, COUNTRY_ALIASES, COUNTRY_CODES
 from .utils import parse_season, season_of, to_yearweek, yearweek_to_date
-from .vintages import load_as_of, parse_as_of, snapshot_dates
+from .vintages import load_as_of, parse_as_of
 
 COLUMNS = [
     "indicator",
@@ -151,8 +152,8 @@ _RETURNS_RAISES = """
         DataFrame with columns indicator ("ili", "ari" or "sari"), country,
         country_code, year_week, date (Sunday of the week), age, value (the rate) and
         unit (e.g. "per 100,000 population"). Empty if nothing matches. With as_of,
-        also vintage: the date of the ECDC snapshot a row comes from, or NaT for weeks
-        older than the snapshot covers.
+        also vintage: the date of the ECDC release a row comes from, or NaT for weeks
+        older than the release covers.
 
     Raises:
         InvalidParameterError: Unknown indicator, country or age group, a malformed
@@ -279,8 +280,8 @@ def get_positivity(
         (Sunday of the week), age ("total"), value (positivity in percent), unit ("%"),
         tests and detections (the counts positivity is computed from; small numbers of
         tests make positivity noisy). Empty if nothing matches. With as_of, also
-        vintage: the date of the ECDC snapshot a row comes from, or NaT for weeks older
-        than the snapshot covers.
+        vintage: the date of the ECDC release a row comes from, or NaT for weeks older
+        than the release covers.
 
     Raises:
         InvalidParameterError: Unknown pathogen, setting or country, a malformed week
@@ -433,16 +434,16 @@ def latest_week(indicator: str | None = None, as_of: DateLike | None = None) -> 
 
 
 def list_vintages(indicator: str, setting: OneOrMany = None) -> list[date]:
-    """Dates of ECDC's snapshots of an indicator, usable as as_of, oldest first.
+    """Dates of ECDC's releases of an indicator, usable as as_of, oldest first.
 
     Args:
         indicator: "ili", "ari", "sari" or "positivity".
         setting: For positivity, "primary care" or "hospital", or a list. Default: both
             (dates on which either was published).
 
-    ILI and ARI snapshots start on 2023-11-24, primary care positivity on 2023-12-01,
-    SARI and hospital positivity on 2024-11-08. Most weeks have one snapshot, but ECDC
-    skipped some weeks.
+    ILI and ARI releases start on 2023-11-24, primary care positivity on 2023-12-01,
+    SARI and hospital positivity on 2024-11-08. Most weeks have one release, but ECDC
+    skipped some weeks. A new release is listed after this repository's next daily update.
     """
     if _is_positivity(indicator):
         files = [POSITIVITY_FILES[s] for s in _resolve_settings(setting)]
@@ -450,7 +451,7 @@ def list_vintages(indicator: str, setting: OneOrMany = None) -> list[date]:
         if setting is not None:
             raise InvalidParameterError("setting only applies to positivity")
         files = [get_indicator(indicator).data_file]
-    return sorted({d for file_name in files for d in snapshot_dates(file_name)})
+    return sorted({d for file_name in files for d in release_dates(file_name)})
 
 
 # --- helpers ----------------------------------------------------------------
@@ -521,12 +522,19 @@ def _load_detections(
             & (df["pathogentype"] != df["pathogen"])
             & (df["age"] == "total")
         ]
+        # Before 2024-01-12 ECDC also published influenza A and B totals, which would count
+        # their subtypes twice
+        is_total = df["pathogensubtype"] == "total"
+        week_type = [df[c] for c in ["countryname", "yearweek", "pathogen", "pathogentype"]]
+        df = df[~is_total | is_total.groupby(week_type).transform("all")]
         types = df["pathogentype"].map(lambda t: _TYPES.get(t, t))
         subtypes = df["pathogensubtype"].map(lambda t: _SUBTYPES.get(t, t))
+        # A type's total on its own: detections of unknown subtype
+        subtypes = subtypes.mask(subtypes == "total", types + " (unknown)")
         df = df.assign(type=types, subtype=subtypes.where(df["pathogen"] != "RSV", types))
         aggregations = {"value": ("value", "sum")}
         if VINTAGE in df.columns:
-            # Categories of a week can come from different sources; keep the latest
+            # The same for all of a week's categories
             aggregations[VINTAGE] = (VINTAGE, "max")
         out = (
             df.groupby([*columns, "countryname", "yearweek"], sort=False)

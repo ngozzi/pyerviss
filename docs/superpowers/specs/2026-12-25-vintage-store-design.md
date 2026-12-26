@@ -20,7 +20,9 @@ storing only changes removes that reason.
 
 - `as_of` and `list_vintages` read only from the pyerviss repo.
 - An ECDC mistake is handled in one place, and never reaches users unnoticed.
-- `as_of` results stay the same as today's.
+- `as_of` results stay the same as today's. Detections differ, by decision: influenza type
+  totals no longer count twice, and types published later are not added to weeks a release
+  covers.
 - Any stored release can be traced to the exact ECDC file it came from.
 
 ## Non-goals

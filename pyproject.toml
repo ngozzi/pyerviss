@@ -114,5 +114,5 @@ addopts = [
     "-m", "not live",
 ]
 markers = [
-    "live: downloads real data from ECDC and this repository (run with -m live)",
+    "live: downloads real data from this repository (run with -m live)",
 ]

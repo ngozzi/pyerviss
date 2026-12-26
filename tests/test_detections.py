@@ -181,3 +181,43 @@ def test_as_of_adds_vintage(monkeypatch):
         "2024-W50": pd.NaT,
         "2024-W51": pd.Timestamp("2025-01-10"),
     }
+
+
+def test_influenza_type_totals_are_not_counted_twice(monkeypatch):
+    # Until 2024-01-12 ECDC also published a total per influenza type: the sum of its
+    # subtypes, or 0 without any
+    text = HEADER + "".join(
+        f"s,{row}\n"
+        for row in [
+            "Italy,2023-W47,Influenza,Influenza,total,detections,total,35",
+            "Italy,2023-W47,Influenza,Influenza A,total,detections,total,30",
+            "Italy,2023-W47,Influenza,Influenza A,A(H1)pdm09,detections,total,20",
+            "Italy,2023-W47,Influenza,Influenza A,A(H3),detections,total,10",
+            "Italy,2023-W47,Influenza,Influenza B,total,detections,total,0",
+            # Another week and another country with a total only
+            "Italy,2023-W46,Influenza,Influenza A,total,detections,total,4",
+            "Malta,2023-W47,Influenza,Influenza A,total,detections,total,5",
+        ]
+    )
+    release = frame(text).assign(vintage=pd.Timestamp("2023-12-01"))
+    monkeypatch.setattr(api, "load_as_of", lambda file_name, as_of: release.copy())
+
+    def rows(level: str) -> list[tuple]:
+        df = pv.get_detections("flu", "primary care", as_of="2023-12-01", level=level)
+        columns = ["country", "year_week", level, "value", "total"]
+        return list(df[columns].itertuples(index=False, name=None))
+
+    assert rows("type") == [
+        ("Italy", "2023-W46", "A", 4, 4),
+        ("Italy", "2023-W47", "A", 30, 30),
+        ("Italy", "2023-W47", "B", 0, 30),
+        ("Malta", "2023-W47", "A", 5, 5),
+    ]
+    # Detections known by type only are of unknown subtype
+    assert rows("subtype") == [
+        ("Italy", "2023-W46", "A (unknown)", 4, 4),
+        ("Italy", "2023-W47", "A(H1)pdm09", 20, 30),
+        ("Italy", "2023-W47", "A(H3)", 10, 30),
+        ("Italy", "2023-W47", "B (unknown)", 0, 30),
+        ("Malta", "2023-W47", "A (unknown)", 5, 5),
+    ]
