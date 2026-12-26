@@ -1,6 +1,6 @@
 # Vintage store: ECDC's past releases, kept in pyerviss
 
-Status: draft, awaiting approval. Comes before the reporting delay work
+Status: approved 2026-12-26. Comes before the reporting delay work
 (`2026-12-25-reporting-delays-design.md`).
 
 Items marked *(proposed)* are the author's calls, open to correction.
@@ -100,9 +100,11 @@ gives exactly the rows of that release after repair and unit conversion. This in
 weeks ECDC trims from the start of its window: they are recorded as gone.
 
 `data/vintages/releases.csv` has one row per data file and release: `file`, `vintage`,
-`ecdc_commit`, `blob` (git hash of ECDC's file), `status` (`ok`, `repaired`, `skipped`),
-`note` (e.g. "36,942 repeated rows removed"). It tells "ECDC published nothing" from
-"nothing changed".
+`ecdc_commit`, `blob` (git hash of ECDC's file), `status` (`ok`, `repaired`, `accepted`,
+`skipped`), `rows` (rows the release added to the store) and `note`. It tells "ECDC
+published nothing" from "nothing changed". The package uses `rows` to notice that its
+cached copy of a yearly file is older than its cached list of releases; without it, it
+could return last week's values labelled as this week's. *(Added while planning.)*
 
 ### Example
 
@@ -133,9 +135,9 @@ Austria,2026-W49,Influenza,Influenza A,A(H1)pdm09,detections,total,16,2026-12-11
 `releases.csv` (hashes shortened; the `blob` values are made up):
 
 ```text
-file,vintage,ecdc_commit,blob,status,note
-ILIARIRates.csv,2026-12-11,75c2a96,1f0c9ab,ok,
-ILIARIRates.csv,2026-12-18,d678039,8b27e4d,repaired,"36,942 repeated rows removed; 441 keys took the revised value"
+file,vintage,ecdc_commit,blob,status,rows,note
+ILIARIRates.csv,2026-12-11,75c2a96,1f0c9ab,ok,730,
+ILIARIRates.csv,2026-12-18,d678039,8b27e4d,repaired,606,"36,942 repeated rows removed; 441 keys took the revised value"
 ```
 
 ## A weekly update, step by step
@@ -202,11 +204,16 @@ A new script, `scripts/import_vintages.py`, run by the daily sync job as its own
 **If a release can't be imported**, nothing is written for it or later releases of that
 file, and the job fails visibly. Users keep the last good data. A maintainer then fixes the
 importer, or records the release as skipped with a reason
-(`--skip FILE DATE --reason TEXT`). Skipped releases don't appear in `list_vintages`.
+(`--skip FILE DATE --reason TEXT`). Skipped releases don't appear in `list_vintages`. If
+ECDC really did remove that many rows, `--accept FILE DATE --reason TEXT` imports the
+release anyway; without it, every later release would be refused too. *(Added while
+planning.)*
 
 **If ECDC changes a file already imported** (its hash differs), the stored version is kept,
 because it is what was published at the time, and the job reports it. `--rebuild FILE`
-recreates a file's store from the recorded ECDC versions, applying recorded skips.
+recreates a file's store from the recorded ECDC versions, applying recorded skips and
+acceptances. If a snapshot appears with a date before the last one imported, the job
+reports it and leaves it out until a rebuild. *(Added while planning.)*
 
 ## Rebuilding past revisions
 
