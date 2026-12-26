@@ -16,9 +16,13 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+
+      # The sync and the import append to it, the commit step reads it
+      - name: Create summary file
+        run: touch sync-summary.md
 
       - uses: actions/setup-python@v5
         with:
@@ -28,17 +32,37 @@ jobs:
         run: pip install .
 
       - name: Sync from ECDC
+        id: sync
         run: python scripts/sync_ecdc.py --data-dir data --summary-file sync-summary.md
 
+      # This and the commit also run if a step before them failed, so that a problem in one
+      # part doesn't hold back the other's data; the job still ends as failed
+      - name: Import new releases into the vintage store
+        if: ${{ !cancelled() }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/import_vintages.py --data-dir data --summary-file sync-summary.md
+
       - name: Commit changes
+        if: ${{ !cancelled() }}
+        env:
+          SYNC_OUTCOME: ${{ steps.sync.outcome }}
         run: |
-          if [ -z "$(git status --porcelain data)" ]; then
+          cat sync-summary.md >> "$GITHUB_STEP_SUMMARY"
+          if [ "$SYNC_OUTCOME" != "success" ]; then
+            # The sync writes nothing if it refuses the data, but it may have crashed halfway
+            git restore -- data ':(exclude)data/vintages'
+          fi
+          git add -- data ':(exclude)*.partial'
+          if git diff --cached --quiet; then
             echo "No data changes."
             exit 0
           fi
-          cat sync-summary.md >> "$GITHUB_STEP_SUMMARY"
+          subject="Data sync"
+          if git diff --cached --quiet -- data ':(exclude)data/vintages'; then
+            subject="Vintage import"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data
-          git commit -m "Data sync: $(date -u +%Y-%m-%d)" -m "$(cat sync-summary.md)"
+          git commit -m "$subject: $(date -u +%Y-%m-%d)" -m "$(cat sync-summary.md)"
           git push

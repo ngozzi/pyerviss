@@ -17,7 +17,8 @@ decides: --skip leaves the release out, --accept imports it despite the lost row
 Stored rows are never edited, even if ECDC changes a snapshot afterwards: that is only
 reported, and so is a snapshot older than the last one imported. --rebuild recreates a
 file's store from the recorded ECDC versions, including such late snapshots. If it is
-interrupted, the file's store is refused until --rebuild is run again.
+interrupted, the file's store is refused until --rebuild is run again. The same goes for a
+--skip or --accept on a stored release, which has to be repeated: it isn't recorded yet.
 
 Nothing of a skipped release was stored, so --accept on one reads ECDC's current version:
 this is how to let in a release that ECDC has repaired since.
@@ -215,7 +216,10 @@ def read_store(data_dir: Path, file_name: str) -> tuple[pd.DataFrame, pd.DataFra
     releases = _file_releases(data_dir, file_name)
     advice = f"recreate it with --rebuild {file_name}"
     if _rebuild_marker(data_dir, file_name).exists():
-        raise ValidationError(f"{file_name}: the store's last rebuild was interrupted; {advice}")
+        raise ValidationError(
+            f"{file_name}: the store's last rebuild was interrupted; {advice}, or repeat the "
+            "--skip or --accept that was being applied, which isn't recorded yet"
+        )
     try:
         years = [_read_log(path, spec) for path in _year_files(data_dir, file_name)]
     except ValueError as error:
@@ -650,7 +654,8 @@ def main(argv: list[str] | None = None) -> int:
         "--accept",
         nargs=2,
         metavar=("FILE", "DATE"),
-        help=f"Import this release even if it loses more than {MAX_LOSS * 100:.0f}%% of the rows",
+        help=f"Import this release even if it loses more than {MAX_LOSS * 100:.0f}%% of the rows; "
+        "also brings in a skipped release that ECDC has since repaired",
     )
     parser.add_argument("--reason", help="Why, for --skip and --accept; kept in releases.csv")
     args = parser.parse_args(argv)

@@ -780,6 +780,7 @@ def test_interrupted_rebuild_is_refused_until_rebuilt(tmp_path, monkeypatch, int
         read_store(data_dir, ILI)
     (error,) = run(data_dir, session).errors
     assert f"--rebuild {ILI}" in error
+    assert "repeat the --skip or --accept" in error
     assert store_files(data_dir) == before
 
     session.head = "commit1"
@@ -875,3 +876,10 @@ def test_main_requires_a_reason(option, capsys):
     with pytest.raises(SystemExit):
         main([option, ILI, "2026-12-18"])
     assert "--reason" in capsys.readouterr().err
+
+
+def test_help_says_what_accept_does_with_a_repaired_release(capsys):
+    with pytest.raises(SystemExit):
+        main(["--help"])
+    text = " ".join(capsys.readouterr().out.split())
+    assert "more than 10% of the rows; also brings in a skipped release" in text
