@@ -29,6 +29,7 @@ from __future__ import annotations
 import argparse
 import io
 import json
+import os
 import sys
 from dataclasses import dataclass
 from datetime import datetime, timezone
@@ -292,19 +293,31 @@ def read_csv(source: str | Path | io.StringIO) -> pd.DataFrame:
     return pd.read_csv(source, dtype=str, keep_default_na=False, na_values=[""])
 
 
+def github_headers(accept: str) -> dict[str, str]:
+    """Headers for the GitHub API, with GITHUB_TOKEN if set: it raises the rate limit."""
+    token = os.environ.get("GITHUB_TOKEN")
+    authorization = {"Authorization": f"Bearer {token}"} if token else {}
+    return {"Accept": accept, **authorization}
+
+
+def resolve_ecdc_commit(session: requests.Session) -> str:
+    """The current ECDC commit. Raises requests.RequestException if GitHub can't be reached."""
+    response = session.get(
+        ECDC_COMMIT_URL.format(repo=ECDC_REPO, ref=ECDC_BRANCH),
+        headers=github_headers("application/vnd.github.sha"),
+        timeout=TIMEOUT_SECONDS,
+    )
+    response.raise_for_status()
+    return response.text.strip()
+
+
 def get_ecdc_commit(session: requests.Session) -> str | None:
     """Resolve the current ECDC commit so all files are fetched from the same revision."""
     try:
-        response = session.get(
-            ECDC_COMMIT_URL.format(repo=ECDC_REPO, ref=ECDC_BRANCH),
-            headers={"Accept": "application/vnd.github.sha"},
-            timeout=TIMEOUT_SECONDS,
-        )
-        response.raise_for_status()
+        return resolve_ecdc_commit(session)
     except requests.RequestException as error:
         print(f"warning: could not resolve ECDC commit ({error}); using {ECDC_BRANCH}")
         return None
-    return response.text.strip()
 
 
 def fetch_ecdc_file(session: requests.Session, file_name: str, ref: str) -> pd.DataFrame:

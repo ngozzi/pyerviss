@@ -508,3 +508,19 @@ def test_sync_rejects_repeated_rows_it_cannot_resolve(tmp_path):
     with pytest.raises(ValidationError, match="no previous release"):
         sync(tmp_path, FakeSession({**ECDC_FILES, "ILIARIRates.csv": doubled}))
     assert list(tmp_path.iterdir()) == []
+
+
+def test_commit_request_sends_the_token_when_set(monkeypatch):
+    sent = []
+
+    class Session(FakeSession):
+        def get(self, url: str, **kwargs: object) -> FakeResponse:
+            sent.append(kwargs["headers"])
+            return super().get(url, **kwargs)
+
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    assert sync_ecdc.get_ecdc_commit(Session({})) == "abc123"
+    monkeypatch.setenv("GITHUB_TOKEN", "secret")
+    assert sync_ecdc.get_ecdc_commit(Session({})) == "abc123"
+    accept = {"Accept": "application/vnd.github.sha"}
+    assert sent == [accept, {**accept, "Authorization": "Bearer secret"}]
