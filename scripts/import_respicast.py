@@ -31,6 +31,7 @@ from sync_ecdc import (
     ValidationError,
     check_scale,
     merge,
+    open_session,
     read_csv,
     to_csv,
     update_metadata,
@@ -173,7 +174,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     try:
-        with requests.Session() as session:
+        with open_session() as session:
             added = import_respicast(args.data_dir, session)
     except (ValidationError, requests.RequestException) as error:
         print(f"error: {error}", file=sys.stderr)

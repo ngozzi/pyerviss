@@ -39,6 +39,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import requests
+from requests.adapters import HTTPAdapter
+from urllib3.util.retry import Retry
 
 from pyerviss import store
 from pyerviss.duplicates import drop_duplicate_rows, has_duplicate_rows, row_key
@@ -117,6 +119,10 @@ FILES = {
 YEARWEEK_PATTERN = r"^\d{4}-W(0[1-9]|[1-4]\d|5[0-3])$"
 
 TIMEOUT_SECONDS = 60
+
+# Failed requests are repeated at once, then after 4, 8 and 16 seconds
+MAX_RETRIES = 4
+RETRY_STATUSES = (429, 500, 502, 503, 504)
 
 ECDC_SOURCE = f"https://github.com/{ECDC_REPO} (cumulative merge)"
 
@@ -294,6 +300,23 @@ def to_csv(df: pd.DataFrame, spec: FileSpec) -> str:
 def read_csv(source: str | Path | io.StringIO) -> pd.DataFrame:
     # Read everything as text so validation controls the conversion
     return pd.read_csv(source, dtype=str, keep_default_na=False, na_values=[""])
+
+
+def open_session() -> requests.Session:
+    """Session that repeats requests failing for a passing reason, such as a busy server."""
+    retry = Retry(
+        total=MAX_RETRIES,
+        backoff_factor=2,
+        status_forcelist=RETRY_STATUSES,
+        # After the last attempt, raise_for_status reports the server's answer
+        raise_on_status=False,
+        # The server could ask for a wait longer than the job may run
+        respect_retry_after_header=False,
+    )
+    session = requests.Session()
+    session.mount("https://", HTTPAdapter(max_retries=retry))
+    session.mount("http://", HTTPAdapter(max_retries=retry))
+    return session
 
 
 def github_headers(accept: str) -> dict[str, str]:
@@ -478,7 +501,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args.data_dir.mkdir(parents=True, exist_ok=True)
     try:
-        with requests.Session() as session:
+        with open_session() as session:
             stats = sync(args.data_dir, session)
     except (ValidationError, requests.RequestException) as error:
         print(f"error: {error}", file=sys.stderr)

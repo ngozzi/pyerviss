@@ -78,6 +78,9 @@ class FakeSession:
         self.commits[self.head] = {**before, **files}
         return self.head
 
+    def mount(self, prefix: str, adapter: object) -> None:
+        pass
+
     def __enter__(self) -> "FakeSession":
         return self
 

@@ -2,7 +2,9 @@
 
 import io
 import json
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 
 import pandas as pd
 import pytest
@@ -472,6 +474,9 @@ def test_main_writes_summary(tmp_path, monkeypatch):
 
 
 class _ContextSession(FakeSession):
+    def mount(self, prefix: str, adapter: object) -> None:
+        pass
+
     def __enter__(self) -> "_ContextSession":
         return self
 
@@ -634,3 +639,59 @@ def test_commit_request_sends_the_token_when_set(monkeypatch):
     assert sync_ecdc.get_ecdc_commit(Session({})) == "abc123"
     accept = {"Accept": "application/vnd.github.sha"}
     assert sent == [accept, {**accept, "Authorization": "Bearer secret"}]
+
+
+# --- retries ----------------------------------------------------------------
+
+
+@pytest.fixture
+def busy_server(monkeypatch):
+    """Local server answering with the given statuses, then 200; records the pauses."""
+    statuses: list[int] = []
+    pauses: list[float] = []
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            status = statuses.pop(0) if statuses else 200
+            self.send_response(status)
+            self.send_header("Retry-After", "3600")
+            self.send_header("Content-Length", "4")
+            self.end_headers()
+            self.wfile.write(b"data")
+
+        def log_message(self, *args: object) -> None:
+            pass
+
+    monkeypatch.setenv("NO_PROXY", "127.0.0.1")
+    monkeypatch.setattr("urllib3.util.retry.time.sleep", pauses.append)
+    with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as server:
+        Thread(target=server.serve_forever, args=(0.01,), daemon=True).start()
+        yield f"http://127.0.0.1:{server.server_port}/", statuses, pauses
+        server.shutdown()
+
+
+def test_session_repeats_requests_to_a_busy_server(busy_server):
+    url, statuses, pauses = busy_server
+    statuses += [503, 429, 502, 500]
+    with sync_ecdc.open_session() as session:
+        response = session.get(url, timeout=5)
+    assert (response.status_code, response.text) == (200, "data")
+    assert pauses == [4, 8, 16]
+
+
+def test_session_gives_up_with_the_servers_answer(busy_server):
+    url, statuses, _ = busy_server
+    statuses += [503] * 6
+    with sync_ecdc.open_session() as session:
+        response = session.get(url, timeout=5)
+    with pytest.raises(requests.HTTPError, match="503 Server Error"):
+        response.raise_for_status()
+    assert len(statuses) == 1
+
+
+def test_session_does_not_repeat_other_errors(busy_server):
+    url, statuses, _ = busy_server
+    statuses += [404, 404]
+    with sync_ecdc.open_session() as session:
+        assert session.get(url, timeout=5).status_code == 404
+    assert len(statuses) == 1
