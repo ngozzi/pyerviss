@@ -33,64 +33,15 @@ jobs:
       - name: Install dependencies
         run: pip install .
 
-      # Read-only: what the refused releases of primary care virology lost
-      - name: Explain refused releases
-        timeout-minutes: 15
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          PYTHONPATH: scripts
-        run: |
-          cat > "$RUNNER_TEMP/explain.py" <<'PY'
-          import pandas as pd
-          import requests
-          import import_vintages as iv
-          from sync_ecdc import FILES, ValidationError, check_scale, resolve_ecdc_commit
-
-          name = "sentinelTestsDetectionsPositivity.csv"
-          spec, key = FILES[name], list(FILES[name].key)
-          session = requests.Session()
-          commit = resolve_ecdc_commit(session)
-          previous = None
-          for vintage, snapshot in sorted(iv.list_snapshots(session, commit)[name].items()):
-              release = iv.Release(name, vintage, commit, snapshot.blob, None)
-              try:
-                  current, note = iv._repair(iv._fetch(session, release, snapshot), previous, spec, name)
-              except ValidationError as error:
-                  print("UNREADABLE", vintage, error)
-                  continue
-              if previous is not None:
-                  try:
-                      check_scale(previous, current, spec, vintage)
-                  except ValidationError as error:
-                      print("SCALE", error)
-                  try:
-                      iv._check_loss(previous, current, spec, vintage)
-                  except ValidationError as error:
-                      print("LOSS", error)
-                      print("rows before", len(previous), "after", len(current))
-                      both = previous.merge(current[key], on=key, how="outer", indicator=True)
-                      gone = both[both["_merge"] == "left_only"]
-                      new = both[both["_merge"] == "right_only"]
-                      groups = ["pathogen", "pathogentype", "pathogensubtype", "indicator", "age"]
-                      for label, rows in (("gone", gone), ("new", new)):
-                          print(label, len(rows))
-                          print(rows.groupby(groups).agg(
-                              rows=("yearweek", "size"), countries=("countryname", "nunique"),
-                              first=("yearweek", "min"), last=("yearweek", "max"),
-                              zeros=("value", lambda v: int((v == 0).sum())), total=("value", "sum"),
-                          ).to_string())
-                      print(gone["countryname"].value_counts().head(8).to_string())
-              previous = current
-          print("done", len(previous))
-          PY
-          python "$RUNNER_TEMP/explain.py"
-
       # Each step has its own limit, so that the summary is still written if one is hit
       - name: Import ECDC's releases
         timeout-minutes: 30
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python scripts/import_vintages.py --data-dir data --summary-file import-summary.md
+        run: >-
+          python scripts/import_vintages.py --data-dir data --summary-file import-summary.md
+          --accept sentinelTestsDetectionsPositivity.csv 2024-01-12
+          --reason "ECDC stopped publishing the influenza A and B totals; the subtypes remain"
 
       - name: Compare the store with ECDC's snapshots
         timeout-minutes: 20
