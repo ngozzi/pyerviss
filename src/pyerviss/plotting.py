@@ -133,7 +133,7 @@ def plot_seasons(
         The matplotlib ``Axes`` without facet, or the ``Figure`` with facets.
 
     Raises:
-        InvalidParameterError: ``df`` is empty or has several series, an invalid
+        InvalidParameterError: ``df`` is empty, has several series or repeated weeks, an invalid
             highlight, facet or sharey, or ``ax`` combined with ``facet``.
         ImportError: matplotlib is not installed.
     """
@@ -153,6 +153,7 @@ def plot_seasons(
 
     if facet_column is None:
         _require_single_series(df, exclude=None)
+        _require_one_row_per_week(df, ["year_week"])
         if ax is None:
             _, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
         _draw_panel(ax, df, colors, context, start_week)
@@ -166,6 +167,7 @@ def plot_seasons(
         return ax
 
     _require_single_series(df, exclude=facet_column)
+    _require_one_row_per_week(df, [facet_column, "year_week"])
     panels = _panel_order(df, facet_column)
     units = {key: _unit(df[df[facet_column] == key]) for key in panels}
     if sharey and len(set(units.values())) > 1:
@@ -180,6 +182,10 @@ def plot_seasons(
         _draw_panel(panel_ax, df[df[facet_column] == key], colors, context, start_week)
         title = f"{key} ({units[key]})" if mixed_units else str(key)
         panel_ax.set_title(title, loc="left", fontsize="medium", color="black")
+    if sharey:
+        # The first panel fixed the shared range; fit it to all of them
+        axes[0, 0].autoscale(axis="y")
+        axes[0, 0].set_ylim(bottom=0)
     # With shared x-axes only the bottom row shows tick labels; label the lowest
     # visible panel of each column instead, since trailing grid cells are hidden
     for column in axes.T:
@@ -553,6 +559,14 @@ def _require_single_series(
                 f"The table has {len(values)} values of {column} ({shown}); {function} draws one "
                 f"series per panel. Fix: {hint}"
             )
+
+
+def _require_one_row_per_week(df: pd.DataFrame, columns: list[str]) -> None:
+    if df.duplicated(columns).any():
+        raise InvalidParameterError(
+            "The table has several rows for the same week, e.g. from get_triangle or from "
+            "combining overlapping tables; keep one row per week"
+        )
 
 
 def _check_triangle(

@@ -53,6 +53,9 @@ All notable changes to pyerviss are documented here. The format follows
   put the old value back on every second run, so current data had superseded values on
   some days since 2026-12-19. The sync now compares with the release stored in
   `data/vintages/`, and gives the same result however often it runs.
+- `plot_seasons` with `facet` and `sharey=True` fitted the y axis to the first panel, so
+  higher values in other panels were cut off. It now fits all panels.
+- `plot_seasons` gives a clear error for a table with several rows for the same week.
 
 ## [0.3.1] - 2026-12-20
 
