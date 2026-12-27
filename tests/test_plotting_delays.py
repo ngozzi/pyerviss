@@ -476,3 +476,10 @@ def test_triangle_text_fits_in_a_narrow_figure():
     assert not any(title.overlaps(entry) or label.overlaps(entry) for entry in entries)
     for box in (title, label, legend):
         assert box.x0 >= 0 and box.x1 <= fig.bbox.x1
+
+
+@pytest.mark.parametrize("plot", [pv.plot_triangle, pv.plot_delays])
+def test_summary_instead_of_triangle(plot):
+    summary = pv.summarize_delays(make_triangle(TWO_WEEKS), horizon=3)
+    with pytest.raises(InvalidParameterError, match="needs a result of get_triangle"):
+        plot(summary)

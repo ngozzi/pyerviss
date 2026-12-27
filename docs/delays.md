@@ -43,9 +43,9 @@ austria[["year_week", "vintage", "delay", "value"]].head(11)
 ```
 
 These are the versions of one week, 2025-W40, up to 12 weeks after it ended (`max_delay`). The
-first release had no value for Austria. The next one had 9.6, which later rose to 13.0. `delay` counts the weeks since the
-week ended, and `vintage` is the date of the release. The rows stop at delay 10 because
-ECDC published nothing in the two weeks after 2025-12-19.
+first release had no value for Austria. The next one had 9.6, which later rose to 13.0. `delay`
+counts the weeks since the week ended, and `vintage` is the date of the release. The rows stop
+at delay 10 because ECDC published nothing in the two weeks after 2025-12-19.
 
 `summarize_delays` summarises all weeks of the season:
 
@@ -69,6 +69,10 @@ pv.summarize_delays(austria)[columns].round(2)
 
 At delay 0, Austria had a value for 62% of weeks, and the median value was 47% of the final
 one. Two weeks later it had a value for 97% of weeks, with a median of 87%.
+
+`n_weeks` is the number of weeks with a release at that delay, and `n_values` the number of weeks
+the median and percentiles are based on. Check them early in a season: they can be based on a
+single week.
 
 ## Reading the delay plot
 
@@ -165,19 +169,22 @@ skips releases.
 - **Weeks that were never reported are not counted as late.** A week without a value at any delay
   up to `max_delay` has no rows: it looks the same as a country without surveillance that week. So
   `reported` says how late values are, not how often they are missing for good.
+  If a country reported nothing in the whole period, `get_triangle` returns an empty table.
+- **Keep the rows with an empty `value`.** They are the weeks that were not reported yet. You can
+  filter by country, age, week or release, but if you drop these rows (for example with
+  `dropna`), `reported` wrongly becomes 100%.
 - **Skipped releases stay blank.** If ECDC published nothing at a delay, there is no row, and
   the week doesn't count in `n_weeks` at that delay. Nothing is filled in.
 - **A final value can come from after the horizon.** If there is no release at delay 8, the next
   one is used, and the week may have no cell at 100: see 2025-W43 and 2025-W44 above, whose
   final values are from delays 10 and 9. Because of the long gap from 2026-05-22 to
-  2026-08-07, 2026-W21 and 2026-W22 are all grey in a plot of the whole season. Weeks with no release from delay 8 to
-  `max_delay` stay provisional: 2026-W13 to 2026-W18 with the defaults.
+  2026-08-07, 2026-W21 and 2026-W22 are all grey in a plot of the whole season. Weeks with no
+  release from delay 8 to `max_delay` stay provisional: 2026-W13 to 2026-W18 with the defaults.
 - **Tests without positivity.** A release can have the number of tests but no positivity. The row
   is then there with an empty `value`. When ECDC publishes 0 tests, the 0 is kept and counts as
   reported with `column="tests"`. A week with tests but no positivity at any delay has no rows.
 - **Keep the columns that identify a series**: `indicator`, `country`, `age`, `setting` and
-  `pathogen`. You can filter rows freely, but if several rows remain for the same week and delay,
-  you get an error:
+  `pathogen`. If several rows remain for the same week and delay, you get an error:
 
   ```python
   ages = pv.get_triangle("sari", countries="Austria", season="2025/26")

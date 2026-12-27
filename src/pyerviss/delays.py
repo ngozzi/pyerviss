@@ -212,7 +212,8 @@ def summarize_delays(
     the table are left out.
 
     Args:
-        triangle: A result of ``get_triangle``, which can be filtered first.
+        triangle: A result of ``get_triangle``, which can be filtered first. Keep the rows
+            with an empty value: without them, late weeks don't count as late.
         horizon: Delay, in weeks, from which a value counts as final. Must not exceed
             the ``max_delay`` of the table; a few weeks less leave room for skipped
             releases.

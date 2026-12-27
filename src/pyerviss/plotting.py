@@ -466,11 +466,12 @@ def _validate(df: pd.DataFrame, function: str = "plot_seasons") -> pd.DataFrame:
         raise InvalidParameterError(f"{function} expects a DataFrame from a pyerviss query")
     missing = [c for c in ["indicator", "country", "year_week", "value", "unit"] if c not in df]
     if missing:
+        source = "a pyerviss query" if function == "plot_seasons" else "get_triangle"
         raise InvalidParameterError(
-            f"df is missing column(s) {missing}; pass a result of a pyerviss query"
+            f"The table is missing column(s) {missing}; {function} needs a result of {source}"
         )
     if df.empty:
-        raise InvalidParameterError("df is empty: nothing to plot")
+        raise InvalidParameterError("The table is empty: nothing to plot")
     return df
 
 
@@ -549,7 +550,7 @@ def _require_single_series(
                 "country": 'filter to one country, or use facet="country"',
             }.get(column, f"filter to one {column}")
             raise InvalidParameterError(
-                f"df has {len(values)} values of {column} ({shown}); {function} draws one "
+                f"The table has {len(values)} values of {column} ({shown}); {function} draws one "
                 f"series per panel. Fix: {hint}"
             )
 
