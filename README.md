@@ -19,7 +19,8 @@ with history back to 2014 (ILI, ARI, primary care positivity) and 2020 (SARI).
 > data, see [erviss.org](https://erviss.org).
 
 Documentation: **https://pyerviss.readthedocs.io** · Try it without installing: [quickstart
-notebook on Colab](https://colab.research.google.com/github/ngozzi/pyerviss/blob/main/notebooks/quickstart.ipynb) ([`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb))
+notebook on Colab](https://colab.research.google.com/github/ngozzi/pyerviss/blob/main/notebooks/quickstart.ipynb) ([`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb)),
+[reporting delays notebook on Colab](https://colab.research.google.com/github/ngozzi/pyerviss/blob/main/notebooks/reporting_delays.ipynb) ([`notebooks/reporting_delays.ipynb`](notebooks/reporting_delays.ipynb))
 
 ## Installation
 

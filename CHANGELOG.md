@@ -16,6 +16,7 @@ All notable changes to pyerviss are documented here. The format follows
     close values are to their final value (by default, the one 8 weeks after the week ended).
   - `plot_triangle`: a heatmap of weeks by delay.
   - `plot_delays`: completeness by delay.
+  - A tutorial notebook, `notebooks/reporting_delays.ipynb`, that opens in Google Colab.
 
 ### Changed
 

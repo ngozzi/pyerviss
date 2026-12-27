@@ -12,6 +12,10 @@ functions show how this happens, and how long it takes:
 The past releases are those described in {doc}`vintages`. The plots require matplotlib:
 `pip install "pyerviss[plot]"`.
 
+The [reporting delays notebook in Colab](https://colab.research.google.com/github/ngozzi/pyerviss/blob/main/notebooks/reporting_delays.ipynb)
+is a step-by-step tutorial: from a misleading recent trend to deciding how many weeks to
+leave out.
+
 ## Example: SARI in 2025/26
 
 ```python
