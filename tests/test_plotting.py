@@ -250,7 +250,7 @@ def test_facet_country():
     visible = [ax for ax in fig.axes if ax.get_visible()]
     assert [ax.get_title(loc="left") for ax in visible] == ["Italy", "Spain", "France"]
     assert all(line_colors(ax)[-1] == BLUE for ax in visible)
-    assert fig.get_suptitle() == "ILI"
+    assert fig._suptitle.get_text() == "ILI"
     assert visible[0].get_ylabel() == "per 100,000 population"
 
 
@@ -258,7 +258,7 @@ def test_facet_age_order():
     fig = pv.plot_seasons(rates(ages=("total", "65+", "0-4")), facet="Age")
     visible = [ax for ax in fig.axes if ax.get_visible()]
     assert [ax.get_title(loc="left") for ax in visible] == ["0-4", "65+", "total"]
-    assert fig.get_suptitle() == "ILI, Italy"
+    assert fig._suptitle.get_text() == "ILI, Italy"
 
 
 def test_facet_grid_hides_unused_cells_and_labels_columns():

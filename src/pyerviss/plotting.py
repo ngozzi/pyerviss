@@ -15,7 +15,7 @@ from .delays import DELAY, _with_completeness, summarize_delays
 from .exceptions import InvalidParameterError
 from .transforms import add_season_week
 from .types import AGE_GROUPS, SERIES_COLUMNS
-from .utils import parse_season
+from .utils import date_to_yearweek, parse_season
 
 if TYPE_CHECKING:
     # Full names, so the API reference links them to matplotlib's documentation
@@ -268,7 +268,7 @@ def plot_delays(
         if ax is None:
             _, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
         handles = _draw_delays(ax, summary, horizon)
-        ax.set_ylim(bottom=0)
+        _fit_completeness(ax)
         ax.set_title(title, loc="left", color="black")
         ax.set_ylabel("% of final value", color=TEXT_COLOR)
         ax.set_xlabel(xlabel, color=TEXT_COLOR)
@@ -286,7 +286,7 @@ def plot_delays(
         handles = _draw_delays(panel_ax, summary[summary[facet_column] == key], horizon)
         panel_ax.tick_params(axis="x", labelsize="x-small")
         panel_ax.set_title(str(key), loc="left", fontsize="medium", color="black")
-    axes[0, 0].set_ylim(bottom=0)  # shared; once all are drawn, so that the top fits all
+    _fit_completeness(axes[0, 0])  # shared; once all are drawn, so that the top fits all
     for row in axes:
         row[0].set_ylabel("% of final value", color=TEXT_COLOR)
     fig.supxlabel(xlabel, color=TEXT_COLOR, fontsize="medium")
@@ -329,12 +329,14 @@ def plot_triangle(
     without ``facet``. Other cells are:
 
     - hatched: ECDC published a release, but without a value for this week;
-    - light grey: ECDC published no release at this delay or, with ``facet``, the week was
-      never reported in this panel;
+    - light grey: the table has no row, because ECDC published no release at this delay or
+      the week was never reported;
     - dark grey, "n/a": the final value is 0 or missing, so there is no percentage.
 
     Weeks marked "*" are provisional: the table has no release ``horizon`` or more weeks
-    after they ended, so their values are in percent of the latest one.
+    after they ended, so their values are in percent of the latest one. For other weeks the
+    final value can come from a release after ``horizon``, if ECDC skipped that one: then
+    none of the week's cells need be at 100%.
 
     Args:
         triangle: A result of ``get_triangle``. Without ``facet`` it must contain a
@@ -360,10 +362,13 @@ def plot_triangle(
     facet_column = _check_triangle(triangle, facet, ax, "plot_triangle")
     df = _with_completeness(triangle, horizon, column)
     df["reported"] = df[column].notna()
-    weeks = sorted(df["year_week"].unique())
+    # Every week of the period, also those that were never reported
+    sundays = pd.date_range(df["date"].min(), df["date"].max(), freq="7D")
+    weeks = [date_to_yearweek(sunday) for sunday in sundays]
     title = _series_title(df, facet_column) + ("" if column == "value" else f": {column}")
     xlabel = "Weeks after the week ended"
-    if not df["mature"].all():
+    provisional = not df["mature"].all()
+    if provisional:
         xlabel += (
             f"\n* provisional: the table has no release {horizon} or more weeks\n"
             "after the week ended, so shown as % of the latest value"
@@ -374,8 +379,11 @@ def plot_triangle(
             figsize = (7, max(3.0, 1.6 + 0.24 * len(weeks)))
             _, ax = plt.subplots(figsize=figsize, layout="constrained")
         states = _draw_triangle(ax, df, weeks, horizon, len(weeks) <= MAX_LABELLED_WEEKS)
-        # The legend goes between title and heatmap, which has no free space
-        ax.set_title(title, loc="left", color="black", pad=20 if states else None)
+        # The legend goes between title and heatmap, which has no free space: in one row, or
+        # in one per entry with the longest one
+        rows = len(states) if "undefined" in states else 1
+        pad = 6 + 14 * rows if states else None
+        ax.set_title(title, loc="left", color="black", pad=pad)
         ax.set_xlabel(xlabel, color=TEXT_COLOR)
         if states:
             ax.legend(
@@ -384,10 +392,10 @@ def plot_triangle(
                 bbox_to_anchor=(0, 1),
                 borderaxespad=0.2,
                 borderpad=0,
-                ncols=3,
+                ncols=1 if rows > 1 else 2,
                 **_LEGEND_STYLE,
             )
-        _completeness_colorbar(ax.figure, [ax])
+        _completeness_colorbar(ax.figure, [ax], provisional)
         return ax
 
     panels = _panel_order(df, facet_column)
@@ -414,7 +422,7 @@ def plot_triangle(
             title_fontsize="large",
             **_LEGEND_STYLE,
         )
-    _completeness_colorbar(fig, list(axes.flat[: len(panels)]))
+    _completeness_colorbar(fig, list(axes.flat[: len(panels)]), provisional)
     return fig
 
 
@@ -660,7 +668,7 @@ def _draw_delays(ax: matplotlib.axes.Axes, summary: pd.DataFrame, horizon: int) 
     )
     if np.isnan(median).all():
         note = (
-            f"no release {horizon} or more weeks\nafter a week ended"
+            f"no week has a release {horizon} or\nmore weeks after it ended"
             if summary.empty
             else "every final value is 0 or missing"
         )
@@ -681,6 +689,11 @@ def _draw_delays(ax: matplotlib.axes.Axes, summary: pd.DataFrame, horizon: int) 
     return [line, band]
 
 
+def _fit_completeness(ax: matplotlib.axes.Axes) -> None:
+    """Start the y axis at 0 and leave room for whole markers at 100%."""
+    ax.set_ylim(0, max(ax.get_ylim()[1], 105))
+
+
 def _draw_triangle(
     ax: matplotlib.axes.Axes, df: pd.DataFrame, weeks: list[str], horizon: int, labels: bool
 ) -> set[str]:
@@ -689,9 +702,9 @@ def _draw_triangle(
     from matplotlib.patches import Rectangle
 
     scale = _completeness_scale()
-    colors = np.zeros((len(weeks), horizon + 1, 4))  # transparent: no release
+    colors = np.zeros((len(weeks), horizon + 1, 4))  # transparent: no row in the table
     states = set()
-    drawn = df[df[DELAY] <= horizon]
+    drawn = df[df[DELAY] <= horizon].astype({DELAY: int})
     for week, delay, reported, completeness in zip(
         drawn["year_week"], drawn[DELAY], drawn["reported"], drawn["completeness"], strict=True
     ):
@@ -724,15 +737,13 @@ def _draw_triangle(
                 ha="center",
                 va="center",
                 fontsize="small",
-                color="white" if _luminance(color) < 0.2 else "black",
+                color="black",  # contrast of at least 4.5:1 on the whole colour scale
             )
     if len(drawn) < len(weeks) * (horizon + 1):
         states.add("blank")
-    if set(weeks) - set(df["year_week"]):
-        states.add("absent")  # a week that only other panels have, also blank
 
     ax.imshow(colors, aspect="auto", interpolation="nearest")
-    ax.set_facecolor(GRID_COLOR)  # seen where there is no release: white would read as 100%
+    ax.set_facecolor(GRID_COLOR)  # seen where there is no row: white would read as 100%
     ax.set_xticks(range(horizon + 1))
     # Label as many weeks as fit, but mark every provisional one
     week_height = ax.bbox.height / ax.figure.dpi / len(weeks)
@@ -755,14 +766,6 @@ def _draw_triangle(
     return states
 
 
-def _luminance(color: tuple[float, ...]) -> float:
-    """Relative luminance of an RGB(A) colour, as defined by WCAG."""
-    red, green, blue = (
-        c / 12.92 if c <= 0.04045 else ((c + 0.055) / 1.055) ** 2.4 for c in color[:3]
-    )
-    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
-
-
 def _completeness_scale() -> Any:
     from matplotlib.cm import ScalarMappable
     from matplotlib.colors import LinearSegmentedColormap, Normalize
@@ -772,21 +775,25 @@ def _completeness_scale() -> Any:
     return ScalarMappable(Normalize(*COMPLETENESS_RANGE), cmap)
 
 
-def _completeness_colorbar(fig: Any, axes: list[Any]) -> None:
+def _completeness_colorbar(fig: Any, axes: list[Any], provisional: bool) -> None:
     # At most 4 inches long, next to the first weeks, and 0.15 wide
     height = max(ax.bbox.y1 for ax in axes) - min(ax.bbox.y0 for ax in axes)
     height /= fig.dpi
     length = min(height, 4)
     bar = fig.colorbar(
         _completeness_scale(),
-        ax=axes,
+        # With a list, matplotlib can't make room for the bar under tight_layout
+        ax=axes if len(axes) > 1 else axes[0],
         extend="both",
         fraction=0.05,
         shrink=length / height,
         aspect=length / 0.15,
         anchor=(0, 1),
     )
-    bar.set_label("% of final value", color=TEXT_COLOR)
+    label = "% of final value"
+    if provisional and length > 2.5:  # else longer than the bar
+        label += " (*: latest)"
+    bar.set_label(label, color=TEXT_COLOR)
     bar.outline.set_visible(False)
     bar.ax.tick_params(colors=TEXT_COLOR, labelsize="small")
 
@@ -795,7 +802,6 @@ def _state_handles(states: set[str]) -> list[Any]:
     """Legend entries for the kinds of cells without a percentage that were drawn."""
     from matplotlib.patches import Patch
 
-    blank = "no ECDC release" + (", or week never reported" if "absent" in states else "")
     handles = {
         "unreported": Patch(
             facecolor="white",
@@ -804,7 +810,9 @@ def _state_handles(states: set[str]) -> list[Any]:
             linewidth=0,
             label="not reported",
         ),
-        "blank": Patch(color=GRID_COLOR, label=blank),
+        "blank": Patch(
+            color=GRID_COLOR, label="not in the table (no release, or week never reported)"
+        ),
         "undefined": Patch(color=CONTEXT_COLOR, label="n/a: final value is 0 or missing"),
     }
     return [handle for state, handle in handles.items() if state in states]

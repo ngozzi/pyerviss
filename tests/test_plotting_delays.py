@@ -8,7 +8,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 import pytest  # noqa: E402
-from matplotlib.colors import to_hex  # noqa: E402
+from matplotlib.colors import to_hex, to_rgb  # noqa: E402
 
 import pyerviss as pv  # noqa: E402
 from pyerviss import plotting  # noqa: E402
@@ -131,7 +131,7 @@ def test_facet_country():
     assert [ax.get_title(loc="left") for ax in visible] == ["Italy", "Spain", "France"]
     assert [median_line(ax).get_ydata()[0] for ax in visible] == [50, 80, 100]
     assert len({ax.get_ylim() for ax in visible}) == 1
-    assert fig.get_suptitle() == "SARI"
+    assert fig._suptitle.get_text() == "SARI"
     assert len(fig.legends) == 1
 
 
@@ -141,7 +141,9 @@ def test_facet_names_series_without_a_mature_week():
     fig = pv.plot_delays(triangle, facet="country", horizon=1)
     malta = fig.axes[3]
     assert malta.get_title(loc="left") == "Malta"
-    assert [t.get_text() for t in malta.texts] == ["no release 1 or more weeks\nafter a week ended"]
+    assert [t.get_text() for t in malta.texts] == [
+        "no week has a release 1 or\nmore weeks after it ended"
+    ]
     assert tick_labels(malta.xaxis) == ["0\n–", "1\n–"]
     assert not any(ax.texts for ax in fig.axes[:3])
 
@@ -192,6 +194,12 @@ def test_facet_y_axis_fits_every_panel():
     assert bottom == 0 and top > 300
 
 
+def test_markers_at_100_percent_are_not_cut():
+    triangle = make_triangle({("Italy", "2025-W40"): {0: 99, 1: 100}})
+    assert pv.plot_delays(triangle, horizon=1).get_ylim()[1] >= 105
+    assert pv.plot_delays(triangle, facet="country", horizon=1).axes[0].get_ylim()[1] >= 105
+
+
 def test_facet_text_fits_in_a_narrow_figure():
     """One panel, long title: the title, legend and x label are neither cut nor overlapping."""
     triangle = make_triangle(
@@ -205,6 +213,9 @@ def test_facet_text_fits_in_a_narrow_figure():
 
 
 # --- plot_triangle ----------------------------------------------------------
+
+
+MISSING = "not in the table (no release, or week never reported)"
 
 
 def cell_labels(ax):
@@ -257,7 +268,7 @@ def test_unreported_and_skipped_differ():
     assert hatched(ax) == [(0, 0)]
     assert set(cell_labels(ax)) == {(0, 1), (0, 3), (1, 0), (1, 1), (1, 3)}
     np.testing.assert_array_equal(cell_colors(ax)[:, 2, 3], 0)
-    assert legend_texts(ax.get_legend()) == ["not reported", "no ECDC release"]
+    assert legend_texts(ax.get_legend()) == ["not reported", MISSING]
 
 
 def test_provisional_weeks():
@@ -295,9 +306,106 @@ def test_up_and_down_have_different_hues():
     assert final.min() > 0.98
 
 
-def test_label_colour_follows_the_cell():
-    ax = pv.plot_triangle(make_triangle({("Italy", "2025-W40"): {0: 10, 1: 100}}), horizon=1)
-    assert [text.get_color() for text in ax.texts] == ["white", "black"]
+def luminance(color):
+    """WCAG relative luminance."""
+    rgb = np.array(to_rgb(color))
+    linear = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    return linear @ [0.2126, 0.7152, 0.0722]
+
+
+def test_labels_are_readable_on_every_colour():
+    values = {delay: 10 * (delay + 1) for delay in range(20)} | {20: 100}
+    triangle = make_triangle({("Italy", "2025-W40"): values, ("Italy", "2025-W41"): {0: 0}})
+    ax = pv.plot_triangle(triangle, horizon=20)
+    assert len(ax.texts) == 22
+    for text in ax.texts:
+        delay, row = map(round, text.get_position())
+        cell, label = luminance(cell_colors(ax)[row, delay, :3]), luminance(text.get_color())
+        assert (max(cell, label) + 0.05) / (min(cell, label) + 0.05) >= 4.5
+
+
+def test_labels_beyond_the_colour_scale_show_the_real_number():
+    ax = pv.plot_triangle(
+        make_triangle({("Italy", "2025-W40"): {0: 10, 1: 320, 2: 100}}), horizon=2
+    )
+    assert cell_labels(ax) == {(0, 0): "10", (0, 1): "320", (0, 2): "100"}
+
+
+def test_missing_cells_are_not_the_white_of_100_percent():
+    ax = pv.plot_triangle(make_triangle(TWO_WEEKS), horizon=3)
+    final = luminance(cell_colors(ax)[0, 3, :3])
+    assert final > 0.98 and luminance(ax.get_facecolor()[:3]) < final - 0.15
+
+
+def test_weeks_never_reported_have_a_row():
+    values = {("Italy", week): {0: 50, 1: 100} for week in ["2025-W51", "2026-W02"]}
+    ax = pv.plot_triangle(make_triangle(values), horizon=1)
+    assert tick_labels(ax.yaxis) == ["2025-W51", "2025-W52", "2026-W01", "2026-W02"]
+    assert set(cell_labels(ax)) == {(0, 0), (0, 1), (3, 0), (3, 1)}
+    np.testing.assert_array_equal(cell_colors(ax)[1:3, :, 3], 0)
+    assert legend_texts(ax.get_legend()) == [MISSING]
+
+
+def test_legend_entry_of_unreported_cells_is_hatched():
+    ax = pv.plot_triangle(make_triangle(TWO_WEEKS), horizon=3)
+    unreported, missing = ax.get_legend().get_patches()
+    assert unreported.get_hatch() == "///" and missing.get_hatch() is None
+    assert to_hex(missing.get_facecolor()) == to_hex(ax.get_facecolor())
+
+
+def test_provisional_week_without_a_row_at_delay_0():
+    values = {("Italy", "2025-W40"): {0: 50, 2: 100}, ("Italy", "2025-W41"): {1: 60}}
+    ax = pv.plot_triangle(make_triangle(values), horizon=2)
+    assert tick_labels(ax.yaxis) == ["2025-W40", "2025-W41*"]
+
+
+def test_colorbar_label_mentions_provisional_weeks():
+    ax = pv.plot_triangle(many_weeks(10), horizon=2)
+    assert ax.figure.axes[1].get_ylabel() == "% of final value (*: latest)"
+
+
+@pytest.mark.parametrize("unreported", [None, 5])
+def test_legend_fits_above_the_heatmap(unreported):
+    """With "n/a" cells the entries are too long for one row."""
+    values = TWO_WEEKS | {("Italy", "2025-W40"): {0: unreported, 3: 0}}
+    ax = pv.plot_triangle(make_triangle(values), horizon=3)
+    ax.figure.canvas.draw()
+    legend, heatmap = ax.get_legend().get_window_extent(), ax.get_window_extent()
+    assert legend.x1 <= heatmap.x1 and legend.y0 >= heatmap.y1
+    assert ax._left_title.get_window_extent().y0 >= legend.y1
+
+
+def test_float_delays():
+    """As after a merge with missing rows, which turns whole numbers into floats."""
+    triangle = make_triangle(TWO_WEEKS).astype({"delay": float})
+    ax = pv.plot_triangle(triangle, horizon=3)
+    assert cell_labels(ax)[0, 1] == "80"
+
+
+@pytest.mark.parametrize("layout", ["tight", "constrained", None])
+def test_colorbar_beside_the_heatmap_on_given_axes(layout):
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4), layout=layout)
+    pv.plot_triangle(make_triangle(TWO_WEEKS), horizon=3, ax=axes[0])
+    if layout is None:
+        fig.tight_layout()  # the older way to ask for it
+    fig.canvas.draw()
+    heatmap, other, colorbar = (ax.get_window_extent() for ax in fig.axes)
+    assert heatmap.x1 < colorbar.x0 and colorbar.x1 < other.x0
+
+
+def test_colorbar_without_layout_engine():
+    fig, ax = plt.subplots()
+    pv.plot_triangle(make_triangle(TWO_WEEKS), horizon=3, ax=ax)
+    fig.canvas.draw()
+    assert ax.get_window_extent().x1 < fig.axes[1].get_window_extent().x0
+
+
+def test_facet_height_grows_with_weeks():
+    heights = [
+        pv.plot_triangle(many_weeks(n), facet="country", horizon=1).get_size_inches()[1]
+        for n in (10, 52)
+    ]
+    assert heights[1] > heights[0] + 2
 
 
 def test_facet_panels_share_weeks():
@@ -315,8 +423,8 @@ def test_facet_panels_share_weeks():
     assert tick_labels(spain.yaxis) == ["2025-W40", "2025-W41"]
     np.testing.assert_array_equal(cell_colors(spain)[0, :, 3], 0)
     assert hatched(spain) == []
-    assert legend_texts(fig.legends[0]) == ["no ECDC release, or week never reported"]
-    assert fig.get_suptitle() == "SARI"
+    assert legend_texts(fig.legends[0]) == [MISSING]
+    assert fig._suptitle.get_text() == "SARI"
 
 
 def many_weeks(n, countries=("Italy",)):
