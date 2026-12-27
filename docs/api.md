@@ -35,6 +35,7 @@ date; see {doc}`vintages`.
 
 ```{eval-rst}
 .. autofunction:: pyerviss.get_triangle
+.. autofunction:: pyerviss.summarize_delays
 ```
 
 ## Plotting

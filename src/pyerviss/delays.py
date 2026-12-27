@@ -6,8 +6,10 @@ Friday right after it is delay 0.
 
 from __future__ import annotations
 
+import warnings
 from datetime import date, timedelta
 from functools import partial
+from typing import Any
 
 import pandas as pd
 
@@ -38,6 +40,8 @@ from .utils import date_to_yearweek, yearweek_to_date
 DELAY = "delay"
 # Columns that change from release to release (tests and detections: positivity only)
 _VALUE_COLUMNS = ["value", "tests", "detections"]
+# Series columns can hold missing values, e.g. setting in a table of rates and positivity
+_GROUPBY: Any = {"dropna": False, "observed": True}
 
 
 def get_triangle(
@@ -188,3 +192,117 @@ def _by_delay(values: pd.DataFrame, vintages: list[date], max_delay: int) -> pd.
     reported = out["value"].notna().groupby([out[c] for c in weeks], dropna=False)
     out = out[reported.transform("any").astype(bool)]
     return out[[*values.columns, DELAY]].astype({DELAY: "int64"})
+
+
+def summarize_delays(
+    triangle: pd.DataFrame, horizon: int = 8, column: str = "value"
+) -> pd.DataFrame:
+    """How often values are reported at each delay, and how close they are to their final value.
+
+    The final value of a week is the one in the first release ``horizon`` or more weeks
+    after it ended. Completeness is the value at a delay divided by the final value; it
+    is above 1 if the value was later revised down. Weeks without a release that late in
+    the table are left out.
+
+    Args:
+        triangle: A result of ``get_triangle``, which can be filtered first.
+        horizon: Delay, in weeks, from which a value counts as final. Must not exceed
+            the ``max_delay`` of the table; a few weeks less leave room for skipped
+            releases.
+        column: "value", or for positivity also "tests" or "detections".
+
+    Returns:
+        DataFrame with one row per series (a country and age group, plus setting and
+        pathogen for positivity) and delay from 0 to horizon:
+
+        - the columns that identify the series, and delay;
+        - n_weeks: weeks with a release at this delay;
+        - reported: share of n_weeks with a value;
+        - n_values: weeks with a completeness, i.e. with a value and a final value
+          other than 0;
+        - median, q10 and q90: median, 10th and 90th percentile of completeness.
+
+        Weeks that never got a value are not in the table, so reported measures how late
+        values are, not how often they are missing for good.
+
+    Raises:
+        InvalidParameterError: ``triangle`` lacks a needed column, or an invalid horizon
+            or column.
+    """
+    df = _with_completeness(triangle, horizon, column)
+    series = _series_columns(df)
+    has_mature = df.groupby(series, **_GROUPBY)["mature"].any()
+    if not has_mature.all():
+        left_out = has_mature.index[~has_mature].to_frame(index=False)
+        names = [", ".join(row.dropna().astype(str)) for _, row in left_out.iterrows()]
+        warnings.warn(
+            f"No week has a release {horizon} or more weeks after it ended, so there is no "
+            f"summary for: {'; '.join(names)}. Use a larger max_delay in get_triangle or a "
+            "smaller horizon.",
+            stacklevel=2,
+        )
+
+    df = df[df["mature"] & (df[DELAY] <= horizon)]
+    df = df.assign(reported=df[column].notna().astype(float))
+    # Every delay has a row, also those without a release: these rows count as no week
+    every_delay = has_mature.index[has_mature].to_frame(index=False)
+    every_delay = every_delay.merge(pd.DataFrame({DELAY: range(horizon + 1)}), how="cross")
+    df = pd.concat([df[[*series, DELAY, "reported", "completeness"]], every_delay])
+
+    groups = df.groupby([*series, DELAY], **_GROUPBY)
+    reported, completeness = groups["reported"], groups["completeness"]
+    out = pd.DataFrame(
+        {
+            "n_weeks": reported.count(),
+            "reported": reported.mean(),
+            "n_values": completeness.count(),
+            "median": completeness.median(),
+            "q10": completeness.quantile(0.1),
+            "q90": completeness.quantile(0.9),
+        }
+    ).reset_index()
+    return out.sort_values([*series, DELAY], key=_age_order, ignore_index=True)
+
+
+def _with_completeness(triangle: pd.DataFrame, horizon: int, column: str) -> pd.DataFrame:
+    """A copy of triangle, checked, with a new index and three more columns.
+
+    - mature: the table has a release for this week at a delay of horizon or more.
+    - reference: the value in the first such release or, for weeks that aren't mature,
+      the latest reported value.
+    - completeness: value divided by reference; empty if reference is 0 or missing.
+    """
+    if isinstance(horizon, bool) or not isinstance(horizon, int) or horizon < 0:
+        raise InvalidParameterError(f"horizon must be a whole number >= 0, got {horizon!r}")
+    if column not in _VALUE_COLUMNS:
+        raise InvalidParameterError(f"column must be one of {_VALUE_COLUMNS}, got {column!r}")
+    missing = [c for c in ["country", "date", DELAY, column] if c not in triangle.columns]
+    if missing:
+        raise InvalidParameterError(
+            f"The table has no column {', '.join(missing)}; pass a result of get_triangle"
+        )
+
+    out = triangle.reset_index(drop=True)
+    week = [out[c] for c in [*_series_columns(out), "date"]]
+    delay, value = out[DELAY], out[column]
+    final = delay.where(delay >= horizon).groupby(week, **_GROUPBY).transform("min")
+    latest = delay.where(value.notna()).groupby(week, **_GROUPBY).transform("max")
+    chosen = value.where(delay == final.fillna(latest))
+    out["mature"] = final.notna()
+    out["reference"] = chosen.groupby(week, **_GROUPBY).transform("first")
+    out["completeness"] = value / out["reference"].where(out["reference"] != 0)
+    return out
+
+
+def _series_columns(df: pd.DataFrame) -> list[str]:
+    """The columns of df that identify a series, with country_code after country."""
+    columns = [*SERIES_COLUMNS]
+    columns.insert(columns.index("country") + 1, "country_code")
+    return [c for c in columns if c in df.columns]
+
+
+def _age_order(column: pd.Series) -> pd.Series:
+    """Sort key: age groups in display order, other columns as they are."""
+    if column.name != "age":
+        return column
+    return column.map({age: i for i, age in enumerate(AGE_GROUPS)})
