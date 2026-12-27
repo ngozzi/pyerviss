@@ -480,11 +480,15 @@ def _load_positivity(settings: list[str], as_of: DateLike | None = None) -> pd.D
     and vintage if as_of is given.
     """
     frames = [_pathogen_positivity(_load_file(POSITIVITY_FILES[s], as_of), s) for s in settings]
-    return pd.concat(frames, ignore_index=True)
+    df = pd.concat(frames, ignore_index=True)
+    return df[df["positivity"].notna()].reset_index(drop=True)
 
 
 def _pathogen_positivity(df: pd.DataFrame, setting: str) -> pd.DataFrame:
-    """Pathogen-level positivity from the rows of a setting's data file (one or more vintages)."""
+    """Pathogen-level positivity from the rows of a setting's data file (one or more vintages).
+
+    Positivity is empty where ECDC published only tests or detections.
+    """
     # Pathogen-level rows only: type and subtype rows have detections but no tests
     df = df[(df["pathogentype"] == df["pathogen"]) & (df["age"] == "total")]
     index = ["countryname", "yearweek", "pathogen"]
@@ -498,8 +502,7 @@ def _pathogen_positivity(df: pd.DataFrame, setting: str) -> pd.DataFrame:
         values="value",
         aggfunc="first",
     )
-    wide = wide.reindex(columns=["positivity", "tests", "detections"])
-    wide = wide[wide["positivity"].notna()].reset_index()
+    wide = wide.reindex(columns=["positivity", "tests", "detections"]).reset_index()
     if VINTAGE in wide.columns:
         wide[VINTAGE] = wide[VINTAGE].mask(wide[VINTAGE] == pd.Timestamp.min)
     wide.insert(0, "setting", setting)

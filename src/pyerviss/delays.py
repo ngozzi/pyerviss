@@ -84,10 +84,12 @@ def get_triangle(
         week and delay, sorted by series, week and delay, where a series is a country and
         age group, plus setting and pathogen for positivity:
 
-        - If a release has no value for a week, value is empty.
+        - If a release has no value for a week, value is empty. For positivity, tests and
+          detections can still be there: ECDC sometimes publishes them without a positivity.
         - If ECDC published no release at a delay, there is no row.
         - A week with no value at any delay up to max_delay has no rows: it can't be told
-          apart from a country not running surveillance that week.
+          apart from a country not running surveillance that week. This includes weeks
+          with tests but no positivity at any of these delays.
 
     Raises:
         InvalidParameterError: Neither season nor start given, an argument that doesn't
@@ -128,10 +130,10 @@ def get_triangle(
         vintages = _useful_releases(published[file_name], week_ranges, max_delay)
         if not vintages:
             continue
-        releases = []
-        for vintage in vintages:
-            df = _filter_weeks(store.load_release(file_name, vintage), week_ranges)
-            releases.append(df if names is None else df[df["countryname"].isin(names)])
+        releases = [
+            _filter_weeks(store.load_release(file_name, v, countries=names), week_ranges)
+            for v in vintages
+        ]
         values = output(pd.concat(releases, ignore_index=True))
         tables.append(_by_delay(values, vintages, max_delay))
     if not tables:

@@ -72,9 +72,9 @@ def releases_read(monkeypatch):
     read: list[date] = []
     load_release = store.load_release
 
-    def record(file_name: str, vintage: date) -> pd.DataFrame:
+    def record(file_name: str, vintage: date, **kwargs) -> pd.DataFrame:
         read.append(vintage)
-        return load_release(file_name, vintage)
+        return load_release(file_name, vintage, **kwargs)
 
     monkeypatch.setattr(store, "load_release", record)
     return read
@@ -156,11 +156,11 @@ def test_withdrawn_value_is_unreported(publish):
 
 
 def test_age_groups_are_filtered_and_in_order(publish):
-    ages = ["total", "65+", "5-14", "0-4"]
+    ages = ["total", "65+", "15-64", "5-14", "0-4"]
     publish(
         {"2024-10-11_ILIARIRates.csv": rates(*[("Italy", "2024-W40", ILI, a, 1) for a in ages])}
     )
-    assert triangle()["age"].tolist() == ["0-4", "5-14", "65+", "total"]
+    assert triangle()["age"].tolist() == ["0-4", "5-14", "15-64", "65+", "total"]
     assert triangle(age_groups=["total", "0-4"])["age"].tolist() == ["0-4", "total"]
 
 
@@ -203,6 +203,16 @@ def test_delay_across_new_year(publish):
     assert cells(tri, "Italy") == [("2024-W52", 0, 10), ("2024-W52", 1, 20)]
 
 
+def test_delay_counts_seven_day_weeks(publish):
+    publish({"2024-11-22_ILIARIRates.csv": rates(("Italy", "2024-W40", ILI, "total", 80))})
+    assert cells(triangle(), "Italy") == [("2024-W40", 6, 80)]
+
+
+def test_release_on_the_sunday_ending_the_week_is_delay_0(publish):
+    publish({"2024-10-06_ILIARIRates.csv": rates(("Italy", "2024-W40", ILI, "total", 80))})
+    assert cells(triangle(), "Italy") == [("2024-W40", 0, 80)]
+
+
 # --- positivity -------------------------------------------------------------
 
 
@@ -230,6 +240,40 @@ def test_positivity_settings_have_their_own_releases(publish):
     assert pv.get_triangle("positivity", start="2024-W40", pathogen="rsv").empty
     primary = pv.get_triangle("positivity", start="2024-W40", setting="primary care")
     assert set(primary["setting"]) == {"primary care"}
+
+
+def test_tests_published_without_a_positivity_are_kept(publish):
+    first = virology(
+        ("Italy", "2024-W40", "tests", 42),
+        ("Italy", "2024-W40", "detections", 3),
+        ("Spain", "2024-W40", "tests", 0),
+        ("France", "2024-W40", "tests", 7),
+    )
+    second = virology(
+        ("Italy", "2024-W40", "tests", 50),
+        ("Italy", "2024-W40", "detections", 5),
+        ("Italy", "2024-W40", "positivity", 10),
+        ("Spain", "2024-W40", "tests", 20),
+        ("Spain", "2024-W40", "detections", 1),
+        ("Spain", "2024-W40", "positivity", 5),
+        ("France", "2024-W40", "tests", 7),
+    )
+    publish({f"2024-10-11_{PRIMARY_CARE}": first, f"2024-10-18_{PRIMARY_CARE}": second})
+    tri = pv.get_triangle("positivity", start="2024-W40")
+    columns = ["country", "delay", "value", "tests", "detections"]
+    # France has no positivity at any delay
+    assert [
+        tuple(None if pd.isna(v) else v for v in row)
+        for row in tri[columns].itertuples(index=False)
+    ] == [
+        ("Italy", 0, None, 42, 3),
+        ("Italy", 1, 10, 50, 5),
+        ("Spain", 0, None, 0, None),
+        ("Spain", 1, 5, 20, 1),
+    ]
+    # get_positivity still has rows with a positivity only
+    published = pv.get_positivity(setting="primary care", start="2024-W40", as_of="2024-10-18")
+    assert published["country"].tolist() == ["Italy", "Spain"]
 
 
 def test_positivity_country_is_checked_for_the_requested_pathogens(releases_read, monkeypatch):

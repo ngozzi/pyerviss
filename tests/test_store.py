@@ -176,6 +176,22 @@ def test_load_release(repo):
         assert (out["vintage"] == pd.Timestamp(vintage)).all()
 
 
+def test_load_release_for_some_countries(repo):
+    name = store.year_file(ILI, 2024)
+    vintage = date(2024, 11, 8)
+    austria = store.load_release(ILI, vintage, countries=["Austria"])
+    pd.testing.assert_frame_equal(austria, store.load_release(ILI, vintage))
+    none = store.load_release(ILI, vintage, countries=["Italy"])
+    assert none.empty
+    pd.testing.assert_series_equal(none.dtypes, austria.dtypes)
+
+    # An outdated log is noticed even if the countries asked for have no rows in it
+    path = repo.folder / name
+    path.write_text("".join(path.read_text().splitlines(keepends=True)[:-1]))
+    with pytest.raises(DataFetchError, match="doesn't match the list of releases"):
+        store.load_release(ILI, vintage, countries=["Italy"])
+
+
 def test_load_release_returns_independent_copies(repo):
     first = store.load_release(ILI, date(2024, 11, 8))
     first["value"] = -1.0
