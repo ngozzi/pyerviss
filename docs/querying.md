@@ -20,7 +20,8 @@ With no filters, a function returns everything available for its indicator.
 {func}`~pyerviss.get_data` does the same with the indicator as its first argument
 (`"ili"`, `"ari"` or `"sari"`), which is convenient in loops.
 
-For influenza, RSV and SARS-CoV-2 test positivity, see {doc}`positivity`.
+For influenza, RSV and SARS-CoV-2 test positivity, see {doc}`positivity`. All query functions
+also take `as_of`, which returns the data as published on a past date: see {doc}`vintages`.
 
 ## Output format
 
@@ -109,8 +110,9 @@ DataNotFoundError: Italy has no SARI data; use pyerviss.list_countries('sari') t
 
 ```python
 pv.list_countries("sari")
-# ['Austria', 'Belgium', 'Croatia', 'Cyprus', 'Estonia', 'Germany', 'Greece', 'Iceland',
-#  'Ireland', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Romania', 'Slovakia', 'Spain']
+# ['Austria', 'Belgium', 'Bulgaria', 'Croatia', 'Cyprus', 'Denmark', 'Estonia', 'Germany',
+#  'Greece', 'Iceland', 'Ireland', 'Latvia', 'Lithuania', 'Luxembourg', 'Malta', 'Norway',
+#  'Romania', 'Slovakia', 'Spain']
 ```
 
 ## Weeks and dates

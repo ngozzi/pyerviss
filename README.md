@@ -18,9 +18,13 @@ with history back to 2014 (ILI, ARI, primary care positivity) and 2020 (SARI).
 > ECDC later removes are kept), so it can differ from the official figures. For official
 > data, see [erviss.org](https://erviss.org).
 
-Documentation: **https://pyerviss.readthedocs.io** · Try it without installing: [quickstart
-notebook on Colab](https://colab.research.google.com/github/ngozzi/pyerviss/blob/main/notebooks/quickstart.ipynb) ([`notebooks/quickstart.ipynb`](notebooks/quickstart.ipynb)),
-[reporting delays notebook on Colab](https://colab.research.google.com/github/ngozzi/pyerviss/blob/main/notebooks/reporting_delays.ipynb) ([`notebooks/reporting_delays.ipynb`](notebooks/reporting_delays.ipynb))
+Documentation: **https://pyerviss.readthedocs.io**
+
+Try it on Colab without installing anything:
+
+- [Quickstart](https://colab.research.google.com/github/ngozzi/pyerviss/blob/main/notebooks/quickstart.ipynb): load the data and plot it
+- [Reporting delays](https://colab.research.google.com/github/ngozzi/pyerviss/blob/main/notebooks/reporting_delays.ipynb):
+  how much you can trust the latest numbers
 
 ## Installation
 
@@ -46,6 +50,9 @@ df = pv.get_ari()
 
 # Influenza test positivity in primary care, with test and detection counts
 df = pv.get_positivity(pathogen="influenza", setting="primary care", countries="IT")
+
+# Influenza detections by subtype, with each one's share of the week's detections
+df = pv.get_detections(pathogen="influenza", countries="IT", level="subtype")
 ```
 
 Rate queries return one row per country, week and age group:
@@ -68,6 +75,25 @@ highlighted, with `facet="country"` or `facet="age"` for comparisons:
 
 ```python
 pv.plot_seasons(pv.get_ili(countries="Italy", age_groups="total"))
+```
+
+Past releases: ECDC revises recent weeks for a while after first publishing them. `as_of`
+returns the data as it was on a past date (from November 2023; SARI and hospital data from
+November 2024), for example to backtest a forecast. See
+[Past vintages](https://pyerviss.readthedocs.io/en/latest/vintages.html).
+
+```python
+pv.get_ili(countries="Italy", age_groups="total", as_of="2024-12-06")
+```
+
+Reporting delays: how late and how incomplete each country's first numbers are, as a table
+and as charts. See [Reporting delays](https://pyerviss.readthedocs.io/en/latest/delays.html).
+
+```python
+triangle = pv.get_triangle("sari", countries="Austria", season="2025/26", age_groups="total")
+pv.summarize_delays(triangle)  # per delay: share of weeks reported, completeness
+pv.plot_delays(triangle)
+pv.plot_triangle(triangle)
 ```
 
 Finding out what is available:
@@ -95,6 +121,8 @@ in its git history (ILI and ARI by age group from 2014-W40, primary care virolog
 group from the
 [RespiCast](https://github.com/european-modelling-hubs/RespiCast-SyndromicIndicators)
 ERVISS snapshots of 2024-10-11.
+`data/vintages/` records what changed in each of ECDC's releases, for `as_of` and the
+reporting delays.
 
 ### Units
 

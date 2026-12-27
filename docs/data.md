@@ -79,7 +79,7 @@ zeros. Zeros elsewhere were kept as published.
 ## Past releases
 
 The mirror also has a record of each release of ECDC's four files, used by `as_of`
-({doc}`vintages`). It is in
+({doc}`vintages`) and for the reporting delays ({doc}`delays`). It is in
 [`data/vintages/`](https://github.com/ngozzi/pyerviss/tree/main/data/vintages): a folder
 for each file, with one CSV per year of release, and `releases.csv`, the list of releases.
 The daily job adds new releases.

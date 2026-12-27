@@ -9,7 +9,7 @@ After that:
 - without a connection, the cached copy is used with a warning.
 
 The same applies to ECDC's past releases, which are only downloaded when you use `as_of`
-({doc}`vintages`).
+({doc}`vintages`) or {func}`~pyerviss.get_triangle` ({doc}`delays`).
 
 ## Where the cache is
 
@@ -32,8 +32,8 @@ pv.update_data()  # check for new data now, regardless of the hourly interval
 pv.clear_cache()  # delete the cache; the next query downloads everything again
 ```
 
-`update_data` checks the current data and, if you have used `as_of`, the list and the files
-of past releases you have already downloaded.
+`update_data` checks the current data and, if you have used past releases, their list and the
+files you have already downloaded.
 
 pyerviss 0.3 kept ECDC's snapshots in the cache, up to about 6 MB each. They are no longer
 used; `clear_cache` frees the space.
