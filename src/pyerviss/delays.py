@@ -42,6 +42,8 @@ DELAY = "delay"
 _VALUE_COLUMNS = ["value", "tests", "detections"]
 # Series columns can hold missing values, e.g. setting in a table of rates and positivity
 _GROUPBY: Any = {"dropna": False, "observed": True}
+# Series without a summary that the warning names, before "and N more"
+_MAX_NAMED = 5
 
 
 def get_triangle(
@@ -99,8 +101,7 @@ def get_triangle(
     """
     if season is None and start is None:
         raise InvalidParameterError("Give a season or start: all releases would be read otherwise")
-    if isinstance(max_delay, bool) or not isinstance(max_delay, int) or max_delay < 0:
-        raise InvalidParameterError(f"max_delay must be a whole number >= 0, got {max_delay!r}")
+    _check_weeks("max_delay", max_delay)
     week_ranges = _week_ranges(start, end, season)
 
     # Countries are looked up in current data, so a wrong one fails before releases are read
@@ -144,12 +145,16 @@ def get_triangle(
         )
 
     out = pd.concat(tables, ignore_index=True)
-    age_order = {age: i for i, age in enumerate(AGE_GROUPS)}
     return out.sort_values(
         [*(c for c in SERIES_COLUMNS if c in out.columns), "date", VINTAGE],
-        key=lambda column: column.map(age_order) if column.name == "age" else column,
+        key=_age_order,
         ignore_index=True,
     )
+
+
+def _check_weeks(name: str, value: int) -> None:
+    if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+        raise InvalidParameterError(f"{name} must be a whole number >= 0, got {value!r}")
 
 
 def _rates(ind: Indicator, ages: list[str] | None, df: pd.DataFrame) -> pd.DataFrame:
@@ -228,26 +233,30 @@ def summarize_delays(
         values are, not how often they are missing for good.
 
     Raises:
-        InvalidParameterError: ``triangle`` lacks a needed column, or an invalid horizon
+        InvalidParameterError: ``triangle`` isn't a DataFrame, lacks a needed column or
+            has several rows for the same series, week and delay, or an invalid horizon
             or column.
     """
     df = _with_completeness(triangle, horizon, column)
     series = _series_columns(df)
-    has_mature = df.groupby(series, **_GROUPBY)["mature"].any()
-    if not has_mature.all():
-        left_out = has_mature.index[~has_mature].to_frame(index=False)
-        names = [", ".join(row.dropna().astype(str)) for _, row in left_out.iterrows()]
+    has_mature = df.groupby(series, **_GROUPBY)["mature"].any().reset_index()
+    left_out = has_mature.loc[~has_mature["mature"], series].sort_values(series, key=_age_order)
+    if not left_out.empty:
+        first = left_out.head(_MAX_NAMED)
+        names = "; ".join(", ".join(row.dropna().astype(str)) for _, row in first.iterrows())
+        if len(left_out) > _MAX_NAMED:
+            names += f" and {len(left_out) - _MAX_NAMED} more"
         warnings.warn(
             f"No week has a release {horizon} or more weeks after it ended, so there is no "
-            f"summary for: {'; '.join(names)}. Use a larger max_delay in get_triangle or a "
-            "smaller horizon.",
+            f"summary for: {names}. Use a larger max_delay in get_triangle or a smaller "
+            "horizon, or wait for later releases.",
             stacklevel=2,
         )
 
     df = df[df["mature"] & (df[DELAY] <= horizon)]
     df = df.assign(reported=df[column].notna().astype(float))
     # Every delay has a row, also those without a release: these rows count as no week
-    every_delay = has_mature.index[has_mature].to_frame(index=False)
+    every_delay = has_mature.loc[has_mature["mature"], series]
     every_delay = every_delay.merge(pd.DataFrame({DELAY: range(horizon + 1)}), how="cross")
     df = pd.concat([df[[*series, DELAY, "reported", "completeness"]], every_delay])
 
@@ -274,8 +283,9 @@ def _with_completeness(triangle: pd.DataFrame, horizon: int, column: str) -> pd.
       the latest reported value.
     - completeness: value divided by reference; empty if reference is 0 or missing.
     """
-    if isinstance(horizon, bool) or not isinstance(horizon, int) or horizon < 0:
-        raise InvalidParameterError(f"horizon must be a whole number >= 0, got {horizon!r}")
+    if not isinstance(triangle, pd.DataFrame):
+        raise InvalidParameterError("Expected a DataFrame from get_triangle")
+    _check_weeks("horizon", horizon)
     if column not in _VALUE_COLUMNS:
         raise InvalidParameterError(f"column must be one of {_VALUE_COLUMNS}, got {column!r}")
     missing = [c for c in ["country", "date", DELAY, column] if c not in triangle.columns]
@@ -285,7 +295,13 @@ def _with_completeness(triangle: pd.DataFrame, horizon: int, column: str) -> pd.
         )
 
     out = triangle.reset_index(drop=True)
-    week = [out[c] for c in [*_series_columns(out), "date"]]
+    week_columns = [*_series_columns(out), "date"]
+    if out.duplicated([*week_columns, DELAY]).any():
+        raise InvalidParameterError(
+            "The table has several rows for the same series, week and delay: a column such as "
+            "age, setting or pathogen was removed, or overlapping tables were combined"
+        )
+    week = [out[c] for c in week_columns]
     delay, value = out[DELAY], out[column]
     final = delay.where(delay >= horizon).groupby(week, **_GROUPBY).transform("min")
     latest = delay.where(value.notna()).groupby(week, **_GROUPBY).transform("max")

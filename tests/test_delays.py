@@ -369,6 +369,33 @@ def test_series_without_mature_week_is_named():
     assert set(out["country"]) == {"Italy"}
 
 
+def test_warning_names_the_first_series_and_counts_the_rest():
+    tri = triangle(countries="Italy")
+    ages = ["total", "65+", "15-64", "5-14", "0-4"]
+    tables = [tri.assign(age=a, country=c) for c in ["Italy", "Spain"] for a in ages]
+    with pytest.warns(UserWarning, match="wait for later releases") as caught:
+        pv.summarize_delays(pd.concat(tables), horizon=8)
+    message = str(caught[0].message)
+    names = [message.index(f"Italy, IT, {age}") for age in reversed(ages)]
+    assert names == sorted(names)
+    assert "and 5 more" in message and "Spain" not in message
+
+
+def test_final_value_is_from_the_first_release_at_the_horizon():
+    # W40 is 90 at delay 1 and 100 at delay 3
+    out = pv.summarize_delays(triangle(countries="Italy", end="2024-W40"), horizon=1)
+    assert out["median"].tolist() == pytest.approx([80 / 90, 1])
+
+
+def test_value_revised_to_zero():
+    tri = triangle(countries="Italy", end="2024-W40")
+    tri.loc[tri["delay"] == 3, "value"] = 0
+    out = pv.summarize_delays(tri, horizon=3)
+    assert out["n_weeks"].tolist() == [1, 1, 0, 1]
+    assert out["n_values"].tolist() == [0, 0, 0, 0]
+    assert out[["median", "q10", "q90"]].isna().all().all()
+
+
 def test_zero_final_value():
     tri = triangle(countries="Italy").assign(value=0.0)
     out = pv.summarize_delays(tri, horizon=2)
@@ -445,6 +472,13 @@ def test_latest_reported_value_is_the_reference_of_an_immature_week():
     ("change", "kwargs", "match"),
     [
         (lambda tri: tri.drop(columns="delay"), {}, "delay"),
+        (lambda tri: tri.to_dict("list"), {}, "DataFrame"),
+        (lambda tri: pd.concat([tri, tri]), {}, "overlap"),
+        (
+            lambda tri: pd.concat([tri, tri.assign(age="0-4")]).drop(columns="age"),
+            {},
+            "such as age",
+        ),
         (lambda tri: tri, {"column": "tests"}, "tests"),
         (lambda tri: tri, {"column": "country"}, "column"),
         (lambda tri: tri, {"horizon": -1}, "horizon"),
