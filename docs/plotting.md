@@ -39,7 +39,7 @@ pv.plot_seasons(df)
 - Weeks without data are gaps, never interpolated lines.
 
 The data must be **one series**: one indicator, country and age group (for positivity,
-also one pathogen and setting). Anything else raises an error saying what to filter:
+also one pathogen and setting), with one row per week. Anything else raises an error saying what to filter:
 
 ```text
 InvalidParameterError: df has 5 values of age (0-4, 15-64, 5-14, 65+, total); plot_seasons

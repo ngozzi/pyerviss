@@ -21,7 +21,7 @@ from the official figures. For official data, see [erviss.org](https://erviss.or
 pip install pyerviss
 ```
 
-Requires Python 3.10 or later.
+Requires Python 3.10 or later. For the plots, run `pip install "pyerviss[plot]"` instead.
 
 ## Quickstart
 

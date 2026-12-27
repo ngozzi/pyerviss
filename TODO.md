@@ -9,7 +9,7 @@ This file tracks what is done and what is next.
 
 ## Status
 
-**v0.3.1 on [PyPI](https://pypi.org/project/pyerviss/)** (`pip install pyerviss`); changes
+**v0.4.0 on [PyPI](https://pypi.org/project/pyerviss/)** (`pip install pyerviss`); changes
 per release in `CHANGELOG.md`.
 
 | Area | State |
@@ -17,7 +17,7 @@ per release in `CHANGELOG.md`.
 | Data mirror | `data/ILIARIRates.csv`, `data/SARIRates.csv`, `data/sentinelTestsDetectionsPositivity.csv`, `data/SARITestsDetectionsPositivity.csv`, `data/metadata.json`; ECDC's past releases in `data/vintages/` |
 | Coverage | ILI/ARI from 2014-W40 (some countries total age only before 2022-W25), SARI and hospital positivity from 2020-W40, primary care positivity from 2014-W25; past releases from 2023-11-24 (SARI and hospital from 2024-11-08) |
 | Daily sync | `.github/workflows/sync-ecdc-data.yml` + `scripts/sync_ecdc.py` and `scripts/import_vintages.py`, 18:17 UTC |
-| Library | `get_ili/get_ari/get_sari/get_data`, `get_positivity`, `coverage`, `list_countries`, `list_seasons`, `latest_week`, cache with hourly ETag checks |
+| Library | `get_ili/get_ari/get_sari/get_data`, `get_positivity`, `get_detections`, `as_of` and `list_vintages`, `get_triangle` and `summarize_delays`, `coverage`, `list_countries`, `list_seasons`, `latest_week`, plots, cache with hourly ETag checks |
 | CI | `.github/workflows/ci.yml`: ruff, mypy, pytest on Python 3.10–3.12, strict docs build |
 | Docs | https://pyerviss.readthedocs.io (Sphinx, `docs/`), rebuilt on every push to `main` |
 | Releases | `.github/workflows/publish.yml`: a GitHub release `vX.Y.Z` publishes to PyPI (trusted publishing) |
