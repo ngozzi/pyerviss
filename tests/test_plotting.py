@@ -242,6 +242,13 @@ def test_rejects_several_series_and_bad_input(df, message):
         pv.plot_seasons(df)
 
 
+@pytest.mark.parametrize("facet", [None, "country"])
+def test_rejects_repeated_weeks(facet):
+    df = pd.concat([rates(), rates()])
+    with pytest.raises(InvalidParameterError, match="several rows for the same week"):
+        pv.plot_seasons(df, facet=facet)
+
+
 # --- facets -----------------------------------------------------------------
 
 
@@ -292,6 +299,17 @@ def test_facet_sharey():
     assert first.get_ylim() == second.get_ylim()
     with pytest.raises(InvalidParameterError, match="same unit"):
         pv.plot_seasons(rates(countries=("Italy", "Malta")), facet="country", sharey=True)
+
+
+def test_sharey_fits_the_highest_panel():
+    df = rates(countries=("Italy", "Spain"))
+    df.loc[df["country"] == "Spain", "value"] *= 10
+    fig = pv.plot_seasons(df, facet="country", sharey=True)
+    highest = df["value"].max()
+    for ax in fig.axes:
+        bottom, top = ax.get_ylim()
+        assert bottom == 0
+        assert highest < top < 1.2 * highest
 
 
 def test_facet_still_requires_single_series_per_panel():
