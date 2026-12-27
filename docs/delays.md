@@ -108,16 +108,59 @@ Each row is a week and each column a delay. The number is the value in percent o
 final value: blue is below it, orange above. Numbers are written for up to 30 weeks, without
 `facet`.
 
-- **Hatched**: there was a release, but without a value for this week.
-- **Light grey**: not in the table, for one of three reasons:
-  - ECDC published no release at this delay. The diagonal stripes are the two weeks without a
-    release around New Year;
-  - the release was left out by `max_delay` or by a filter, like the releases after 20 March
-    here (bottom right);
-  - the country never reported the week. The whole row is then grey.
+There are three ways to read it:
+
+- **Along a row**: how one week fills in. 2026-W02 goes from 50% to 78% to 90%.
+- **Down a column**: how complete values usually are at that delay. Here, most first values are
+  about half of the final ones, or missing.
+- **Along a diagonal**, from bottom left to top right: one release. The newest week is the least
+  complete, so at the end of a curve rates seem to fall even when they don't, or not that fast.
+
+Cells without a number or with a mark:
+
+- **Hatched, "not reported"**: ECDC published a release, but without a value for this week.
+- **Light grey, "not in the table"**: there is no release to look at, or the week was never
+  reported. See [below](#not-reported-or-not-in-the-table).
 - **Dark grey, "n/a"** (none here): the final value is 0 or missing, so there is no percentage.
 - **Weeks marked `*`**: provisional. They have no final value yet, so they are shown in percent of
   their latest value. Their last value is always at 100, which doesn't mean that it is complete.
+
+### Not reported, or not in the table?
+
+The difference is whether ECDC published a release at that moment:
+
+| | Not reported (hatched) | Not in the table (light grey) |
+|---|---|---|
+| Did ECDC publish a release? | Yes | Usually no |
+| What it means | The country's value for the week was missing from it | There was nothing to look at |
+| In the result of `get_triangle` | A row with an empty `value` | No row |
+| In `reported` | Counts as not reported yet | Not counted |
+
+For example, for 2025-W51 in Austria the first two cells are grey, because ECDC published nothing
+on 26 December and 2 January. The third is hatched: ECDC published on 9 January, but without a
+value for Austria. The value came on 16 January.
+
+A cell is also light grey if:
+
+- the release was left out by `max_delay` or by a filter, or doesn't exist yet. This is the empty
+  corner at the bottom right: here, the releases after 20 March;
+- the country never reported the week, at any delay up to `max_delay`. The whole row is then grey.
+  This is the only case where grey says something about the country.
+
+### Why a skipped release is a diagonal stripe
+
+A skipped release is one date, but on that date each week had a different age. The figure shows
+the same weeks twice, with one column per release date and with one column per delay:
+
+![A skipped release is a straight column by date and a diagonal by delay](_static/plotting/skipped_releases.png)
+
+On 26 December, 2025-W48 had ended almost four weeks before, so the gap is at delay 3. 2025-W49 was
+one week younger, so its gap is at delay 2, and so on down to 2025-W51 at delay 0. The release of 9
+January (outlined) moves in the same way.
+
+So a diagonal grey stripe means that ECDC skipped a release, which affects all countries.
+
+## One panel or several
 
 Both plots need one series, or `facet="country"` or `facet="age"` for one panel each. For
 positivity, choose one pathogen and one setting; `column="tests"` or `column="detections"` shows
