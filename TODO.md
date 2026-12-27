@@ -63,6 +63,8 @@ per release in `CHANGELOG.md`.
 - [ ] ILI+ (ILI × positivity) as a data function; would plot with `plot_seasons` as is
 - [x] Past releases: `as_of=` on the query functions and `list_vintages`, from the record
       of ECDC's releases in `data/vintages/`
+- [x] Reporting delays: `get_triangle`, `summarize_delays`, `plot_triangle` and
+      `plot_delays`, from the same record of releases
 - [ ] Optional backup: archive ECDC's raw snapshots (the four mirrored files, ~1.1 GB)
       outside the main repo, e.g. GitHub release or Zenodo. Only needed to rebuild
       `data/vintages/` if ECDC removes them
@@ -98,6 +100,10 @@ Recorded here so they aren't re-litigated.
   Full copies would take ~1.1 GB; the changes take about 4 MB to download. `as_of` keeps
   ECDC's gaps, and imported history is never added to the record. Design:
   `docs/superpowers/specs/2026-12-25-vintage-store-design.md`.
+- **Final values:** in the delay functions, a value counts as final 8 weeks after the week
+  ended, for all data. By then 90% or more of values are within 5% of their value at 16 weeks
+  or later, for every indicator checked, and one default is simpler than one per indicator.
+  Numbers: `docs/delays.md`.
 - **Refused releases:** the daily job fails if a release loses more than 10% of its rows,
   changes scale, or repeats rows in a way that can't be resolved. That file then gets no new
   releases until someone decides; the others continue. Compare ECDC's file with the

@@ -282,11 +282,15 @@ def test_public_exports():
         "get_ili",
         "get_positivity",
         "get_sari",
+        "get_triangle",
         "latest_week",
         "list_countries",
         "list_seasons",
         "list_vintages",
+        "plot_delays",
         "plot_seasons",
+        "plot_triangle",
+        "summarize_delays",
         "update_data",
     }
 

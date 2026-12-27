@@ -31,12 +31,23 @@ date; see {doc}`vintages`.
 .. autofunction:: pyerviss.list_vintages
 ```
 
+## Reporting delays
+
+How values fill in and change after they are first published; see {doc}`delays`.
+
+```{eval-rst}
+.. autofunction:: pyerviss.get_triangle
+.. autofunction:: pyerviss.summarize_delays
+```
+
 ## Plotting
 
 Requires matplotlib: `pip install "pyerviss[plot]"`.
 
 ```{eval-rst}
 .. autofunction:: pyerviss.plot_seasons
+.. autofunction:: pyerviss.plot_triangle
+.. autofunction:: pyerviss.plot_delays
 ```
 
 ## Derived columns

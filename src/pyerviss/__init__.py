@@ -20,7 +20,8 @@ from .api import (
     list_vintages,
     update_data,
 )
-from .plotting import plot_seasons
+from .delays import get_triangle, summarize_delays
+from .plotting import plot_delays, plot_seasons, plot_triangle
 from .transforms import add_positivity_ci, add_season_week
 
 # The version is defined once, in pyproject.toml, and read from the installed package
@@ -41,10 +42,14 @@ __all__ = [
     "get_ili",
     "get_positivity",
     "get_sari",
+    "get_triangle",
     "latest_week",
     "list_countries",
     "list_seasons",
     "list_vintages",
+    "plot_delays",
     "plot_seasons",
+    "plot_triangle",
+    "summarize_delays",
     "update_data",
 ]

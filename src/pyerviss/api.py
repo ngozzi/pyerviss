@@ -479,29 +479,34 @@ def _load_positivity(settings: list[str], as_of: DateLike | None = None) -> pd.D
     Columns: setting, pathogen, countryname, yearweek, positivity, tests, detections,
     and vintage if as_of is given.
     """
-    frames = []
-    for setting in settings:
-        df = _load_file(POSITIVITY_FILES[setting], as_of)
-        # Pathogen-level rows only: type and subtype rows have detections but no tests
-        df = df[(df["pathogentype"] == df["pathogen"]) & (df["age"] == "total")]
-        index = ["countryname", "yearweek", "pathogen"]
-        if VINTAGE in df.columns:
-            # Constant within a week's cells; NaT must not drop rows from the pivot
-            df = df.assign(vintage=df[VINTAGE].fillna(pd.Timestamp.min))
-            index.append(VINTAGE)
-        wide = df.pivot_table(
-            index=index,
-            columns="indicator",
-            values="value",
-            aggfunc="first",
-        )
-        wide = wide.reindex(columns=["positivity", "tests", "detections"])
-        wide = wide[wide["positivity"].notna()].reset_index()
-        if VINTAGE in wide.columns:
-            wide[VINTAGE] = wide[VINTAGE].mask(wide[VINTAGE] == pd.Timestamp.min)
-        wide.insert(0, "setting", setting)
-        frames.append(wide)
-    return pd.concat(frames, ignore_index=True)
+    frames = [_pathogen_positivity(_load_file(POSITIVITY_FILES[s], as_of), s) for s in settings]
+    df = pd.concat(frames, ignore_index=True)
+    return df[df["positivity"].notna()].reset_index(drop=True)
+
+
+def _pathogen_positivity(df: pd.DataFrame, setting: str) -> pd.DataFrame:
+    """Pathogen-level positivity from the rows of a setting's data file (one or more vintages).
+
+    Positivity is empty where ECDC published only tests or detections.
+    """
+    # Pathogen-level rows only: type and subtype rows have detections but no tests
+    df = df[(df["pathogentype"] == df["pathogen"]) & (df["age"] == "total")]
+    index = ["countryname", "yearweek", "pathogen"]
+    if VINTAGE in df.columns:
+        # Constant within a week's cells; NaT must not drop rows from the pivot
+        df = df.assign(vintage=df[VINTAGE].fillna(pd.Timestamp.min))
+        index.append(VINTAGE)
+    wide = df.pivot_table(
+        index=index,
+        columns="indicator",
+        values="value",
+        aggfunc="first",
+    )
+    wide = wide.reindex(columns=["positivity", "tests", "detections"]).reset_index()
+    if VINTAGE in wide.columns:
+        wide[VINTAGE] = wide[VINTAGE].mask(wide[VINTAGE] == pd.Timestamp.min)
+    wide.insert(0, "setting", setting)
+    return wide
 
 
 def _load_detections(

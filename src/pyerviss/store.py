@@ -78,8 +78,10 @@ def release_dates(file_name: str) -> list[date]:
     return sorted(date.fromisoformat(v) for v in usable)
 
 
-def load_release(file_name: str, vintage: date) -> pd.DataFrame:
+def load_release(file_name: str, vintage: date, countries: list[str] | None = None) -> pd.DataFrame:
     """Rows of a data file in the release on ``vintage``, one of :func:`release_dates`.
+
+    With ``countries`` (ECDC's names), only their rows, which is faster.
 
     Returns:
         ECDC's columns without survtype, values in pyerviss units, and ``vintage``.
@@ -100,7 +102,10 @@ def load_release(file_name: str, vintage: date) -> pd.DataFrame:
         )
         for year in sorted({v[:4] for v in added})
     ]
-    release = rebuild(pd.concat(years, ignore_index=True), vintage.isoformat())
+    log = pd.concat(years, ignore_index=True)
+    if countries is not None:
+        log = log[log["countryname"].isin(countries)]
+    release = rebuild(log, vintage.isoformat())
     release["vintage"] = pd.Timestamp(vintage).as_unit("ns")
     return release
 

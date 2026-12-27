@@ -8,6 +8,8 @@ seasons in grey for context. Plotting requires matplotlib:
 pip install "pyerviss[plot]"
 ```
 
+The plots of reporting delays are on their own page: {doc}`delays`.
+
 ## Seasons
 
 Pass the result of any query, unchanged:

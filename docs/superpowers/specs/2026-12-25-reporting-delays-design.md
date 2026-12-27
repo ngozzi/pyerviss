@@ -72,8 +72,8 @@ presented a skipped ECDC release as a country's delay.
 - **Completeness**: value ÷ final value; can exceed 1. Undefined if the final value is
   missing or 0.
 
-`horizon` defaults to **8 weeks** *(proposed)*. This is to be checked (see Validation):
-about 20% of SARI values still differed from the latest by more than 1% at delay 5.
+`horizon` defaults to **8 weeks** for all data. Decided on 2026-12-27 after measuring how
+much values still change after that (see Validation).
 
 ## Functions
 
@@ -134,9 +134,11 @@ One row per series and delay (0 to `horizon`), over mature weeks:
 For positivity, `column` can be `"tests"` or `"detections"`. At delay `horizon`,
 completeness is 1 by definition.
 
-Raises `InvalidParameterError` if columns are missing. Series without a mature week are
-left out, with a warning that names them and suggests a larger `max_delay` or a smaller
-`horizon`; if none has one, the result is empty. (Changed while planning: the first
+Raises `InvalidParameterError` if columns are missing, or if rows repeat for a series, week
+and delay (for example after dropping `age`), which would pool series. Series without a
+mature week are left out, with a warning that names the first five, counts the rest, and
+suggests a larger `max_delay`, a smaller `horizon` or waiting for later releases; if none
+has one, the result is empty. (Changed while planning: the first
 version also raised when `horizon` exceeded the largest delay in the table. That is the
 same situation as having no mature week, and is normal early in a season.)
 
@@ -185,9 +187,43 @@ optional, and the existing styling is reused.
   no mature weeks, positivity with one setting published. Repeated rows and unit switches
   are covered by the importer's tests.
 - One `live` test on real releases.
-- Before fixing `horizon=8`, compute on all stored releases the share of values
-  still changing by more than 1% after each delay, per indicator. If 8 is clearly wrong,
-  bring the numbers back before changing it.
+- The 8-week default was checked on real data, below.
+
+### Check of the 8-week horizon (2026-12-27)
+
+Share of values that still differ from their final value, by delay:
+
+| | Delay 8: off by >1% | Delay 8: off by >5% | Delay 12: off by >1% | Delay 12: off by >5% |
+|---|---|---|---|---|
+| ILI | 7.9% | 2.8% | 3.2% | 1.6% |
+| ARI | 6.0% | 1.4% | 4.1% | 1.2% |
+| SARI | 30.0% | 8.0% | 11.5% | 3.8% |
+| Influenza tests, primary care | 6.1% | 3.4% | 3.3% | 2.0% |
+| Influenza tests, hospital | 22.0% | 9.8% | 9.9% | 5.6% |
+
+Method:
+
+- All stored releases, total age, individual countries without EU/EEA: 140 weeks for ILI
+  and ARI, 139 for primary care tests, 90 for SARI and hospital tests.
+- Countries are pooled, unlike in `summarize_delays`.
+- Unreported values and final values of 0 are excluded.
+- The reference is the first release at delay 16 or later that has a value.
+  `summarize_delays` takes the first release at or after the horizon, and treats the final
+  value as missing if that release has none.
+
+Countries differ a lot. Share of values off by more than 1% / more than 5% at delay 8:
+
+| | Examples |
+|---|---|
+| ILI | Norway 53% / 18%, Belgium 32% / 12% |
+| SARI | Estonia 73% / 20%, Austria 50% / 4%, Germany 46% / 1%, Spain 41% / 4%, Greece 7% / 1% |
+| Influenza tests, hospital | Estonia 59% / 20%, Spain 51% / 28% |
+
+For SARI, more than 10% of values are off by more than 1% in 9 of 14 countries.
+
+**Decision (user): keep 8 weeks for all data.** At delay 8, 90% or more of
+values are within 5% of their final value for every indicator, and one default is simpler
+than one per indicator. For stricter use, take `horizon=12` with `max_delay=16`.
 
 ## Documentation
 

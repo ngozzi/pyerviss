@@ -6,8 +6,21 @@ All notable changes to pyerviss are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- Reporting delays: how each week's values fill in and change after ECDC first publishes
+  them. See the Reporting delays page.
+  - `get_triangle`: each week's value in every release up to `max_delay` weeks after it
+    ended, for rates and positivity.
+  - `summarize_delays`: for each country and delay, the share of weeks with a value, and how
+    close values are to their final value (by default, the one 8 weeks after the week ended).
+  - `plot_triangle`: a heatmap of weeks by delay.
+  - `plot_delays`: completeness by delay.
+
 ### Changed
 
+- The `plot` extra needs matplotlib 3.7 or later (before: 3.6). `plot_seasons` with `facet`
+  already needed it.
 - `as_of` and `list_vintages` read ECDC's past releases from pyerviss's own record of them
   (`data/vintages/`) instead of downloading ECDC's snapshots:
   - downloads are much smaller: about 2 MB for all ILI and ARI releases since 2023, instead
