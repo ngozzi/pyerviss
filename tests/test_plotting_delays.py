@@ -202,3 +202,159 @@ def test_facet_text_fits_in_a_narrow_figure():
     title, label = fig._suptitle.get_window_extent(), fig._supxlabel.get_window_extent()
     assert not title.overlaps(fig.legends[0].get_window_extent())
     assert label.x0 >= 0 and label.x1 <= fig.bbox.x1
+
+
+# --- plot_triangle ----------------------------------------------------------
+
+
+def cell_labels(ax):
+    """{(row, delay): text} of the labels in the cells."""
+    return {
+        (round(text.get_position()[1]), round(text.get_position()[0])): text.get_text()
+        for text in ax.texts
+    }
+
+
+def hatched(ax):
+    """(row, delay) of the cells marked as not reported."""
+    return [
+        (round(patch.get_y() + 0.5), round(patch.get_x() + 0.5))
+        for patch in ax.patches
+        if patch.get_hatch() == "///"
+    ]
+
+
+def cell_colors(ax):
+    return ax.images[0].get_array()  # RGBA; alpha 0 is a blank cell
+
+
+def panels(fig):
+    return [ax for ax in fig.axes if ax.images]
+
+
+def test_cell_labels():
+    ax = pv.plot_triangle(make_triangle({("Italy", "2025-W40"): {0: 80, 1: 90, 2: 100}}), horizon=2)
+    assert cell_labels(ax) == {(0, 0): "80", (0, 1): "90", (0, 2): "100"}
+    assert tick_labels(ax.xaxis) == ["0", "1", "2"]
+    assert ax.get_title(loc="left") == "SARI, Italy"
+    assert ax.get_xlabel() == "Weeks after the week ended"
+    assert ax.get_legend() is None  # every cell has a value
+    colorbar = ax.figure.axes[1]
+    assert colorbar.get_ylabel() == "% of final value"
+    assert colorbar.get_ylim() == (50, 150)
+
+
+def test_weeks_from_oldest_and_extra_delays_left_out():
+    values = {("Italy", week): {0: 50, 1: 100, 2: 70} for week in ["2026-W01", "2025-W52"]}
+    ax = pv.plot_triangle(make_triangle(values), horizon=1)
+    assert tick_labels(ax.yaxis) == ["2025-W52", "2026-W01"]
+    assert ax.yaxis_inverted()
+    assert set(cell_labels(ax)) == {(0, 0), (0, 1), (1, 0), (1, 1)}
+
+
+def test_unreported_and_skipped_differ():
+    ax = pv.plot_triangle(make_triangle(TWO_WEEKS), horizon=3)
+    assert hatched(ax) == [(0, 0)]
+    assert set(cell_labels(ax)) == {(0, 1), (0, 3), (1, 0), (1, 1), (1, 3)}
+    np.testing.assert_array_equal(cell_colors(ax)[:, 2, 3], 0)
+    assert legend_texts(ax.get_legend()) == ["not reported", "no ECDC release"]
+
+
+def test_provisional_weeks():
+    values = {
+        ("Italy", "2025-W40"): {0: 50, 1: 80, 2: 100},
+        ("Italy", "2025-W41"): {0: 30, 1: 60},
+    }
+    ax = pv.plot_triangle(make_triangle(values), horizon=2)
+    assert tick_labels(ax.yaxis) == ["2025-W40", "2025-W41*"]
+    assert cell_labels(ax)[1, 0] == "50" and cell_labels(ax)[1, 1] == "100"
+    assert ax.get_xlabel().endswith(
+        "* provisional: the table has no release 2 or more weeks\n"
+        "after the week ended, so shown as % of the latest value"
+    )
+
+
+def test_only_immature_weeks_still_draws():
+    ax = pv.plot_triangle(make_triangle(TWO_WEEKS))
+    assert tick_labels(ax.yaxis) == ["2025-W40*", "2025-W41*"]
+
+
+def test_zero_final_value_is_neutral():
+    ax = pv.plot_triangle(make_triangle({("Italy", "2025-W40"): {0: 5, 1: 0}}), horizon=1)
+    assert cell_labels(ax) == {(0, 0): "n/a", (0, 1): "n/a"}
+    assert {to_hex(color) for color in cell_colors(ax)[0]} == {plotting.CONTEXT_COLOR}
+    assert legend_texts(ax.get_legend()) == ["n/a: final value is 0 or missing"]
+
+
+def test_up_and_down_have_different_hues():
+    ax = pv.plot_triangle(
+        make_triangle({("Italy", "2025-W40"): {0: 80, 1: 120, 2: 100}}), horizon=2
+    )
+    below, above, final = cell_colors(ax)[0, :, :3]
+    assert below.argmax() == 2 and above.argmax() == 0
+    assert final.min() > 0.98
+
+
+def test_label_colour_follows_the_cell():
+    ax = pv.plot_triangle(make_triangle({("Italy", "2025-W40"): {0: 10, 1: 100}}), horizon=1)
+    assert [text.get_color() for text in ax.texts] == ["white", "black"]
+
+
+def test_facet_panels_share_weeks():
+    values = {
+        ("Italy", "2025-W40"): {0: 50, 1: 100},
+        ("Italy", "2025-W41"): {0: 50},
+        ("Spain", "2025-W41"): {0: 50, 1: 100},
+    }
+    fig = pv.plot_triangle(make_triangle(values), facet="country", horizon=1)
+    italy, spain = panels(fig)
+    assert [ax.get_title(loc="left") for ax in (italy, spain)] == ["Italy", "Spain"]
+    assert italy.get_ylim() == spain.get_ylim()
+    # Weeks are provisional per panel
+    assert tick_labels(italy.yaxis) == ["2025-W40", "2025-W41*"]
+    assert tick_labels(spain.yaxis) == ["2025-W40", "2025-W41"]
+    np.testing.assert_array_equal(cell_colors(spain)[0, :, 3], 0)
+    assert hatched(spain) == []
+    assert legend_texts(fig.legends[0]) == ["no ECDC release, or week never reported"]
+    assert fig.get_suptitle() == "SARI"
+
+
+def many_weeks(n, countries=("Italy",)):
+    weeks = [f"2025-W{w:02d}" for w in range(1, n + 1)]
+    return make_triangle({(c, week): {0: 50, 1: 100} for c in countries for week in weeks})
+
+
+def test_labels_dropped_when_dense():
+    assert len(pv.plot_triangle(many_weeks(30), horizon=1).texts) == 60
+    assert not pv.plot_triangle(many_weeks(31), horizon=1).texts
+    assert not panels(pv.plot_triangle(many_weeks(2), facet="country", horizon=1))[0].texts
+
+
+def test_week_labels_thinned_but_provisional_weeks_all_marked():
+    fig = pv.plot_triangle(many_weeks(40), facet="country", horizon=2)
+    labels = tick_labels(panels(fig)[0].yaxis)
+    assert len(labels) == 40
+    assert labels[0] == "2025-W01*" and labels[1] == "*"
+    assert all(label.endswith("*") for label in labels)
+
+
+def test_triangle_errors_and_ax():
+    check_common_errors(pv.plot_triangle)
+
+
+def test_triangle_text_fits_in_a_narrow_figure():
+    triangle = make_triangle(
+        TWO_WEEKS | {("Italy", "2025-W42"): {0: 0}},
+        indicator="positivity",
+        pathogen="Influenza",
+        setting="primary care",
+    )
+    fig = pv.plot_triangle(triangle, facet="country", horizon=3)
+    fig.canvas.draw()
+    title, label = fig._suptitle.get_window_extent(), fig._supxlabel.get_window_extent()
+    legend = fig.legends[0].get_window_extent()
+    entries = [text.get_window_extent() for text in fig.legends[0].get_texts()]
+    assert len(entries) == 3
+    assert not any(title.overlaps(entry) or label.overlaps(entry) for entry in entries)
+    for box in (title, label, legend):
+        assert box.x0 >= 0 and box.x1 <= fig.bbox.x1

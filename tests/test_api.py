@@ -289,6 +289,7 @@ def test_public_exports():
         "list_vintages",
         "plot_delays",
         "plot_seasons",
+        "plot_triangle",
         "summarize_delays",
         "update_data",
     }
