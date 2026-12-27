@@ -287,6 +287,7 @@ def test_public_exports():
         "list_countries",
         "list_seasons",
         "list_vintages",
+        "plot_delays",
         "plot_seasons",
         "summarize_delays",
         "update_data",

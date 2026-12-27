@@ -44,6 +44,7 @@ Requires matplotlib: `pip install "pyerviss[plot]"`.
 
 ```{eval-rst}
 .. autofunction:: pyerviss.plot_seasons
+.. autofunction:: pyerviss.plot_delays
 ```
 
 ## Derived columns

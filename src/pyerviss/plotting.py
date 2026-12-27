@@ -1,15 +1,17 @@
-"""Season overlay plots. Requires matplotlib: ``pip install "pyerviss[plot]"``."""
+"""Plots of seasons and reporting delays. Require matplotlib: ``pip install "pyerviss[plot]"``."""
 
 from __future__ import annotations
 
 import math
+import warnings
 from collections.abc import Iterable
-from typing import TYPE_CHECKING, Any, cast, overload
+from typing import TYPE_CHECKING, Any, overload
 
 import numpy as np
 import pandas
 import pandas as pd
 
+from .delays import DELAY, summarize_delays
 from .exceptions import InvalidParameterError
 from .transforms import add_season_week
 from .types import AGE_GROUPS, SERIES_COLUMNS
@@ -164,31 +166,17 @@ def plot_seasons(
             + ", ".join(sorted(set(units.values())))
         )
 
-    # Roughly square grids (4 panels -> 2x2), at most MAX_COLUMNS wide
-    ncols = min(MAX_COLUMNS, math.ceil(math.sqrt(len(panels))))
-    nrows = math.ceil(len(panels) / ncols)
-    fig, axes = plt.subplots(
-        nrows,
-        ncols,
-        figsize=(3.6 * ncols, 2.8 * nrows),
-        sharex=True,
-        sharey=sharey,
-        squeeze=False,
-        layout="constrained",
-    )
-    flat = axes.ravel()
+    fig, axes = _panel_grid(plt, len(panels), sharex=True, sharey=sharey)
     mixed_units = len(set(units.values())) > 1
-    for panel_ax, key in zip(flat[: len(panels)], panels, strict=True):
+    for panel_ax, key in zip(axes.flat, panels, strict=False):  # spare axes stay empty
         _draw_panel(panel_ax, df[df[facet_column] == key], colors, context, start_week)
         title = f"{key} ({units[key]})" if mixed_units else str(key)
         panel_ax.set_title(title, loc="left", fontsize="medium", color="black")
-    for unused in flat[len(panels) :]:
-        unused.set_visible(False)
     # With shared x-axes only the bottom row shows tick labels; label the lowest
     # visible panel of each column instead, since trailing grid cells are hidden
-    for column in range(ncols):
-        visible = [row for row in range(nrows) if row * ncols + column < len(panels)]
-        axes[visible[-1], column].xaxis.set_tick_params(labelbottom=True)
+    for column in axes.T:
+        lowest = [panel_ax for panel_ax in column if panel_ax.get_visible()][-1]
+        lowest.xaxis.set_tick_params(labelbottom=True)
     if not mixed_units:
         for row in axes:
             row[0].set_ylabel(_axis_label(df), color=TEXT_COLOR)
@@ -196,7 +184,107 @@ def plot_seasons(
     fig.suptitle(_series_title(df, exclude=facet_column), x=0.01, ha="left")
     handles = _legend_handles(colors, context, graded=past_seasons is not None)
     fig.legend(handles=handles, loc="outside upper right", ncols=len(handles), **_LEGEND_STYLE)
-    return cast("matplotlib.figure.Figure", fig)
+    return fig
+
+
+@overload
+def plot_delays(
+    triangle: pandas.DataFrame,
+    facet: None = ...,
+    horizon: int = ...,
+    column: str = ...,
+    ax: matplotlib.axes.Axes | None = ...,
+) -> matplotlib.axes.Axes: ...
+
+
+@overload
+def plot_delays(
+    triangle: pandas.DataFrame,
+    facet: str,
+    horizon: int = ...,
+    column: str = ...,
+    ax: matplotlib.axes.Axes | None = ...,
+) -> matplotlib.figure.Figure: ...
+
+
+def plot_delays(
+    triangle: pandas.DataFrame,
+    facet: str | None = None,
+    horizon: int = 8,
+    column: str = "value",
+    ax: matplotlib.axes.Axes | None = None,
+) -> matplotlib.axes.Axes | matplotlib.figure.Figure:
+    """Plot how complete a week's value is at each delay after the week ended.
+
+    The line is the median completeness over weeks, in percent of the final value, with a
+    band from the 10th to the 90th percentile. The share of weeks with a value is written
+    under each delay. The numbers are those of ``summarize_delays``; delays without a
+    completeness are left as gaps.
+
+    Args:
+        triangle: A result of ``get_triangle``. Without ``facet`` it must contain a
+            single series: one indicator, country and age group (and, for positivity, one
+            pathogen and setting).
+        facet: "country" or "age" to draw one panel per country or age group. Every
+            other column must then have a single value. A panel without a week old enough
+            to have a final value says so.
+        horizon: Delay, in weeks, from which a value counts as final.
+        column: "value", or for positivity also "tests" or "detections".
+        ax: Matplotlib axes to draw on (without facet only). Default: a new figure.
+
+    Returns:
+        The matplotlib ``Axes`` without facet, or the ``Figure`` with facets.
+
+    Raises:
+        InvalidParameterError: ``triangle`` is empty, isn't a result of ``get_triangle`` or
+            has several series, no week has a release ``horizon`` or more weeks after it
+            ended, an invalid facet, horizon or column, or ``ax`` combined with ``facet``.
+        ImportError: matplotlib is not installed.
+    """
+    plt = _import_pyplot()
+    facet_column = _check_triangle(triangle, facet, ax, "plot_delays")
+    with warnings.catch_warnings():
+        # Series without a summary are named by the error below or in their panel
+        warnings.filterwarnings("ignore", message="No week has a release")
+        summary = summarize_delays(triangle, horizon, column)
+    if summary.empty:
+        raise InvalidParameterError(
+            f"No week has a release {horizon} or more weeks after it ended, so there is no "
+            "final value to compare with. Use a larger max_delay in get_triangle or a "
+            "smaller horizon, or wait for later releases."
+        )
+    title = _series_title(triangle, facet_column) + ("" if column == "value" else f": {column}")
+    xlabel = "Weeks after the week ended (below: % of weeks reported)"
+
+    if facet_column is None:
+        if ax is None:
+            _, ax = plt.subplots(figsize=(8, 4.5), layout="constrained")
+        handles = _draw_delays(ax, summary, horizon)
+        ax.set_ylim(bottom=0)
+        ax.set_title(title, loc="left", color="black")
+        ax.set_ylabel("% of final value", color=TEXT_COLOR)
+        ax.set_xlabel(xlabel, color=TEXT_COLOR)
+        ax.legend(handles=handles, **_LEGEND_STYLE)
+        return ax
+
+    panels = _panel_order(triangle, facet_column)
+    # Not sharex: the reported shares under the delays differ
+    fig, axes = _panel_grid(plt, len(panels), sharex=False, sharey=True)
+    # Room for the shares under each delay and, with one column, for title and legend
+    width, height = fig.get_size_inches()
+    width = max(width, axes.shape[1] * (0.4 + 0.35 * (horizon + 1)), 7.2)
+    fig.set_size_inches(width, height)
+    for panel_ax, key in zip(axes.flat, panels, strict=False):  # spare axes stay empty
+        handles = _draw_delays(panel_ax, summary[summary[facet_column] == key], horizon)
+        panel_ax.tick_params(axis="x", labelsize="x-small")
+        panel_ax.set_title(str(key), loc="left", fontsize="medium", color="black")
+    axes[0, 0].set_ylim(bottom=0)  # shared; once all are drawn, so that the top fits all
+    for row in axes:
+        row[0].set_ylabel("% of final value", color=TEXT_COLOR)
+    fig.supxlabel(xlabel, color=TEXT_COLOR, fontsize="medium")
+    fig.suptitle(title, x=0.01, ha="left")
+    fig.legend(handles=handles, loc="outside upper right", ncols=len(handles), **_LEGEND_STYLE)
+    return fig
 
 
 # --- helpers ----------------------------------------------------------------
@@ -210,9 +298,30 @@ def _import_pyplot() -> Any:
     return plt
 
 
-def _validate(df: pd.DataFrame) -> pd.DataFrame:
+def _panel_grid(
+    plt: Any, n: int, *, sharex: bool, sharey: bool
+) -> tuple[matplotlib.figure.Figure, np.ndarray]:
+    """A figure and its 2-D array of axes, with n visible panels."""
+    # Roughly square grids (4 panels -> 2x2), at most MAX_COLUMNS wide
+    ncols = min(MAX_COLUMNS, math.ceil(math.sqrt(n)))
+    nrows = math.ceil(n / ncols)
+    fig, axes = plt.subplots(
+        nrows,
+        ncols,
+        figsize=(3.6 * ncols, 2.8 * nrows),
+        sharex=sharex,
+        sharey=sharey,
+        squeeze=False,
+        layout="constrained",
+    )
+    for unused in axes.flat[n:]:
+        unused.set_visible(False)
+    return fig, axes
+
+
+def _validate(df: pd.DataFrame, function: str = "plot_seasons") -> pd.DataFrame:
     if not isinstance(df, pd.DataFrame):
-        raise InvalidParameterError("plot_seasons expects a DataFrame from a pyerviss query")
+        raise InvalidParameterError(f"{function} expects a DataFrame from a pyerviss query")
     missing = [c for c in ["indicator", "country", "year_week", "value", "unit"] if c not in df]
     if missing:
         raise InvalidParameterError(
@@ -284,7 +393,9 @@ def _grey_ramp(n: int) -> list[str]:
     ]
 
 
-def _require_single_series(df: pd.DataFrame, exclude: str | None) -> None:
+def _require_single_series(
+    df: pd.DataFrame, exclude: str | None, function: str = "plot_seasons"
+) -> None:
     for column in SERIES_COLUMNS:
         if column == exclude or column not in df:
             continue
@@ -296,9 +407,21 @@ def _require_single_series(df: pd.DataFrame, exclude: str | None) -> None:
                 "country": 'filter to one country, or use facet="country"',
             }.get(column, f"filter to one {column}")
             raise InvalidParameterError(
-                f"df has {len(values)} values of {column} ({shown}); plot_seasons draws one "
+                f"df has {len(values)} values of {column} ({shown}); {function} draws one "
                 f"series per panel. Fix: {hint}"
             )
+
+
+def _check_triangle(
+    triangle: pd.DataFrame, facet: str | None, ax: matplotlib.axes.Axes | None, function: str
+) -> str | None:
+    """Check the arguments that plots of a triangle share; returns the facet's column."""
+    _validate(triangle, function)
+    facet_column = _resolve_facet(facet)
+    if facet_column is not None and ax is not None:
+        raise InvalidParameterError("ax cannot be combined with facet")
+    _require_single_series(triangle, facet_column, function)
+    return facet_column
 
 
 def _panel_order(df: pd.DataFrame, column: str) -> list[str]:
@@ -363,6 +486,10 @@ def _draw_panel(
     ticks = list(range(1, 53, TICK_SPACING))
     ax.set_xticks(ticks, [str((start_week + t - 2) % 52 + 1) for t in ticks])
     ax.set_ylim(bottom=0)
+    _style_axes(ax)
+
+
+def _style_axes(ax: matplotlib.axes.Axes) -> None:
     ax.grid(axis="y", color=GRID_COLOR, linewidth=1)
     ax.set_axisbelow(True)
     for side in ("top", "right"):
@@ -370,6 +497,57 @@ def _draw_panel(
     for side in ("left", "bottom"):
         ax.spines[side].set_color(GRID_COLOR)
     ax.tick_params(colors=TEXT_COLOR, labelcolor=TEXT_COLOR)
+
+
+def _draw_delays(ax: matplotlib.axes.Axes, summary: pd.DataFrame, horizon: int) -> list[Any]:
+    """Draw one series' rows of summarize_delays (none: no mature week); returns legend handles."""
+    delays = np.arange(horizon + 1)
+    by_delay = summary.set_index(DELAY).reindex(delays)
+    median, q10, q90 = (
+        np.asarray(by_delay[c], dtype="float64") * 100 for c in ("median", "q10", "q90")
+    )
+    ax.axhline(100, color=TEXT_COLOR, linewidth=1, linestyle="--")
+    # Markers, because a value between two gaps has no line
+    (line,) = ax.plot(
+        delays,
+        median,
+        color=HIGHLIGHT_COLORS[0],
+        linewidth=2,
+        marker="o",
+        markersize=5,
+        solid_capstyle="round",
+        label="median week",
+    )
+    band = ax.fill_between(
+        delays,
+        q10,
+        q90,
+        color=HIGHLIGHT_COLORS[0],
+        alpha=0.18,
+        linewidth=0,
+        label="10th to 90th percentile",
+    )
+    if np.isnan(median).all():
+        note = (
+            f"no release {horizon} or more weeks\nafter a week ended"
+            if summary.empty
+            else "every final value is 0 or missing"
+        )
+        ax.text(
+            0.5,
+            0.5,
+            note,
+            transform=ax.transAxes,
+            ha="center",
+            va="center",
+            fontsize="small",
+            color=TEXT_COLOR,
+        )
+    shares = ["–" if pd.isna(share) else f"{share:.0%}" for share in by_delay["reported"]]
+    ax.set_xticks(delays, [f"{d}\n{share}" for d, share in zip(delays, shares, strict=True)])
+    ax.set_xlim(-0.3, horizon + 0.3)
+    _style_axes(ax)
+    return [line, band]
 
 
 _LEGEND_STYLE: dict[str, Any] = {"frameon": False, "fontsize": "small", "labelcolor": TEXT_COLOR}
