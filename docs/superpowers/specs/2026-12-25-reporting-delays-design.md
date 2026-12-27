@@ -72,8 +72,8 @@ presented a skipped ECDC release as a country's delay.
 - **Completeness**: value ÷ final value; can exceed 1. Undefined if the final value is
   missing or 0.
 
-`horizon` defaults to **8 weeks** *(proposed)*. This is to be checked (see Validation):
-about 20% of SARI values still differed from the latest by more than 1% at delay 5.
+`horizon` defaults to **8 weeks** for all data. Decided on 2026-12-27 after measuring how
+much values still change after that (see Validation).
 
 ## Functions
 
@@ -185,9 +185,31 @@ optional, and the existing styling is reused.
   no mature weeks, positivity with one setting published. Repeated rows and unit switches
   are covered by the importer's tests.
 - One `live` test on real releases.
-- Before fixing `horizon=8`, compute on all stored releases the share of values
-  still changing by more than 1% after each delay, per indicator. If 8 is clearly wrong,
-  bring the numbers back before changing it.
+- The 8-week default was checked on real data, below.
+
+### Check of the 8-week horizon (2026-12-27)
+
+Share of values that still differ from their final value, by delay:
+
+| | Delay 8: off by >1% | Delay 8: off by >5% | Delay 12: off by >1% | Delay 12: off by >5% |
+|---|---|---|---|---|
+| ILI | 7.9% | 2.8% | 3.2% | 1.6% |
+| ARI | 6.0% | 1.4% | 4.1% | 1.2% |
+| SARI | 30.0% | 8.0% | 11.5% | 3.8% |
+| Influenza tests, primary care | 6.1% | 3.4% | 3.3% | 2.0% |
+| Influenza tests, hospital | 22.0% | 9.8% | 9.9% | 5.6% |
+
+Method: all stored releases, total age, individual countries without EU/EEA. The
+reference is the value in the first release at delay 16 or later that has one.
+
+SARI differs a lot between countries. The share of values off by more than 1% at delay 8
+is 73% in Estonia, 50% in Austria, 46% in Germany and 41% in Spain, but 7% in Greece; it
+is above 10% in 9 of 14 countries. The share off by more than 5% is at most 20% (Estonia),
+and 4%, 1% and 4% in Austria, Germany and Spain.
+
+**Decision (user): keep 8 weeks for all data.** Late changes are mostly small, and one
+default is simpler than one per indicator. For stricter use, take `horizon=12` with
+`max_delay=16`.
 
 ## Documentation
 
