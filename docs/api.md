@@ -33,6 +33,8 @@ date; see {doc}`vintages`.
 
 ## Reporting delays
 
+How values fill in and change after they are first published; see {doc}`delays`.
+
 ```{eval-rst}
 .. autofunction:: pyerviss.get_triangle
 .. autofunction:: pyerviss.summarize_delays

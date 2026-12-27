@@ -37,6 +37,18 @@ def main() -> None:
     positivity = pv.get_positivity(pathogen="influenza", setting="primary care", countries="IT")
     ax = pv.plot_seasons(pv.add_positivity_ci(positivity), highlight=["2023/24", "2024/25"])
     save(ax, "positivity_ci.png")
+
+    sari = pv.get_triangle(
+        "sari",
+        countries=["Austria", "Germany", "Latvia", "Spain"],
+        season="2025/26",
+        age_groups="total",
+    )
+    pv.plot_delays(sari, facet="country").savefig(OUT / "delays.png", dpi=DPI)
+    # As it stood in March: 24 weeks, few enough for numbers in the cells, and recent weeks
+    # still incomplete
+    austria = sari[(sari["country"] == "Austria") & (sari["vintage"] <= "2026-03-20")]
+    save(pv.plot_triangle(austria), "triangle.png")
     print(f"Figures written to {OUT}")
 
 

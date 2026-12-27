@@ -31,6 +31,9 @@ for as_of in pv.list_vintages("ili"):
     ...  # fit, forecast, compare with later data
 ```
 
+To see how much recent weeks change from release to release, and for how long, see
+{doc}`delays`.
+
 ## Where the data comes from
 
 ECDC publishes its files about once a week and keeps a dated copy of each *release*.
