@@ -12,7 +12,7 @@ import pandas as pd
 
 from .exceptions import InvalidParameterError
 from .transforms import add_season_week
-from .types import AGE_GROUPS
+from .types import AGE_GROUPS, SERIES_COLUMNS
 from .utils import parse_season
 
 if TYPE_CHECKING:
@@ -32,8 +32,7 @@ PAST_SEASONS = 3
 TEXT_COLOR = "#52514e"
 GRID_COLOR = "#e8e7e3"
 
-# Columns that identify one weekly series; facet splits on one of them
-SERIES_COLUMNS = ["indicator", "setting", "pathogen", "country", "age"]
+# Columns of SERIES_COLUMNS that facet can split on
 FACETS = {"age": "age", "country": "country"}
 MAX_COLUMNS = 4
 

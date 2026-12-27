@@ -12,6 +12,9 @@ IndicatorName = Literal["ili", "ari", "sari"]
 # Age groups, in display order
 AGE_GROUPS = ["0-4", "5-14", "15-64", "65+", "total"]
 
+# Output columns that identify one weekly series (setting and pathogen: positivity only)
+SERIES_COLUMNS = ["indicator", "setting", "pathogen", "country", "age"]
+
 # Data file names
 DATA_FILES = {
     "ILI_ARI": "ILIARIRates.csv",

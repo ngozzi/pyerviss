@@ -33,3 +33,18 @@ def test_release_units_match_mirror(indicator, as_of):
     assert not ratios.empty
     off = ratios[(ratios < 1 / 3) | (ratios > 3)]
     assert off.empty, f"Units differ from the mirror as of {as_of}:\n{off}"
+
+
+def test_triangle_matches_as_of():
+    query = {"countries": "Austria", "start": "2025-W48", "end": "2025-W50"}
+    key = ["year_week", "age"]
+    tri = pv.get_triangle("sari", **query)
+    assert tri["vintage"].nunique() > 5
+    for vintage, rows in tri.groupby("vintage"):
+        published = pv.get_sari(**query, as_of=vintage)
+        # The table leaves out weeks further back than its largest delay
+        published = published[published["year_week"].isin(rows["year_week"])]
+        pd.testing.assert_series_equal(
+            rows.dropna(subset=["value"]).set_index(key)["value"].sort_index(),
+            published.set_index(key)["value"].sort_index(),
+        )

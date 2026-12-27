@@ -31,6 +31,12 @@ date; see {doc}`vintages`.
 .. autofunction:: pyerviss.list_vintages
 ```
 
+## Reporting delays
+
+```{eval-rst}
+.. autofunction:: pyerviss.get_triangle
+```
+
 ## Plotting
 
 Requires matplotlib: `pip install "pyerviss[plot]"`.

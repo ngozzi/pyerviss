@@ -20,6 +20,7 @@ from .api import (
     list_vintages,
     update_data,
 )
+from .delays import get_triangle
 from .plotting import plot_seasons
 from .transforms import add_positivity_ci, add_season_week
 
@@ -41,6 +42,7 @@ __all__ = [
     "get_ili",
     "get_positivity",
     "get_sari",
+    "get_triangle",
     "latest_week",
     "list_countries",
     "list_seasons",
