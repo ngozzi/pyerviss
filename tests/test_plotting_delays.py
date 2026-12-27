@@ -215,7 +215,7 @@ def test_facet_text_fits_in_a_narrow_figure():
 # --- plot_triangle ----------------------------------------------------------
 
 
-MISSING = "not in the table (no release, or week never reported)"
+MISSING = "not in the table"
 
 
 def cell_labels(ax):
@@ -398,6 +398,16 @@ def test_colorbar_without_layout_engine():
     pv.plot_triangle(make_triangle(TWO_WEEKS), horizon=3, ax=ax)
     fig.canvas.draw()
     assert ax.get_window_extent().x1 < fig.axes[1].get_window_extent().x0
+
+
+def test_legend_leaves_room_for_the_heatmap_on_given_axes():
+    """Constrained layout narrows the axes if the legend above them is wider."""
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4.5), layout="constrained")
+    values = TWO_WEEKS | {("Italy", "2025-W42"): {0: 0, 3: 0}}  # every kind of cell
+    pv.plot_triangle(make_triangle(TWO_WEEKS), horizon=3, ax=axes[0])
+    pv.plot_triangle(make_triangle(values), horizon=3, ax=axes[1])
+    fig.canvas.draw()
+    assert min(ax.get_window_extent().width for ax in axes) / fig.dpi > 2.5
 
 
 def test_facet_height_grows_with_weeks():

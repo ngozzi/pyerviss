@@ -329,9 +329,12 @@ def plot_triangle(
     without ``facet``. Other cells are:
 
     - hatched: ECDC published a release, but without a value for this week;
-    - light grey: the table has no row, because ECDC published no release at this delay or
-      the week was never reported;
+    - light grey: not in the table, because ECDC published no release at this delay, the
+      week was never reported, or ``max_delay`` or a filter left it out;
     - dark grey, "n/a": the final value is 0 or missing, so there is no percentage.
+
+    Every week from the first to the last in the table has a row, so plot seasons that are
+    far apart separately.
 
     Weeks marked "*" are provisional: the table has no release ``horizon`` or more weeks
     after they ended, so their values are in percent of the latest one. For other weeks the
@@ -810,9 +813,7 @@ def _state_handles(states: set[str]) -> list[Any]:
             linewidth=0,
             label="not reported",
         ),
-        "blank": Patch(
-            color=GRID_COLOR, label="not in the table (no release, or week never reported)"
-        ),
+        "blank": Patch(color=GRID_COLOR, label="not in the table"),
         "undefined": Patch(color=CONTEXT_COLOR, label="n/a: final value is 0 or missing"),
     }
     return [handle for state, handle in handles.items() if state in states]
